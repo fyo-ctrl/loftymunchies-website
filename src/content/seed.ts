@@ -762,16 +762,14 @@ function build(locale: Locale): Doc[] {
     const slices = [
       sl(`${uid}-legal`, "legal_text", "default", {
         title: "",
-        updated: "",
         show_toc: true,
         body: pack.body,
       }),
     ];
     if (pack.after) {
-      slices.push(sl(`${uid}-declaration`, "cookie_declaration", "default", { intro: null }));
+      slices.push(sl(`${uid}-declaration`, "cookie_declaration", "default", {}));
       slices.push(sl(`${uid}-legal-rest`, "legal_text", "default", {
         title: "",
-        updated: "",
         show_toc: false,
         body: pack.after,
       }));

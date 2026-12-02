@@ -100,19 +100,12 @@ function tablesToParagraphs(markdown) {
   return out.join("\n");
 }
 
-function demoteExtraHeadings(markdown) {
-  let seen = false;
-  return markdown.replace(/^# (.+)$/gm, (line) => {
-    if (!seen) {
-      seen = true;
-      return line;
-    }
-    return line.replace(/^# /, "## ");
-  });
+function demoteHeadings(markdown) {
+  return markdown.replace(/^# (?!#)/gm, "## ");
 }
 
 function clean(markdown) {
-  return demoteExtraHeadings(tablesToParagraphs(rewriteLinks(fillHosting(stripNotes(unescapeExport(markdown))))));
+  return demoteHeadings(tablesToParagraphs(rewriteLinks(fillHosting(stripNotes(unescapeExport(markdown))))));
 }
 
 function toRichText(markdown) {
@@ -120,7 +113,7 @@ function toRichText(markdown) {
   const { result, warnings } = htmlAsRichText(String(html));
   if (!result.length) return null;
   if (warnings.length) console.warn(warnings.slice(0, 4));
-  return result;
+  return result.map((node) => (node.type === "heading1" ? { ...node, type: "heading2" } : node));
 }
 
 function read(name) {
@@ -148,7 +141,7 @@ function splitDispute(markdown) {
 }
 
 function titleOf(markdown) {
-  const match = markdown.match(/^# (.+)$/m);
+  const match = markdown.match(/^#{1,2} (.+)$/m);
   return match ? match[1].trim() : "";
 }
 
@@ -180,6 +173,7 @@ function assertPublishedCopy(output) {
     if (/DEVELOPER NOTE|NOTA PARA O PROGRAMADOR|INTERNAL NOTE|NOTA INTERNA|http:\/\/\//.test(blob)) {
       throw new Error(`Legal cleanup leaked into ${locale}`);
     }
+    if (/"type":"heading1"/.test(blob)) throw new Error(`heading1 is not allowed in legal rich text (${locale})`);
     if (!blob.includes("DRAFT: for review")) throw new Error(`Draft banner missing in ${locale}`);
     if (!blob.includes("Cloudflare, Inc.")) throw new Error(`Hosting provider missing in ${locale}`);
     const privacy = textOf(docs.privacy.body);

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { createMigration, createWriteClient, type Migration } from "@prismicio/client";
+import { createMigration, createWriteClient, type Migration, type PrismicDocument } from "@prismicio/client";
 import { allSeedDocuments } from "../src/content/seed";
 import { buildLegalRichText } from "../src/content/prepare-legal.mjs";
 
@@ -14,11 +14,17 @@ const repository = "292cbe87";
 const writeClient = createWriteClient(repository, { writeToken: token });
 const migration = createMigration();
 const assets = new Map<string, ReturnType<Migration["createAsset"]>>();
+const TYPES = ["homepage", "page", "legal_page", "brand", "location", "testimonial", "faq_item", "settings", "navigation", "footer"] as const;
 
 type Json = null | string | number | boolean | Json[] | { [key: string]: Json };
+type SeedDoc = ReturnType<typeof allSeedDocuments>[number];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function keyOf(type: string, uid: string | null | undefined, lang: string) {
+  return `${type}:${uid ?? ""}:${lang}`;
 }
 
 function findDocument(type: string, uid: string | null, lang: string) {
@@ -26,6 +32,18 @@ function findDocument(type: string, uid: string | null, lang: string) {
     const doc = entry.document;
     return doc.type === type && doc.lang === lang && (uid ? doc.uid === uid : !doc.uid);
   });
+}
+
+function omitInvalid(value: unknown): unknown {
+  if (Array.isArray(value)) return value.map(omitInvalid);
+  if (!isRecord(value)) return value;
+  const out: Record<string, unknown> = {};
+  for (const [key, child] of Object.entries(value)) {
+    if (child == null) continue;
+    if (key === "updated" && child === "") continue;
+    out[key] = omitInvalid(child);
+  }
+  return out;
 }
 
 function transform(value: unknown, lang: string): unknown {
@@ -67,11 +85,10 @@ function legalKey(uid: string | null): "privacy" | "cookies" | "terms" | "disput
 const documents = allSeedDocuments();
 const english = documents.filter((doc) => doc.lang === "en-gb");
 const portuguese = documents.filter((doc) => doc.lang === "pt-pt");
-const created = new Map<string, ReturnType<Migration["createDocument"]>>();
-
+const registered = new Map<string, ReturnType<Migration["createDocument"]>>();
 const legalRich = buildLegalRichText() as Record<string, Record<string, { body: unknown; after: unknown; notice?: unknown }>>;
 
-function prepare(doc: (typeof documents)[number]) {
+function prepare(doc: SeedDoc) {
   const data = structuredClone(doc.data) as Record<string, unknown>;
   const pack = legalRich[doc.lang];
   const key = legalKey(doc.uid);
@@ -95,41 +112,65 @@ function prepare(doc: (typeof documents)[number]) {
       items: Array.isArray(slice.items) ? slice.items : [],
     }));
   }
-  return transform(data, doc.lang) as Json;
+  return transform(omitInvalid(data), doc.lang) as Json;
 }
 
-for (const doc of english) {
-  const title = doc.uid || doc.type;
-  const createdDoc = migration.createDocument(
+async function loadExisting() {
+  const found = new Map<string, PrismicDocument>();
+  for (const type of TYPES) {
+    for (const lang of ["en-gb", "pt-pt"] as const) {
+      const docs = await writeClient.getAllByType(type, { lang });
+      for (const doc of docs) found.set(keyOf(type, doc.uid, lang), doc);
+    }
+  }
+  return found;
+}
+
+function register(doc: SeedDoc, existing: Map<string, PrismicDocument>, master?: ReturnType<Migration["createDocument"]>) {
+  const title = `${doc.lang === "pt-pt" ? "PT" : "EN"} ${doc.uid || doc.type}`;
+  const data = prepare(doc) as never;
+  const current = existing.get(keyOf(doc.type, doc.uid, doc.lang));
+  const label = `${doc.type}/${doc.uid ?? "(single)"} [${doc.lang}]`;
+  if (current) {
+    console.log(`update ${label}`);
+    return migration.updateDocument({ ...current, data, tags: current.tags ?? [] }, title);
+  }
+  console.log(`create ${label}`);
+  return migration.createDocument(
     {
       type: doc.type,
       lang: doc.lang,
       ...(doc.uid ? { uid: doc.uid } : {}),
       tags: [],
-      data: prepare(doc) as never,
+      data,
     },
-    `EN ${title}`,
-  );
-  created.set(`${doc.type}:${doc.uid ?? ""}`, createdDoc);
-}
-
-for (const doc of portuguese) {
-  const title = doc.uid || doc.type;
-  const master = created.get(`${doc.type}:${doc.uid ?? ""}`);
-  migration.createDocument(
-    {
-      type: doc.type,
-      lang: doc.lang,
-      ...(doc.uid ? { uid: doc.uid } : {}),
-      tags: [],
-      data: prepare(doc) as never,
-    },
-    `PT ${title}`,
+    title,
     master ? { masterLanguageDocument: master } : undefined,
   );
 }
 
-console.log(`Migrating ${english.length + portuguese.length} documents and ${assets.size} assets to ${repository}…`);
+const existing = await loadExisting();
+let updates = 0;
+let creates = 0;
+for (const doc of english) {
+  const before = existing.has(keyOf(doc.type, doc.uid, doc.lang));
+  registered.set(keyOf(doc.type, doc.uid, "en-gb"), register(doc, existing));
+  if (before) updates += 1;
+  else creates += 1;
+}
+for (const doc of portuguese) {
+  const before = existing.has(keyOf(doc.type, doc.uid, doc.lang));
+  const master = registered.get(keyOf(doc.type, doc.uid, "en-gb"));
+  register(doc, existing, before ? undefined : master);
+  if (before) updates += 1;
+  else creates += 1;
+}
+
+console.log(`Migration ready: ${creates} to create, ${updates} to update, ${assets.size} assets queued.`);
+if (creates === 0 && updates === 0) {
+  console.log("Nothing to migrate.");
+  process.exit(0);
+}
 
 await writeClient.migrate(migration, {
   reporter: (event) => console.log(event.type ?? event),

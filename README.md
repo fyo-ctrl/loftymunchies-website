@@ -105,7 +105,7 @@ export PRISMIC_WRITE_TOKEN=...   # permanent token with write access, not commit
 npm run migrate
 ```
 
-Run it once against an empty repository, after the models have been pushed. Running it again will try to create the same UIDs and fail on duplicates.
+Run it after the models have been pushed. If a document with the same UID (or the same singleton) already exists in that locale, the script updates it instead of creating a duplicate.
 
 No testimonial is seeded. The Testimonial slice stays in the models and renders nothing until a real quote is published. The “25+ local brands” figure is marked as an example until the count is confirmed. Eight machines and the six locations are real.
 
