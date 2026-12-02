@@ -78,6 +78,15 @@
           "repeat": false
         }
       },
+      "notice": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Dispute notice",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "multi": "paragraph,strong,em,hyperlink"
+        }
+      },
       "cookie_settings_label": {
         "type": "Text",
         "config": {

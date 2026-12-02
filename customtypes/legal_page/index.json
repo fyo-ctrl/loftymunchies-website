@@ -55,7 +55,7 @@
         "type": "Boolean",
         "config": {
           "label": "No index",
-          "default_value": false,
+          "default_value": true,
           "placeholder_true": "Yes",
           "placeholder_false": "No"
         }

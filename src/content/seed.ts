@@ -3,7 +3,9 @@ import legalJson from "./legal-richtext.json";
 import { bulletList, heading, image, paragraphs, webLink } from "@/lib/fields";
 import { documentUrl, otherLocale, PATHS, type Locale, type PageId } from "@/lib/routes";
 
-const legal = legalJson as Record<Locale, Record<"privacy" | "cookies" | "terms" | "dispute", RichTextField>>;
+type LegalKey = "privacy" | "cookies" | "terms" | "dispute";
+type LegalDoc = { title: string; body: RichTextField; after: RichTextField | null; notice?: RichTextField | null };
+const legal = legalJson as Record<Locale, Record<LegalKey, LegalDoc>>;
 
 type Doc = PrismicDocument & { url?: string | null };
 
@@ -223,18 +225,20 @@ function build(locale: Locale): Doc[] {
   }));
 
   docs.push(envelope(locale, "footer", null, {
-    copyright: t(locale, "© 2026 Lofty · Mandala Crocante, Unipessoal Lda · Lisboa", "© 2026 Lofty · Mandala Crocante, Unipessoal Lda · Lisboa"),
+    copyright: "© 2026 Lofty",
     entity: "MANDALA CROCANTE - UNIPESSOAL LDA",
-    address: "Rua Guarda-Mor 39, 2.º, 1200-681 Lisboa",
     nif: "NIF 518900029",
+    address: "Rua Guarda-Mor, 39, 2.º andar, 1200-681 Lisboa",
     links: [
-      { label: t(locale, "Terms", "Termos e Condições"), link: webLink(p.terms) },
-      { label: t(locale, "Privacy", "Política de Privacidade"), link: webLink(p.privacy) },
-      { label: t(locale, "Cookies", "Política de Cookies"), link: webLink(p.cookies) },
-      { label: t(locale, "Dispute resolution", "Centro de Arbitragem"), link: webLink(p.dispute) },
+      { label: t(locale, "Privacy policy", "Política de privacidade"), link: webLink(p.privacy) },
+      { label: t(locale, "Cookie policy", "Política de cookies"), link: webLink(p.cookies) },
+      { label: t(locale, "Terms and conditions", "Termos e condições"), link: webLink(p.terms) },
+      { label: t(locale, "Arbitration centre", "Centro de arbitragem"), link: webLink("https://www.centroarbitragemlisboa.pt") },
+      { label: t(locale, "Complaints book", "Livro de reclamações"), link: webLink("https://www.livroreclamacoes.pt") },
     ],
-    complaints_label: "Livro de Reclamações",
-    complaints_link: webLink("https://www.livroreclamacoes.pt"),
+    complaints_label: "",
+    complaints_link: { link_type: "Any" },
+    notice: legal[locale].dispute.notice,
     cookie_settings_label: t(locale, "Cookie settings", "Definições de cookies"),
     email: "hello@loftymunchies.com",
     instagram: webLink("https://www.instagram.com/lofty.munchies/"),
@@ -753,30 +757,35 @@ function build(locale: Locale): Doc[] {
     ...meta(t(locale, "Page not found", "Página não encontrada"), t(locale, "This Lofty page does not exist.", "Esta página da Lofty não existe."), true),
   }));
 
-  const legalPage = (uid: string, key: "terms" | "privacy" | "cookies" | "dispute", title: string, description: string, withCookies = false) => {
+  const legalPage = (uid: string, key: LegalKey, description: string) => {
+    const pack = legal[locale][key];
     const slices = [
       sl(`${uid}-legal`, "legal_text", "default", {
-        title,
-        updated: "2026-12-02",
+        title: "",
+        updated: "",
         show_toc: true,
-        body: legal[locale][key],
+        body: pack.body,
       }),
     ];
-    if (withCookies) {
-      slices.push(sl(`${uid}-cd`, "cookie_declaration", "default", {
-        intro: paragraphs([t(locale, "The list below comes from Cookiebot and updates with the cookies in use.", "A lista em baixo vem do Cookiebot e acompanha os cookies em uso.")]),
+    if (pack.after) {
+      slices.push(sl(`${uid}-declaration`, "cookie_declaration", "default", { intro: null }));
+      slices.push(sl(`${uid}-legal-rest`, "legal_text", "default", {
+        title: "",
+        updated: "",
+        show_toc: false,
+        body: pack.after,
       }));
     }
     docs.push(envelope(locale, "legal_page", uid, {
       slices,
-      ...meta(title, description),
+      ...meta(pack.title, description, true),
     }));
   };
 
-  legalPage("terms", "terms", t(locale, "Terms", "Termos e condições"), t(locale, "Terms for Lofty snack boxes, vending machines and this website.", "Termos das caixas de snacks, das máquinas de vending e deste site."));
-  legalPage("privacy", "privacy", t(locale, "Privacy policy", "Política de privacidade"), t(locale, "How Lofty handles personal data, including HubSpot and Cookiebot.", "Como a Lofty trata dados pessoais, incluindo HubSpot e Cookiebot."));
-  legalPage("cookies", "cookies", t(locale, "Cookie policy", "Política de cookies"), t(locale, "How Lofty uses cookies, and the Cookiebot declaration.", "Como a Lofty usa cookies, e a declaração Cookiebot."), true);
-  legalPage("dispute-resolution", "dispute", t(locale, "Dispute resolution", "Centro de arbitragem"), t(locale, "How to raise a complaint with Lofty, the complaints book, and the Lisbon consumer arbitration centre.", "Como reclamar junto da Lofty, o livro de reclamações e o centro de arbitragem de consumo de Lisboa."));
+  legalPage("terms", "terms", t(locale, "Terms and conditions for Lofty snack boxes, vending and this website.", "Termos e condições das caixas de snacks, do vending e deste site."));
+  legalPage("privacy", "privacy", t(locale, "How Lofty handles personal data.", "Como a Lofty trata dados pessoais."));
+  legalPage("cookies", "cookies", t(locale, "How loftymunchies.com uses cookies.", "Como o loftymunchies.com utiliza cookies."));
+  legalPage("dispute-resolution", "dispute", t(locale, "Alternative dispute resolution for Lofty consumer disputes.", "Resolução alternativa de litígios de consumo da Lofty."));
 
   return docs;
 }

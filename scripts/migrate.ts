@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createMigration, createWriteClient, type Migration } from "@prismicio/client";
-import { htmlAsRichText } from "@prismicio/migrate";
 import { allSeedDocuments } from "../src/content/seed";
-import { legalHtml } from "../src/content/legal-html.mjs";
+import { buildLegalRichText } from "../src/content/prepare-legal.mjs";
 
 const token = process.env.PRISMIC_WRITE_TOKEN;
 if (!token) {
@@ -70,19 +69,24 @@ const english = documents.filter((doc) => doc.lang === "en-gb");
 const portuguese = documents.filter((doc) => doc.lang === "pt-pt");
 const created = new Map<string, ReturnType<Migration["createDocument"]>>();
 
+const legalRich = buildLegalRichText() as Record<string, Record<string, { body: unknown; after: unknown; notice?: unknown }>>;
+
 function prepare(doc: (typeof documents)[number]) {
   const data = structuredClone(doc.data) as Record<string, unknown>;
+  const pack = legalRich[doc.lang];
   const key = legalKey(doc.uid);
-  if (doc.type === "legal_page" && key && Array.isArray(data.slices)) {
-    const html = legalHtml[doc.lang as "en-gb" | "pt-pt"][key];
-    const { result, warnings } = htmlAsRichText(html);
-    if (warnings.length) console.warn(doc.lang, key, warnings.slice(0, 3));
+  if (doc.type === "legal_page" && key && pack?.[key] && Array.isArray(data.slices)) {
+    const bodies = [pack[key].body, pack[key].after].filter(Boolean);
+    let index = 0;
     data.slices = (data.slices as Record<string, unknown>[]).map((slice) => {
       if (slice.slice_type !== "legal_text") return slice;
-      const primary = { ...(slice.primary as Record<string, unknown>), body: result };
+      const body = bodies[index] ?? bodies[0];
+      index += 1;
+      const primary = { ...(slice.primary as Record<string, unknown>), body };
       return { ...slice, primary };
     });
   }
+  if (doc.type === "footer" && pack?.dispute?.notice) data.notice = pack.dispute.notice;
   if (Array.isArray(data.slices)) {
     data.slices = (data.slices as Record<string, unknown>[]).map((slice) => ({
       slice_type: slice.slice_type,

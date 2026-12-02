@@ -5,7 +5,7 @@ import { PATHS, brandPath, type PageId } from "@/lib/routes";
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = process.env.NEXT_PUBLIC_SITE_URL || "https://www.loftymunchies.com";
   const pages = (Object.keys(PATHS["en-gb"]) as PageId[])
-    .filter((id) => id !== "not-found" && id !== "thank-you")
+    .filter((id) => !["not-found", "thank-you", "terms", "privacy", "cookies", "dispute"].includes(id))
     .map((id) => ({
       url: `${site}${PATHS["en-gb"][id]}`,
       alternates: { languages: { "en-GB": `${site}${PATHS["en-gb"][id]}`, "pt-PT": `${site}${PATHS["pt-pt"][id]}` } },

@@ -720,7 +720,7 @@ export function LegalText({ slice }: Props) {
   return (
     <section>
       <article className="legal">
-        <h1 className="h2" style={{ marginTop: 0 }}>{str(slice.primary.title)}</h1>
+        {str(slice.primary.title) ? <h1 className="h2" style={{ marginTop: 0 }}>{str(slice.primary.title)}</h1> : null}
         {str(slice.primary.updated) ? <p className="updated">{str(slice.primary.updated)}</p> : null}
         {bool(slice.primary.show_toc) && headings.length ? (
           <nav className="toc">
@@ -729,7 +729,7 @@ export function LegalText({ slice }: Props) {
             ))}
           </nav>
         ) : null}
-        <Rich field={body} />
+        <Rich field={body} mode="document" />
       </article>
     </section>
   );

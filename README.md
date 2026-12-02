@@ -98,7 +98,7 @@ In Prismic, set the preview route to `https://www.loftymunchies.com/api/preview`
 
 ## Seed the repository
 
-`npm run migrate` reads `PRISMIC_WRITE_TOKEN`, uploads the images in `public/`, and creates every seed document in `en-gb` and `pt-pt`, linked as translations. Legal bodies are converted with `@prismicio/migrate` (`htmlAsRichText`) from `src/content/legal-html.mjs`. The script then publishes the migration release.
+`npm run migrate` reads `PRISMIC_WRITE_TOKEN`, uploads the images in `public/`, and creates every seed document in `en-gb` and `pt-pt`, linked as translations. Legal bodies come from the approved drafts in `src/content/legal-src/`, converted with `@prismicio/migrate` (`htmlAsRichText`). The script then publishes the migration release. Regenerate the committed rich text with `node scripts/compile-legal.mjs` after editing a draft.
 
 ```bash
 export PRISMIC_WRITE_TOKEN=...   # permanent token with write access, not committed
@@ -178,7 +178,7 @@ Triggers: document publish and unpublish are enough.
 
 ## Legal pages
 
-The legal upload contained the company activity declaration and an invoice, not prose policies. Privacy, cookies, terms and dispute resolution were written from the public company details (name, NIF, address) and from what the site actually does (HubSpot, Cookiebot, optional GA4, Cloudflare, WhatsApp). A lawyer should read them before they are treated as final. The invoice amount, the IBAN and personal tax numbers from those PDFs are not on the site.
+Privacy, cookies, terms and dispute resolution use the approved drafts in `src/content/legal-src/`. The draft banner and the remaining bracketed placeholders are still visible, and those four pages are `noindex` until that field is switched off in Prismic. `[HOSTING PROVIDER]` is filled in as Cloudflare, Inc. The footer uses the public link row and the short dispute notice from the drafts. The footer notes file is an internal setup guide and is not published.
 
 ## Routes
 

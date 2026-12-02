@@ -1,7 +1,9 @@
 "use client";
 
+import type { RichTextField } from "@prismicio/client";
 import Link from "next/link";
 import { useState } from "react";
+import { Rich } from "@/components/rich";
 import type { Locale } from "@/lib/routes";
 
 export function Logo({ className }: { className?: string }) {
@@ -91,6 +93,7 @@ export function Footer({
   links,
   complaintsLabel,
   complaintsHref,
+  notice,
   cookieLabel,
   email,
   instagram,
@@ -103,6 +106,7 @@ export function Footer({
   links: { label: string; href: string }[];
   complaintsLabel: string;
   complaintsHref: string;
+  notice: RichTextField | null;
   cookieLabel: string;
   email: string;
   instagram: string;
@@ -112,13 +116,21 @@ export function Footer({
     <footer className="site">
       <div>
         <div>{copyright}</div>
-        <div className="entity">{entity} · {address} · {nif}</div>
+        <div className="entity">
+          {entity} · {nif} · {address} · <a href={`mailto:${email}`}>{email}</a>
+        </div>
       </div>
       <div className="legal">
-        {links.map((item) => (
-          <Link key={item.href} href={item.href}>{item.label}</Link>
-        ))}
-        <a href={complaintsHref} target="_blank" rel="noreferrer">{complaintsLabel}</a>
+        {links.map((item) =>
+          item.href.startsWith("http") ? (
+            <a key={item.href} href={item.href} target="_blank" rel="noreferrer">{item.label}</a>
+          ) : (
+            <Link key={item.href} href={item.href}>{item.label}</Link>
+          ),
+        )}
+        {complaintsLabel && complaintsHref ? (
+          <a href={complaintsHref} target="_blank" rel="noreferrer">{complaintsLabel}</a>
+        ) : null}
         <button
           className="linkish"
           type="button"
@@ -129,10 +141,10 @@ export function Footer({
         >
           {cookieLabel}
         </button>
-        <a href={`mailto:${email}`}>{email}</a>
         {instagram ? <a href={instagram} target="_blank" rel="noreferrer">Instagram</a> : null}
         {linkedin ? <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a> : null}
       </div>
+      {notice ? <div className="notice"><Rich field={notice} mode="document" /></div> : null}
     </footer>
   );
 }

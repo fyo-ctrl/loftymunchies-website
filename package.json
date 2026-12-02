@@ -33,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "marked": "^18.4.0",
     "slice-machine-ui": "^2.21.6",
     "tsx": "^4.23.15",
     "typescript": "^5",

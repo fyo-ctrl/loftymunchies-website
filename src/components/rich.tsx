@@ -30,9 +30,31 @@ const inline: JSXMapSerializer = {
   },
 };
 
-export function Rich({ field, className }: { field: RichTextField | null | undefined; className?: string }) {
+const documentMap: JSXMapSerializer = {
+  ...inline,
+  heading1: ({ children }) => <h1 className="h2">{children}</h1>,
+  hyperlink: ({ node, children }) => {
+    const href = "url" in node.data ? node.data.url : "";
+    const external = typeof href === "string" && href.startsWith("http");
+    return (
+      <a href={href || "#"} {...(external ? { target: "_blank", rel: "noreferrer" } : {})}>
+        {children}
+      </a>
+    );
+  },
+};
+
+export function Rich({
+  field,
+  className,
+  mode = "inline",
+}: {
+  field: RichTextField | null | undefined;
+  className?: string;
+  mode?: "inline" | "document";
+}) {
   if (!isFilled.richText(field)) return null;
-  const block = <PrismicRichText field={field} components={inline} />;
+  const block = <PrismicRichText field={field} components={mode === "document" ? documentMap : inline} />;
   return className ? <div className={className}>{block}</div> : block;
 }
 
