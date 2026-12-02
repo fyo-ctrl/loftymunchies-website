@@ -189,15 +189,6 @@ function build(locale: Locale): Doc[] {
   });
   const faq = (uid: string) => faqs.find((d) => d.uid === uid)!;
 
-  docs.push(envelope(locale, "testimonial", "example-coworking", {
-    quote: t(locale, "Lofty turned our snack corner into something our members actually talk about. Beautiful machine, brilliant products.", "A Lofty fez do nosso canto dos snacks o assunto preferido dos membros. Uma máquina linda e produtos brilhantes."),
-    name: t(locale, "Community Manager", "Community manager"),
-    role: t(locale, "Community Manager", "Community manager"),
-    company: t(locale, "Coworking space, Lisbon (placeholder)", "Espaço de coworking, Lisboa (exemplo)"),
-    avatar: image("/images/founders.webp", "Lofty", 1800, 1200),
-    is_example: true,
-  }));
-
   const settings = envelope(locale, "settings", null, {
     cookiebot_cbid: "2e2300ea-576b-4ef2-9657-365da9af5222",
     hubspot_portal_id: "",
@@ -359,14 +350,6 @@ function build(locale: Locale): Doc[] {
         { color: "yellow", title: t(locale, "Sustainable", "Pegada mais leve"), text: t(locale, "Local sourcing and short supply chains wherever we can.", "Produção local e cadeias curtas sempre que possível.") },
         { color: "purple", title: t(locale, "Effortless", "Zero dores de cabeça"), text: t(locale, "Stocking, servicing and restocking are all on us.", "Abastecimento, assistência e reposição ficam por nossa conta.") },
       ],
-    }),
-    sl("home-quote", "testimonial", "single", {
-      quote: t(locale, "Lofty turned our snack corner into something our members actually talk about. Beautiful machine, brilliant products.", "A Lofty fez do nosso canto dos snacks o assunto preferido dos membros. Uma máquina linda e produtos brilhantes."),
-      name: t(locale, "Community Manager", "Community manager"),
-      role: "",
-      company: t(locale, "Coworking space, Lisbon (placeholder)", "Espaço de coworking, Lisboa (exemplo)"),
-      is_example: true,
-      example_label: t(locale, "Example testimonial", "Testemunho de exemplo"),
     }),
     sl("home-map", "machine_map", "listAndMap", {
       eyebrow: t(locale, "Find us", "Onde estamos"),

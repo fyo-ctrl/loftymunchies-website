@@ -107,7 +107,7 @@ npm run migrate
 
 Run it once against an empty repository, after the models have been pushed. Running it again will try to create the same UIDs and fail on duplicates.
 
-The homepage testimonial is explicitly marked as an example. Real quotes are not published. The slice renders nothing when the quote is empty, and the carousel variation ignores example quotes. The “25+ local brands” figure is marked as an example until the count is confirmed. Eight machines and the six locations are real.
+No testimonial is seeded. The Testimonial slice stays in the models and renders nothing until a real quote is published. The “25+ local brands” figure is marked as an example until the count is confirmed. Eight machines and the six locations are real.
 
 Brand documents are seeded with `permission_confirmed` on, because the approved design shows those logos. Uncheck a brand in Prismic to take it off the wall.
 
