@@ -1,0 +1,103 @@
+{
+  "format": "custom",
+  "id": "homepage",
+  "label": "Homepage",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "slices": {
+        "type": "Slices",
+        "fieldset": "Slice Zone",
+        "config": {
+          "choices": {
+            "hero": {
+              "type": "SharedSlice"
+            },
+            "proof_strip": {
+              "type": "SharedSlice"
+            },
+            "claim_marquee": {
+              "type": "SharedSlice"
+            },
+            "offer_panels": {
+              "type": "SharedSlice"
+            },
+            "brand_wall": {
+              "type": "SharedSlice"
+            },
+            "claim_grid": {
+              "type": "SharedSlice"
+            },
+            "how_it_works": {
+              "type": "SharedSlice"
+            },
+            "plan_features": {
+              "type": "SharedSlice"
+            },
+            "testimonial": {
+              "type": "SharedSlice"
+            },
+            "machine_map": {
+              "type": "SharedSlice"
+            },
+            "founder_story": {
+              "type": "SharedSlice"
+            },
+            "team_grid": {
+              "type": "SharedSlice"
+            },
+            "faq": {
+              "type": "SharedSlice"
+            },
+            "cta_banner": {
+              "type": "SharedSlice"
+            },
+            "hubspot_form": {
+              "type": "SharedSlice"
+            },
+            "image_text": {
+              "type": "SharedSlice"
+            },
+            "gallery": {
+              "type": "SharedSlice"
+            }
+          }
+        }
+      }
+    },
+    "SEO": {
+      "meta_title": {
+        "type": "Text",
+        "config": {
+          "label": "Meta title",
+          "placeholder": ""
+        }
+      },
+      "meta_description": {
+        "type": "Text",
+        "config": {
+          "label": "Meta description",
+          "placeholder": ""
+        }
+      },
+      "og_image": {
+        "type": "Image",
+        "config": {
+          "label": "OG image",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "noindex": {
+        "type": "Boolean",
+        "config": {
+          "label": "No index",
+          "default_value": false,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "legal_text",
+  "type": "SharedSlice",
+  "name": "LegalText",
+  "description": "Long legal copy",
+  "variations": [
+    {
+      "id": "default",
+      "name": "default",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Default",
+      "primary": {
+        "title": {
+          "type": "Text",
+          "config": {
+            "label": "Title",
+            "placeholder": ""
+          }
+        },
+        "updated": {
+          "type": "Date",
+          "config": {
+            "label": "Last updated",
+            "placeholder": ""
+          }
+        },
+        "show_toc": {
+          "type": "Boolean",
+          "config": {
+            "label": "Show table of contents",
+            "default_value": false,
+            "placeholder_true": "Yes",
+            "placeholder_false": "No"
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

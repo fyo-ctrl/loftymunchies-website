@@ -1,0 +1,146 @@
+{
+  "id": "cta_banner",
+  "type": "SharedSlice",
+  "name": "CTABanner",
+  "description": "Closing call to action",
+  "variations": [
+    {
+      "id": "twoButtons",
+      "name": "twoButtons",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Two buttons",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "cta1_label": {
+          "type": "Text",
+          "config": {
+            "label": "CTA 1 label",
+            "placeholder": ""
+          }
+        },
+        "cta1_link": {
+          "type": "Link",
+          "config": {
+            "label": "CTA 1 link",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": false,
+            "repeat": false
+          }
+        },
+        "cta2_label": {
+          "type": "Text",
+          "config": {
+            "label": "CTA 2 label",
+            "placeholder": ""
+          }
+        },
+        "cta2_link": {
+          "type": "Link",
+          "config": {
+            "label": "CTA 2 link",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": false,
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "withHubSpotForm",
+      "name": "withHubSpotForm",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Banner with a HubSpot form",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "form_selector": {
+          "type": "Select",
+          "config": {
+            "label": "Form",
+            "options": [
+              "snackbox",
+              "vending",
+              "contact"
+            ],
+            "default_value": "contact"
+          }
+        },
+        "portal_id": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot portal ID",
+            "placeholder": ""
+          }
+        },
+        "form_id": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot form ID",
+            "placeholder": ""
+          }
+        },
+        "region": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot region",
+            "placeholder": ""
+          }
+        },
+        "consent_note": {
+          "type": "Text",
+          "config": {
+            "label": "Consent note",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

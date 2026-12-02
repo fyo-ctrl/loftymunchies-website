@@ -1,0 +1,120 @@
+{
+  "format": "custom",
+  "id": "brand",
+  "label": "Brand",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID",
+          "placeholder": ""
+        }
+      },
+      "name": {
+        "type": "Text",
+        "config": {
+          "label": "Name",
+          "placeholder": ""
+        }
+      },
+      "logo": {
+        "type": "Image",
+        "config": {
+          "label": "Logo",
+          "constraint": {},
+          "thumbnails": []
+        }
+      },
+      "logo_on_dark": {
+        "type": "Boolean",
+        "config": {
+          "label": "Logo on dark",
+          "default_value": false,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      },
+      "monochrome": {
+        "type": "Boolean",
+        "config": {
+          "label": "Monochrome mask",
+          "default_value": false,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      },
+      "category": {
+        "type": "Select",
+        "config": {
+          "label": "Category",
+          "options": [
+            "savoury",
+            "sweet",
+            "functional",
+            "drinks"
+          ],
+          "default_value": "savoury"
+        }
+      },
+      "origin_town": {
+        "type": "Text",
+        "config": {
+          "label": "Origin town",
+          "placeholder": ""
+        }
+      },
+      "short_description": {
+        "type": "StructuredText",
+        "config": {
+          "label": "Short description",
+          "placeholder": "",
+          "allowTargetBlank": true,
+          "single": "paragraph"
+        }
+      },
+      "website": {
+        "type": "Link",
+        "config": {
+          "label": "Website",
+          "placeholder": "",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": false,
+          "repeat": false
+        }
+      },
+      "instagram": {
+        "type": "Link",
+        "config": {
+          "label": "Instagram",
+          "placeholder": "",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": false,
+          "repeat": false
+        }
+      },
+      "permission_confirmed": {
+        "type": "Boolean",
+        "config": {
+          "label": "Permission confirmed",
+          "default_value": false,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      },
+      "featured": {
+        "type": "Boolean",
+        "config": {
+          "label": "Featured",
+          "default_value": false,
+          "placeholder_true": "Yes",
+          "placeholder_false": "No"
+        }
+      }
+    }
+  }
+}
