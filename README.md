@@ -52,7 +52,7 @@ Copy `.env.example`. None of these are required for the seed site to render.
 | `PRISMIC_WRITE_TOKEN` | Your machine only | Permanent write token for `npm run migrate`. Do not put this on the Worker. |
 | `PRISMIC_ACCESS_TOKEN` | Optional | The Content API is public. Set this only if the repository is later made private. |
 
-HubSpot IDs are read from the slice, then the `settings` document, then these env vars. If none are set, the form becomes an email and WhatsApp fallback to hello@loftymunchies.com. Embedded HubSpot and GA4 wait for Cookiebot consent (marketing and statistics).
+HubSpot IDs are read from the slice, then the `settings` document, then these env vars. If none are set, or until the visitor allows marketing cookies, the form is an email and WhatsApp fallback to hello@loftymunchies.com. After consent the page loads HubSpot’s v4 embed (`https://js-<region>.hsforms.net/forms/embed/<portalId>.js`) once per portal. A submit message (`hsFormCallback` / `onFormSubmitted`) sends the visitor to the thank-you page. If that message does not arrive from a v4 form, set the thank-you redirect on the form in HubSpot (English `/thank-you`, Portuguese `/pt/obrigado`). GA4 waits for statistics consent.
 
 Cookiebot (`data-cbid="2e2300ea-576b-4ef2-9657-365da9af5222"`) is the first script on every page. The cookie declaration script is only on the cookie policy pages.
 

@@ -1,16 +1,73 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useState } from "react";
 
 type FormKind = "snackbox" | "vending" | "contact";
 
 declare global {
   interface Window {
     Cookiebot?: { consent?: { marketing?: boolean; statistics?: boolean }; renew?: () => void };
-    hbspt?: { forms: { create: (options: Record<string, unknown>) => void } };
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
   }
+}
+
+const hubspotScripts = new Set<string>();
+const thankYouByForm = new Map<string, string>();
+let hubspotListener = false;
+
+function hubspotSrc(region: string, portalId: string) {
+  const safe = region.replace(/[^a-z0-9]/gi, "") || "eu1";
+  return `https://js-${safe}.hsforms.net/forms/embed/${portalId}.js`;
+}
+
+function formIdFromMessage(data: unknown): string | undefined {
+  if (!data || typeof data !== "object") return undefined;
+  const record = data as { id?: unknown; formId?: unknown; data?: { formId?: unknown; id?: unknown } };
+  const candidate = record.formId ?? record.id ?? record.data?.formId ?? record.data?.id;
+  return typeof candidate === "string" ? candidate : undefined;
+}
+
+function isHubSpotSubmit(data: unknown) {
+  if (typeof data === "string") return data.includes("onFormSubmitted");
+  if (!data || typeof data !== "object") return false;
+  const record = data as { type?: unknown; eventName?: unknown };
+  return record.eventName === "onFormSubmitted" && (record.type === "hsFormCallback" || record.type == null || typeof record.type === "string");
+}
+
+function onHubSpotMessage(event: MessageEvent) {
+  if (!isHubSpotSubmit(event.data)) return;
+  const formId = formIdFromMessage(event.data);
+  const target = (formId && thankYouByForm.get(formId)) || (thankYouByForm.size === 1 ? [...thankYouByForm.values()][0] : undefined);
+  if (target) window.location.assign(target);
+}
+
+function watchThankYou(formId: string, thankYou: string) {
+  thankYouByForm.set(formId, thankYou);
+  if (!hubspotListener) {
+    window.addEventListener("message", onHubSpotMessage);
+    hubspotListener = true;
+  }
+  return () => {
+    if (thankYouByForm.get(formId) === thankYou) thankYouByForm.delete(formId);
+    if (thankYouByForm.size === 0 && hubspotListener) {
+      window.removeEventListener("message", onHubSpotMessage);
+      hubspotListener = false;
+    }
+  };
+}
+
+function ensureHubSpotScript(src: string) {
+  if (hubspotScripts.has(src) || document.querySelector(`script[data-lofty-hubspot="${src}"]`)) {
+    hubspotScripts.add(src);
+    return;
+  }
+  const script = document.createElement("script");
+  script.src = src;
+  script.defer = true;
+  script.dataset.loftyHubspot = src;
+  document.head.appendChild(script);
+  hubspotScripts.add(src);
 }
 
 function marketingAllowed() {
@@ -38,9 +95,9 @@ export function HubSpotEmbed({
   email: string;
   whatsapp: string;
 }) {
-  const target = useId().replace(/:/g, "");
   const [ready, setReady] = useState(false);
   const canEmbed = Boolean(portalId && formId);
+  const safeRegion = region || "eu1";
 
   useEffect(() => {
     const sync = () => setReady(marketingAllowed());
@@ -55,32 +112,14 @@ export function HubSpotEmbed({
 
   useEffect(() => {
     if (!ready || !canEmbed) return;
-    const mount = () => {
-      window.hbspt?.forms.create({
-        region: region || "eu1",
-        portalId,
-        formId,
-        target: `#${target}`,
-        onFormSubmitted: () => {
-          window.location.href = thankYou;
-        },
-      });
-    };
-    if (window.hbspt) {
-      mount();
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://js.hsforms.net/forms/embed/v2.js";
-    script.async = true;
-    script.onload = mount;
-    document.body.appendChild(script);
-  }, [ready, canEmbed, portalId, formId, region, target, thankYou]);
+    ensureHubSpotScript(hubspotSrc(safeRegion, portalId));
+    return watchThankYou(formId, thankYou);
+  }, [ready, canEmbed, portalId, formId, safeRegion, thankYou]);
 
   if (ready && canEmbed) {
     return (
-      <div className="form-card" id={kind === "contact" ? undefined : undefined}>
-        <div id={target} />
+      <div className="form-card">
+        <div className="hs-form-frame" data-region={safeRegion} data-form-id={formId} data-portal-id={portalId} />
         {consent ? <p className="consent">{consent}</p> : null}
       </div>
     );

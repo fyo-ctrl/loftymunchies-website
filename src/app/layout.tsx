@@ -1,7 +1,17 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const COOKIEBOT = `(function(){var p=location.pathname;var pt=p==="/pt"||p.indexOf("/pt/")===0;document.documentElement.lang=pt?"pt-PT":"en-GB";document.write('<script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="2e2300ea-576b-4ef2-9657-365da9af5222" data-blockingmode="auto" data-culture="'+(pt?"PT":"EN")+'" type="text/javascript"><\\/script>');})();`;
+// Only double quotes: Next escapes single quotes inside inline scripts, which
+// turned the old culture concatenation into a literal attribute value.
+const COOKIEBOT = [
+  "(function(){",
+  "var p=location.pathname;",
+  "var pt=p===\"/pt\"||p.indexOf(\"/pt/\")===0;",
+  "document.documentElement.lang=pt?\"pt-PT\":\"en-GB\";",
+  "var culture=pt?\"PT\":\"EN\";",
+  "document.write(\"<script id=\\\"Cookiebot\\\" src=\\\"https://consent.cookiebot.com/uc.js\\\" data-cbid=\\\"2e2300ea-576b-4ef2-9657-365da9af5222\\\" data-blockingmode=\\\"auto\\\" data-culture=\\\"\"+culture+\"\\\" type=\\\"text/javascript\\\"></scr\"+\"ipt>\");",
+  "})();",
+].join("");
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.loftymunchies.com"),
