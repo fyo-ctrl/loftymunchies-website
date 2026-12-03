@@ -42,11 +42,11 @@ Copy `.env.example`. None of these are required for the seed site to render.
 | Variable | Where | Purpose |
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | Worker / local | Canonical URL, sitemap, Open Graph. Defaults to `https://www.loftymunchies.com`. |
-| `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` | Worker / local | Fallback HubSpot portal ID. |
-| `NEXT_PUBLIC_HUBSPOT_REGION` | Worker / local | HubSpot region. Defaults to `eu1`. |
-| `NEXT_PUBLIC_HUBSPOT_FORM_SNACKBOX` | Worker / local | Snack box quote form ID. |
-| `NEXT_PUBLIC_HUBSPOT_FORM_VENDING` | Worker / local | Vending host enquiry form ID. |
-| `NEXT_PUBLIC_HUBSPOT_FORM_CONTACT` | Worker / local | General contact form ID. |
+| `NEXT_PUBLIC_HUBSPOT_PORTAL_ID` | Worker / local | HubSpot portal ID. Production default `147844553` (EU). |
+| `NEXT_PUBLIC_HUBSPOT_REGION` | Worker / local | HubSpot region. Production default `eu1`. |
+| `NEXT_PUBLIC_HUBSPOT_FORM_SNACKBOX` | Worker / local | Snack box quote form. Production default `f7c3630e-cc3e-4716-b978-58a22a4f10f4`. |
+| `NEXT_PUBLIC_HUBSPOT_FORM_VENDING` | Worker / local | Vending host enquiry form. Production default `bff5c1f3-84a4-4e0e-8c94-bad11ad80e66`. |
+| `NEXT_PUBLIC_HUBSPOT_FORM_CONTACT` | Worker / local | General contact form. Production default `b6e98ebc-a557-4a50-9936-5b5eb3dd9084`. |
 | `NEXT_PUBLIC_GA_ID` | Worker / local | GA4 measurement ID. Omitted entirely when unset. Loaded only after Cookiebot statistics consent. |
 | `PRISMIC_REVALIDATE_SECRET` | Worker secret | Protects `POST /api/revalidate`. |
 | `PRISMIC_WRITE_TOKEN` | Your machine only | Permanent write token for `npm run migrate`. Do not put this on the Worker. |
