@@ -670,7 +670,48 @@ export function ImageText({ slice, context }: Props) {
   );
 }
 
-export function Gallery({ slice }: Props) {
+const TILE_COLOURS = ["purple", "orange", "yellow", "green", "peach", "cream"];
+
+function Bestsellers({ slice, locale }: { slice: SliceLike; locale: Locale }) {
+  const tiles = rows(slice.primary.tiles).filter((item) => picture(item.image));
+  const cols = tiles.length <= 5 ? Math.max(tiles.length, 1) : tiles.length % 3 === 0 ? 3 : 4;
+  return (
+    <section className="bestsellers">
+      {str(slice.primary.eyebrow) ? <div className="lbl">{str(slice.primary.eyebrow)}</div> : null}
+      <h2 className="h2"><Rich field={rich(slice.primary.title)} /></h2>
+      <div className="bs-grid" style={{ marginTop: 40, ["--cols" as string]: cols }}>
+        {tiles.map((item, index) => {
+          const photo = picture(item.image);
+          if (!photo) return null;
+          const colour = str(item.background).toLowerCase();
+          const href = hrefFrom(linkField(item.link), locale);
+          const body = (
+            <>
+              <div className="bs-art" data-bg={TILE_COLOURS.includes(colour) ? colour : "purple"}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={photo.url} alt={photo.alt} loading="lazy" data-wide={photo.width / photo.height > 2 ? "" : undefined} />
+                {str(item.sticker) ? <span className="bs-sticker">{str(item.sticker)}</span> : null}
+              </div>
+              <div className="bs-brand">{str(item.brand)}</div>
+              {str(item.description) ? <p className="bs-desc">{str(item.description)}</p> : null}
+            </>
+          );
+          return href ? (
+            href.startsWith("/") ? <Link key={`${photo.url}-${index}`} className="bs-tile" href={href}>{body}</Link> : <a key={`${photo.url}-${index}`} className="bs-tile" href={href}>{body}</a>
+          ) : (
+            <div key={`${photo.url}-${index}`} className="bs-tile">{body}</div>
+          );
+        })}
+      </div>
+      <div className="bs-cta">
+        <Cta className="btn p" label={str(slice.primary.cta_label)} href={hrefFrom(linkField(slice.primary.cta_link), locale)} />
+      </div>
+    </section>
+  );
+}
+
+export function Gallery({ slice, context }: Props) {
+  if (slice.variation === "bestsellers") return <Bestsellers slice={slice} locale={site(context).locale} />;
   const images = rows(slice.primary.images);
   if (slice.variation === "carousel") {
     return (

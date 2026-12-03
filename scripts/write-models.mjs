@@ -345,6 +345,20 @@ const slices = [
       title: rich("Title", "heading1", ["highlight"]),
       images: group("Images", { image: image("Image"), caption: text("Caption") }),
     }),
+    variation("bestsellers", "bestsellers", "Bestsellers: coloured product tiles with a sticker", {
+      eyebrow: text("Eyebrow"),
+      title: rich("Title", "heading1", ["highlight"]),
+      tiles: group("Tiles", {
+        image: image("Product image (transparent PNG cut-out)"),
+        background: select("Tile colour", ["Purple", "Orange", "Yellow", "Green", "Peach", "Cream"], "Purple"),
+        sticker: text("Sticker text (keep it short and true)"),
+        brand: text("Brand name"),
+        description: text("One-line description"),
+        link: link("Link (optional)"),
+      }),
+      cta_label: text("Button label"),
+      cta_link: link("Button link"),
+    }),
   ]),
   slice("legal_text", "LegalText", "Long legal copy", [
     variation("default", "default", "Default", {

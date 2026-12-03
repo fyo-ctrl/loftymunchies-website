@@ -439,15 +439,18 @@ function build(locale: Locale): Doc[] {
         cta_label: t(locale, "Request a tailored quote →", "Pedir orçamento à medida →"),
         cta_link: webLink(`${p["snack-boxes"]}#quote`),
       }),
-      sl("box-gallery", "gallery", "grid", {
+      sl("box-gallery", "gallery", "bestsellers", {
         eyebrow: t(locale, "A look inside", "Por dentro"),
-        title: heading(t(locale, "What lands\non the table.", "O que chega\nà mesa.")),
-        images: [
-          { image: image("/images/box-spread.webp", t(locale, "Snack box spread", "Seleção da caixa"), 1600, 1200), caption: t(locale, "The weekly mix", "A seleção da semana") },
-          { image: image("/images/box-wood.webp", t(locale, "Snacks on a table", "Snacks em cima da mesa"), 800, 600), caption: t(locale, "Ready to share", "Prontos a partilhar") },
-          { image: image("/images/snackpile.webp", t(locale, "Lofty snack pile", "Pilha de snacks Lofty"), 1600, 1200), caption: t(locale, "Portuguese makers", "Produtores portugueses") },
-          { image: image("/images/box-overhead.webp", t(locale, "Overhead of a snack selection", "Vista de cima de uma seleção"), 1600, 1068), caption: t(locale, "Sweet, savoury, functional", "Doce, salgado, funcional") },
+        title: heading(t(locale, "Our bestsellers.", "Os mais vendidos.")),
+        tiles: [
+          { image: image("https://images.prismic.io/292cbe87/M_C6-9YpczAlLyTx_bestseller-bettery-caramel-bar.png?auto=format,compress", "Bettery Caramel Zero Bar", 900, 268), background: "Yellow", sticker: t(locale, "Best seller", "Mais vendido"), brand: "Bettery", description: t(locale, "Caramel Zero Bar: 15 g of plant protein and zero sugars.", "Barra Zero de caramelo: 15 g de proteína vegetal e zero açúcares."), link: webLink(`${p.brands}`) },
+          { image: image("https://images.prismic.io/292cbe87/KjVefiTHzg4OtzQG_bestseller-why-not-peach-ginger.png?auto=format,compress", "Why Not peach and ginger soda can", 495, 900), background: "Purple", sticker: t(locale, "Organic", "Biológico"), brand: "Why Not", description: t(locale, "Peach and ginger fruit soda, lightly fizzy.", "Refrigerante de pêssego e gengibre, com gás leve."), link: webLink(`${p.brands}`) },
+          { image: image("https://images.prismic.io/292cbe87/7yAKNZ7dgyCC45Dr_bestseller-ohmysnacks-protein-cake.png?auto=format,compress", "Oh!MySnacks Protein Cake pack", 886, 900), background: "Peach", sticker: t(locale, "Protein", "Proteína"), brand: "Oh!MySnacks", description: t(locale, "Protein cake with collagen and no added sugar.", "Bolo proteico com colagénio e sem açúcar adicionado."), link: webLink(`${p.brands}`) },
+          { image: image("https://images.prismic.io/292cbe87/nF-QAVlDd60vxQeC_bestseller-urban-foods-hummus-chips.png?auto=format,compress", "Urban Foods Hummus Chips pack", 319, 534), background: "Orange", sticker: t(locale, "Vegan", "Vegan"), brand: "Urban Foods", description: t(locale, "Crunchy chickpea chips, made in Portugal.", "Chips crocantes de grão-de-bico, feitas em Portugal."), link: webLink(`${p.brands}`) },
+          { image: image("https://images.prismic.io/292cbe87/iqi7oZ77i4Ysaa3e_bestseller-hey-kay-energy.png?auto=format,compress", "Hey Kay Energy can", 327, 900), background: "Green", sticker: "22 kcal", brand: "Hey Kay", description: t(locale, "Organic soda with yerba mate and lemon.", "Refrigerante biológico com erva-mate e limão."), link: webLink(`${p.brands}`) },
         ],
+        cta_label: t(locale, "See all our brands →", "Ver todas as marcas →"),
+        cta_link: webLink(p.brands),
       }),
       sl("box-brands", "brand_wall", "marquee", {
         eyebrow: t(locale, "In rotation", "Em rotação"),
