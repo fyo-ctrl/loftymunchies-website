@@ -1,0 +1,222 @@
+{
+  "id": "gallery",
+  "type": "SharedSlice",
+  "name": "Gallery",
+  "description": "Photos of machines, boxes and spaces",
+  "variations": [
+    {
+      "id": "grid",
+      "name": "grid",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Grid",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "images": {
+          "type": "Group",
+          "config": {
+            "label": "Images",
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "carousel",
+      "name": "carousel",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Carousel",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "images": {
+          "type": "Group",
+          "config": {
+            "label": "Images",
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "caption": {
+                "type": "Text",
+                "config": {
+                  "label": "Caption",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "bestsellers",
+      "name": "bestsellers",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Bestsellers: coloured product tiles with a sticker",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "tiles": {
+          "type": "Group",
+          "config": {
+            "label": "Tiles",
+            "fields": {
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Product image (transparent PNG cut-out)",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "background": {
+                "type": "Select",
+                "config": {
+                  "label": "Tile colour",
+                  "options": [
+                    "Purple",
+                    "Orange",
+                    "Yellow",
+                    "Green",
+                    "Peach",
+                    "Cream"
+                  ],
+                  "default_value": "Purple"
+                }
+              },
+              "sticker": {
+                "type": "Text",
+                "config": {
+                  "label": "Sticker text (keep it short and true)",
+                  "placeholder": ""
+                }
+              },
+              "brand": {
+                "type": "Text",
+                "config": {
+                  "label": "Brand name",
+                  "placeholder": ""
+                }
+              },
+              "description": {
+                "type": "Text",
+                "config": {
+                  "label": "One-line description",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link (optional)",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        "cta_label": {
+          "type": "Text",
+          "config": {
+            "label": "Button label",
+            "placeholder": ""
+          }
+        },
+        "cta_link": {
+          "type": "Link",
+          "config": {
+            "label": "Button link",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": false,
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

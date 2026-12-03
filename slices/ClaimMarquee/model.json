@@ -1,0 +1,58 @@
+{
+  "id": "claim_marquee",
+  "type": "SharedSlice",
+  "name": "ClaimMarquee",
+  "description": "Scrolling strip of brand claims",
+  "variations": [
+    {
+      "id": "default",
+      "name": "default",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "On paper",
+      "primary": {
+        "items": {
+          "type": "Group",
+          "config": {
+            "label": "Items",
+            "fields": {
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "onColour",
+      "name": "onColour",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "On colour",
+      "primary": {
+        "items": {
+          "type": "Group",
+          "config": {
+            "label": "Items",
+            "fields": {
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

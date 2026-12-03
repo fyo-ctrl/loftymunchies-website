@@ -1,0 +1,45 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "lofty",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "lofty"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "ff416ea751fd4733b307dcedb1644006"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "NEXT_TAG_CACHE_D1",
+      "database_name": "lofty-tag-cache",
+      "database_id": "7f630b01-6de6-49bc-968f-fe7784996abe"
+    }
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://lofty.loftymunchies.workers.dev",
+    "NEXT_PUBLIC_HUBSPOT_REGION": "eu1",
+    "NEXT_PUBLIC_HUBSPOT_PORTAL_ID": "147844553",
+    "NEXT_PUBLIC_HUBSPOT_FORM_SNACKBOX": "f7c3630e-cc3e-4716-b978-58a22a4f10f4",
+    "NEXT_PUBLIC_HUBSPOT_FORM_VENDING": "bff5c1f3-84a4-4e0e-8c94-bad11ad80e66",
+    "NEXT_PUBLIC_HUBSPOT_FORM_CONTACT": "b6e98ebc-a557-4a50-9936-5b5eb3dd9084"
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "proof_strip",
+  "type": "SharedSlice",
+  "name": "ProofStrip",
+  "description": "Client logos and key figures",
+  "variations": [
+    {
+      "id": "logosAndStats",
+      "name": "logosAndStats",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Logos and stats",
+      "primary": {
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Label",
+            "placeholder": ""
+          }
+        },
+        "logos": {
+          "type": "Group",
+          "config": {
+            "label": "Client logos",
+            "fields": {
+              "logo": {
+                "type": "Image",
+                "config": {
+                  "label": "Logo",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              },
+              "height": {
+                "type": "Number",
+                "config": {
+                  "label": "Height",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        },
+        "stats": {
+          "type": "Group",
+          "config": {
+            "label": "Stats",
+            "fields": {
+              "value": {
+                "type": "Text",
+                "config": {
+                  "label": "Value",
+                  "placeholder": ""
+                }
+              },
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": ""
+                }
+              },
+              "is_example": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Example",
+                  "default_value": false,
+                  "placeholder_true": "Yes",
+                  "placeholder_false": "No"
+                }
+              }
+            }
+          }
+        },
+        "example_label": {
+          "type": "Text",
+          "config": {
+            "label": "Example label",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "logosOnly",
+      "name": "logosOnly",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Logos only",
+      "primary": {
+        "label": {
+          "type": "Text",
+          "config": {
+            "label": "Label",
+            "placeholder": ""
+          }
+        },
+        "logos": {
+          "type": "Group",
+          "config": {
+            "label": "Client logos",
+            "fields": {
+              "logo": {
+                "type": "Image",
+                "config": {
+                  "label": "Logo",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "name": {
+                "type": "Text",
+                "config": {
+                  "label": "Name",
+                  "placeholder": ""
+                }
+              },
+              "link": {
+                "type": "Link",
+                "config": {
+                  "label": "Link",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              },
+              "height": {
+                "type": "Number",
+                "config": {
+                  "label": "Height",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "statsOnly",
+      "name": "statsOnly",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Stats only",
+      "primary": {
+        "stats": {
+          "type": "Group",
+          "config": {
+            "label": "Stats",
+            "fields": {
+              "value": {
+                "type": "Text",
+                "config": {
+                  "label": "Value",
+                  "placeholder": ""
+                }
+              },
+              "label": {
+                "type": "Text",
+                "config": {
+                  "label": "Label",
+                  "placeholder": ""
+                }
+              },
+              "is_example": {
+                "type": "Boolean",
+                "config": {
+                  "label": "Example",
+                  "default_value": false,
+                  "placeholder_true": "Yes",
+                  "placeholder_false": "No"
+                }
+              }
+            }
+          }
+        },
+        "example_label": {
+          "type": "Text",
+          "config": {
+            "label": "Example label",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

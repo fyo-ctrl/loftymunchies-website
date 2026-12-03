@@ -1,0 +1,98 @@
+{
+  "id": "claim_grid",
+  "type": "SharedSlice",
+  "name": "ClaimGrid",
+  "description": "Value propositions",
+  "variations": [
+    {
+      "id": "four",
+      "name": "four",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Four items",
+      "primary": {
+        "items": {
+          "type": "Group",
+          "config": {
+            "label": "Items",
+            "fields": {
+              "color": {
+                "type": "Select",
+                "config": {
+                  "label": "Colour",
+                  "options": [
+                    "orange",
+                    "green",
+                    "yellow",
+                    "purple"
+                  ],
+                  "default_value": "orange"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "three",
+      "name": "three",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Three items",
+      "primary": {
+        "items": {
+          "type": "Group",
+          "config": {
+            "label": "Items",
+            "fields": {
+              "color": {
+                "type": "Select",
+                "config": {
+                  "label": "Colour",
+                  "options": [
+                    "orange",
+                    "green",
+                    "yellow",
+                    "purple"
+                  ],
+                  "default_value": "orange"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "text": {
+                "type": "Text",
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

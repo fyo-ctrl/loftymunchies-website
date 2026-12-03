@@ -1,0 +1,191 @@
+{
+  "id": "brand_wall",
+  "type": "SharedSlice",
+  "name": "BrandWall",
+  "description": "Maker brand logos",
+  "variations": [
+    {
+      "id": "marquee",
+      "name": "marquee",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Two scrolling rows",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "row_one": {
+          "type": "Group",
+          "config": {
+            "label": "First row",
+            "fields": {
+              "brand": {
+                "type": "Link",
+                "config": {
+                  "label": "Brand",
+                  "select": "document",
+                  "customtypes": [
+                    "brand"
+                  ],
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        "row_two": {
+          "type": "Group",
+          "config": {
+            "label": "Second row",
+            "fields": {
+              "brand": {
+                "type": "Link",
+                "config": {
+                  "label": "Brand",
+                  "select": "document",
+                  "customtypes": [
+                    "brand"
+                  ],
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        "footer_note": {
+          "type": "Text",
+          "config": {
+            "label": "Footer note",
+            "placeholder": ""
+          }
+        },
+        "cta_label": {
+          "type": "Text",
+          "config": {
+            "label": "CTA label",
+            "placeholder": ""
+          }
+        },
+        "cta_link": {
+          "type": "Link",
+          "config": {
+            "label": "CTA link",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": false,
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "grid",
+      "name": "grid",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Filterable grid",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "brands": {
+          "type": "Group",
+          "config": {
+            "label": "Brands",
+            "fields": {
+              "brand": {
+                "type": "Link",
+                "config": {
+                  "label": "Brand",
+                  "select": "document",
+                  "customtypes": [
+                    "brand"
+                  ],
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        "footer_note": {
+          "type": "Text",
+          "config": {
+            "label": "Footer note",
+            "placeholder": ""
+          }
+        },
+        "cta_label": {
+          "type": "Text",
+          "config": {
+            "label": "CTA label",
+            "placeholder": ""
+          }
+        },
+        "cta_link": {
+          "type": "Link",
+          "config": {
+            "label": "CTA link",
+            "placeholder": "",
+            "select": null,
+            "allowTargetBlank": true,
+            "allowText": false,
+            "repeat": false
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

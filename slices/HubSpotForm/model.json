@@ -1,0 +1,164 @@
+{
+  "id": "hubspot_form",
+  "type": "SharedSlice",
+  "name": "HubSpotForm",
+  "description": "Embedded HubSpot form",
+  "variations": [
+    {
+      "id": "inline",
+      "name": "inline",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Form under the intro",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+          }
+        },
+        "form_selector": {
+          "type": "Select",
+          "config": {
+            "label": "Form",
+            "options": [
+              "snackbox",
+              "vending",
+              "contact"
+            ],
+            "default_value": "contact"
+          }
+        },
+        "portal_id": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot portal ID",
+            "placeholder": ""
+          }
+        },
+        "form_id": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot form ID",
+            "placeholder": ""
+          }
+        },
+        "region": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot region",
+            "placeholder": ""
+          }
+        },
+        "consent_note": {
+          "type": "Text",
+          "config": {
+            "label": "Consent note",
+            "placeholder": ""
+          }
+        },
+        "fallback_text": {
+          "type": "Text",
+          "config": {
+            "label": "Fallback text",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "split",
+      "name": "split",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Text on the left, form on the right",
+      "primary": {
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+          }
+        },
+        "form_selector": {
+          "type": "Select",
+          "config": {
+            "label": "Form",
+            "options": [
+              "snackbox",
+              "vending",
+              "contact"
+            ],
+            "default_value": "snackbox"
+          }
+        },
+        "portal_id": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot portal ID",
+            "placeholder": ""
+          }
+        },
+        "form_id": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot form ID",
+            "placeholder": ""
+          }
+        },
+        "region": {
+          "type": "Text",
+          "config": {
+            "label": "HubSpot region",
+            "placeholder": ""
+          }
+        },
+        "consent_note": {
+          "type": "Text",
+          "config": {
+            "label": "Consent note",
+            "placeholder": ""
+          }
+        },
+        "fallback_text": {
+          "type": "Text",
+          "config": {
+            "label": "Fallback text",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

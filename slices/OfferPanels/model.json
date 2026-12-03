@@ -1,0 +1,274 @@
+{
+  "id": "offer_panels",
+  "type": "SharedSlice",
+  "name": "OfferPanels",
+  "description": "Snack boxes and vending side by side",
+  "variations": [
+    {
+      "id": "twoUp",
+      "name": "twoUp",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Two offers",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "panels": {
+          "type": "Group",
+          "config": {
+            "label": "Panels",
+            "fields": {
+              "tag": {
+                "type": "Text",
+                "config": {
+                  "label": "Tag",
+                  "placeholder": ""
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_style": {
+                "type": "Select",
+                "config": {
+                  "label": "Image style",
+                  "options": [
+                    "photo",
+                    "cutout"
+                  ],
+                  "default_value": "photo"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "body": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Body",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "single": "paragraph"
+                }
+              },
+              "bullets": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Bullets",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+                }
+              },
+              "primary_label": {
+                "type": "Text",
+                "config": {
+                  "label": "Primary CTA label",
+                  "placeholder": ""
+                }
+              },
+              "primary_link": {
+                "type": "Link",
+                "config": {
+                  "label": "Primary CTA link",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              },
+              "secondary_label": {
+                "type": "Text",
+                "config": {
+                  "label": "Secondary link label",
+                  "placeholder": ""
+                }
+              },
+              "secondary_link": {
+                "type": "Link",
+                "config": {
+                  "label": "Secondary link",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "single",
+      "name": "single",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "One feature row",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "panels": {
+          "type": "Group",
+          "config": {
+            "label": "Panels",
+            "fields": {
+              "tag": {
+                "type": "Text",
+                "config": {
+                  "label": "Tag",
+                  "placeholder": ""
+                }
+              },
+              "image": {
+                "type": "Image",
+                "config": {
+                  "label": "Image",
+                  "constraint": {},
+                  "thumbnails": []
+                }
+              },
+              "image_style": {
+                "type": "Select",
+                "config": {
+                  "label": "Image style",
+                  "options": [
+                    "photo",
+                    "cutout"
+                  ],
+                  "default_value": "photo"
+                }
+              },
+              "title": {
+                "type": "Text",
+                "config": {
+                  "label": "Title",
+                  "placeholder": ""
+                }
+              },
+              "body": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Body",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "single": "paragraph"
+                }
+              },
+              "bullets": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Bullets",
+                  "placeholder": "",
+                  "allowTargetBlank": true,
+                  "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+                }
+              },
+              "primary_label": {
+                "type": "Text",
+                "config": {
+                  "label": "Primary CTA label",
+                  "placeholder": ""
+                }
+              },
+              "primary_link": {
+                "type": "Link",
+                "config": {
+                  "label": "Primary CTA link",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              },
+              "secondary_label": {
+                "type": "Text",
+                "config": {
+                  "label": "Secondary link label",
+                  "placeholder": ""
+                }
+              },
+              "secondary_link": {
+                "type": "Link",
+                "config": {
+                  "label": "Secondary link",
+                  "placeholder": "",
+                  "select": null,
+                  "allowTargetBlank": true,
+                  "allowText": false,
+                  "repeat": false
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
