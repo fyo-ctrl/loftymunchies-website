@@ -137,12 +137,12 @@ details.qa p{font:400 16px/1.65 var(--sans);color:var(--muted);margin:12px 24px 
 .final .g .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:150px;color:var(--cream)}
 .final .formside{padding:48px 40px;background:rgba(255,250,244,.08)}
 footer.site{display:grid;grid-template-columns:1fr auto;gap:20px;padding:0 var(--pad) 56px;font:500 13px var(--sans);color:var(--soft)}
-footer.site .legal{display:flex;gap:24px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;flex-wrap:wrap;justify-content:flex-end}
+footer.site .legal{display:flex;align-items:baseline;gap:24px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;flex-wrap:wrap;justify-content:flex-end}
 footer.site .entity{margin-top:8px}
 footer.site .notice{grid-column:1 / -1;max-width:760px}
 footer.site .notice p{font:400 13px/1.6 var(--sans);color:var(--soft)}
 footer.site .notice a{text-decoration:underline}
-footer.site button.linkish{font:inherit;letter-spacing:.08em;text-transform:uppercase;font-size:11px;color:inherit}
+footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;margin:0;display:inline;appearance:none;-webkit-appearance:none;cursor:pointer;vertical-align:baseline}
 .mapnote{margin-top:16px;font:500 12px var(--sans);color:var(--soft)}
 .oc .img.cut{background:radial-gradient(120% 90% at 50% 60%,#FFD7B5 0%,#FFE5CE 55%,#FFF1E4 100%)}
 .oc .img.cut img{position:absolute;left:50%;top:50%;height:114%;width:auto;max-width:none;object-fit:contain;transform:translate(-50%,-50%);filter:drop-shadow(0 18px 24px rgba(59,42,71,.18))}
