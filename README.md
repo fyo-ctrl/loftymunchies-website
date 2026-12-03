@@ -113,15 +113,26 @@ Brand documents are seeded with `permission_confirmed` on, because the approved 
 
 ## Deploy on Cloudflare
 
-The Worker name is `lofty` (`wrangler.jsonc`). Pages are statically generated. Publishing in Prismic updates the live site through on-demand revalidation, not a rebuild. That needs two free-tier resources. Durable Objects are not used, so this stays on the Workers free plan.
+The Worker name is `lofty` (`wrangler.jsonc`). A manual preview is already deployed at https://lofty.loftymunchies.workers.dev. Pages are statically generated. Publishing in Prismic updates the live site through on-demand revalidation, not a rebuild.
+
+R2 cannot be enabled on this account without a paid subscription, so the incremental page cache uses Workers KV (`NEXT_INC_CACHE_KV`). Tag revalidation uses D1 (`NEXT_TAG_CACHE_D1`, database `lofty-tag-cache`). Durable Objects are not used. Switch the cache back to R2 in `open-next.config.ts` once R2 is enabled.
+
+The committed ids are the ones on the preview account:
+
+- KV namespace `ff416ea751fd4733b307dcedb1644006`
+- D1 database `7f630b01-6de6-49bc-968f-fe7784996abe`
+
+`NEXT_PUBLIC_SITE_URL` in `wrangler.jsonc` is the workers.dev preview. Change it to `https://www.loftymunchies.com` when the custom domain is attached. `NEXT_PUBLIC_*` values are inlined at build time, so set them before `npm run deploy`.
+
+To recreate the resources on another account:
 
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create lofty-next-cache
+npx wrangler kv namespace create NEXT_INC_CACHE_KV
 npx wrangler d1 create lofty-tag-cache
 ```
 
-Copy the D1 `database_id` into `wrangler.jsonc` (`NEXT_TAG_CACHE_D1`). The committed id is a placeholder and will not deploy.
+Put the new KV `id` and D1 `database_id` into `wrangler.jsonc`.
 
 Create the tag table (the deploy command also tries to create it):
 
@@ -163,7 +174,7 @@ In the Prismic repository, Settings → Webhooks → Create:
 - URL: `https://www.loftymunchies.com/api/revalidate`
 - Secret: the same value as `PRISMIC_REVALIDATE_SECRET`
 
-The route accepts the secret as `Authorization: Bearer <secret>`, the header `x-prismic-secret`, or a JSON field `secret` (what Prismic sends). It checks the secret with a SHA-256 compare, then calls `revalidateTag("prismic")` and `revalidatePath` for every page. The next request renders published content into the R2 incremental cache.
+The route accepts the secret as `Authorization: Bearer <secret>`, the header `x-prismic-secret`, or a JSON field `secret` (what Prismic sends). It checks the secret with a SHA-256 compare, then calls `revalidateTag("prismic")` and `revalidatePath` for every page. The next request renders published content into the KV incremental cache.
 
 Triggers: document publish and unpublish are enough.
 

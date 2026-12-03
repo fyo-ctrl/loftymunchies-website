@@ -21,17 +21,21 @@
       "service": "lofty"
     }
   ],
-  "r2_buckets": [
+  "kv_namespaces": [
     {
-      "binding": "NEXT_INC_CACHE_R2_BUCKET",
-      "bucket_name": "lofty-next-cache"
+      "binding": "NEXT_INC_CACHE_KV",
+      "id": "ff416ea751fd4733b307dcedb1644006"
     }
   ],
   "d1_databases": [
     {
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "lofty-tag-cache",
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "7f630b01-6de6-49bc-968f-fe7784996abe"
     }
-  ]
+  ],
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://lofty.loftymunchies.workers.dev",
+    "NEXT_PUBLIC_HUBSPOT_REGION": "eu1"
+  }
 }
