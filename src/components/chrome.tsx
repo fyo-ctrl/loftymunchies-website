@@ -88,27 +88,21 @@ export function Header({
 export function Footer({
   copyright,
   entity,
-  address,
-  nif,
   links,
   complaintsLabel,
   complaintsHref,
   notice,
   cookieLabel,
-  email,
   instagram,
   linkedin,
 }: {
   copyright: string;
   entity: string;
-  address: string;
-  nif: string;
   links: { label: string; href: string }[];
   complaintsLabel: string;
   complaintsHref: string;
   notice: RichTextField | null;
   cookieLabel: string;
-  email: string;
   instagram: string;
   linkedin: string;
 }) {
@@ -116,9 +110,7 @@ export function Footer({
     <footer className="site">
       <div>
         <div>{copyright}</div>
-        <div className="entity">
-          {entity} · {nif} · {address} · <a href={`mailto:${email}`}>{email}</a>
-        </div>
+        {entity ? <div className="entity">{entity}</div> : null}
       </div>
       <div className="legal">
         {links.map((item) =>
