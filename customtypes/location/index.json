@@ -1,0 +1,105 @@
+{
+  "format": "custom",
+  "id": "location",
+  "label": "Location",
+  "repeatable": true,
+  "status": true,
+  "json": {
+    "Main": {
+      "uid": {
+        "type": "UID",
+        "config": {
+          "label": "UID",
+          "placeholder": ""
+        }
+      },
+      "name": {
+        "type": "Text",
+        "config": {
+          "label": "Name",
+          "placeholder": ""
+        }
+      },
+      "area": {
+        "type": "Text",
+        "config": {
+          "label": "Area",
+          "placeholder": ""
+        }
+      },
+      "space_type": {
+        "type": "Text",
+        "config": {
+          "label": "Type",
+          "placeholder": ""
+        }
+      },
+      "status": {
+        "type": "Text",
+        "config": {
+          "label": "Status",
+          "placeholder": ""
+        }
+      },
+      "geopoint": {
+        "type": "GeoPoint",
+        "config": {
+          "label": "Coordinates"
+        }
+      },
+      "map_label": {
+        "type": "Text",
+        "config": {
+          "label": "Map label",
+          "placeholder": ""
+        }
+      },
+      "label_x": {
+        "type": "Number",
+        "config": {
+          "label": "Label X percent",
+          "placeholder": ""
+        }
+      },
+      "label_y": {
+        "type": "Number",
+        "config": {
+          "label": "Label Y percent",
+          "placeholder": ""
+        }
+      },
+      "label_align": {
+        "type": "Select",
+        "config": {
+          "label": "Label align",
+          "options": [
+            "left",
+            "right"
+          ],
+          "default_value": "right"
+        }
+      },
+      "leader_x2": {
+        "type": "Number",
+        "config": {
+          "label": "Leader end X",
+          "placeholder": ""
+        }
+      },
+      "leader_y2": {
+        "type": "Number",
+        "config": {
+          "label": "Leader end Y",
+          "placeholder": ""
+        }
+      },
+      "order": {
+        "type": "Number",
+        "config": {
+          "label": "Order",
+          "placeholder": ""
+        }
+      }
+    }
+  }
+}

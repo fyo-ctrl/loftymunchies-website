@@ -1,0 +1,4 @@
+[out:json][timeout:90];
+(way["highway"~"^(trunk|primary|secondary|tertiary)$"](38.690,-9.195,38.740,-9.115);
+ way["leisure"="park"]["name"~"^(Jardim da Estrela|Parque Eduardo VII|Tapada das Necessidades)$"](38.690,-9.195,38.740,-9.115););
+out geom;

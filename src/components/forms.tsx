@@ -1,0 +1,169 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type FormKind = "snackbox" | "vending" | "contact";
+
+declare global {
+  interface Window {
+    Cookiebot?: { consent?: { marketing?: boolean; statistics?: boolean }; renew?: () => void };
+    dataLayer?: unknown[];
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+const hubspotScripts = new Set<string>();
+const thankYouByForm = new Map<string, string>();
+let hubspotListener = false;
+
+function hubspotSrc(region: string, portalId: string) {
+  const safe = region.replace(/[^a-z0-9]/gi, "") || "eu1";
+  return `https://js-${safe}.hsforms.net/forms/embed/${portalId}.js`;
+}
+
+function formIdFromMessage(data: unknown): string | undefined {
+  if (!data || typeof data !== "object") return undefined;
+  const record = data as { id?: unknown; formId?: unknown; data?: { formId?: unknown; id?: unknown } };
+  const candidate = record.formId ?? record.id ?? record.data?.formId ?? record.data?.id;
+  return typeof candidate === "string" ? candidate : undefined;
+}
+
+function isHubSpotSubmit(data: unknown) {
+  if (typeof data === "string") return data.includes("onFormSubmitted");
+  if (!data || typeof data !== "object") return false;
+  const record = data as { type?: unknown; eventName?: unknown };
+  return record.eventName === "onFormSubmitted" && (record.type === "hsFormCallback" || record.type == null || typeof record.type === "string");
+}
+
+function onHubSpotMessage(event: MessageEvent) {
+  if (!isHubSpotSubmit(event.data)) return;
+  const formId = formIdFromMessage(event.data);
+  const target = (formId && thankYouByForm.get(formId)) || (thankYouByForm.size === 1 ? [...thankYouByForm.values()][0] : undefined);
+  if (target) window.location.assign(target);
+}
+
+function watchThankYou(formId: string, thankYou: string) {
+  thankYouByForm.set(formId, thankYou);
+  if (!hubspotListener) {
+    window.addEventListener("message", onHubSpotMessage);
+    hubspotListener = true;
+  }
+  return () => {
+    if (thankYouByForm.get(formId) === thankYou) thankYouByForm.delete(formId);
+    if (thankYouByForm.size === 0 && hubspotListener) {
+      window.removeEventListener("message", onHubSpotMessage);
+      hubspotListener = false;
+    }
+  };
+}
+
+function ensureHubSpotScript(src: string) {
+  if (hubspotScripts.has(src) || document.querySelector(`script[data-lofty-hubspot="${src}"]`)) {
+    hubspotScripts.add(src);
+    return;
+  }
+  const script = document.createElement("script");
+  script.src = src;
+  script.defer = true;
+  script.dataset.loftyHubspot = src;
+  document.head.appendChild(script);
+  hubspotScripts.add(src);
+}
+
+function marketingAllowed() {
+  return Boolean(window.Cookiebot?.consent?.marketing);
+}
+
+export function HubSpotEmbed({
+  kind,
+  portalId,
+  formId,
+  region,
+  thankYou,
+  consent,
+  fallback,
+  email,
+  whatsapp,
+}: {
+  kind: FormKind;
+  portalId: string;
+  formId: string;
+  region: string;
+  thankYou: string;
+  consent: string;
+  fallback: string;
+  email: string;
+  whatsapp: string;
+}) {
+  const [ready, setReady] = useState(false);
+  const canEmbed = Boolean(portalId && formId);
+  const safeRegion = region || "eu1";
+
+  useEffect(() => {
+    const sync = () => setReady(marketingAllowed());
+    sync();
+    window.addEventListener("CookiebotOnAccept", sync);
+    window.addEventListener("CookiebotOnConsentReady", sync);
+    return () => {
+      window.removeEventListener("CookiebotOnAccept", sync);
+      window.removeEventListener("CookiebotOnConsentReady", sync);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!ready || !canEmbed) return;
+    ensureHubSpotScript(hubspotSrc(safeRegion, portalId));
+    return watchThankYou(formId, thankYou);
+  }, [ready, canEmbed, portalId, formId, safeRegion, thankYou]);
+
+  if (ready && canEmbed) {
+    return (
+      <div className="form-card">
+        <div className="hs-form-frame" data-region={safeRegion} data-form-id={formId} data-portal-id={portalId} />
+        {consent ? <p className="consent">{consent}</p> : null}
+      </div>
+    );
+  }
+
+  const subject = kind === "vending" ? "Lofty vending enquiry" : kind === "snackbox" ? "Lofty snack box quote" : "Hello Lofty";
+  return (
+    <div className="form-card">
+      <p className="sub" style={{ marginBottom: 18 }}>{fallback}</p>
+      <div className="ctas" style={{ marginTop: 0 }}>
+        <a className="btn p" href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>{email}</a>
+        <a className="btn l" href={whatsapp}>WhatsApp</a>
+      </div>
+      {consent ? <p className="consent">{consent}</p> : null}
+    </div>
+  );
+}
+
+export function Analytics() {
+  const id = process.env.NEXT_PUBLIC_GA_ID;
+  useEffect(() => {
+    if (!id) return;
+    let loaded = false;
+    const load = () => {
+      if (loaded || !window.Cookiebot?.consent?.statistics) return;
+      loaded = true;
+      const script = document.createElement("script");
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      script.async = true;
+      document.head.appendChild(script);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag(...args: unknown[]) {
+        window.dataLayer?.push(args);
+      };
+      window.gtag("js", new Date());
+      window.gtag("config", id);
+    };
+    load();
+    window.addEventListener("CookiebotOnAccept", load);
+    window.addEventListener("CookiebotOnConsentReady", load);
+    return () => {
+      window.removeEventListener("CookiebotOnAccept", load);
+      window.removeEventListener("CookiebotOnConsentReady", load);
+    };
+  }, [id]);
+  return null;
+}

@@ -1,0 +1,20 @@
+@font-face{font-family:"Monotalic";src:url(fonts/Monotalic-Bold-pt.ttf) format("truetype");font-weight:700;font-display:block}
+@font-face{font-family:"Space Mono Fallback";src:local("Space Mono Bold"),url(../lofty/brand/SpaceMono-Bold.ttf);font-weight:700}
+@font-face{font-family:"Metropolis";src:url(fonts/metropolis-400.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Metropolis";src:url(fonts/metropolis-500.woff2) format("woff2");font-weight:500}
+@font-face{font-family:"Metropolis";src:url(fonts/metropolis-600.woff2) format("woff2");font-weight:600}
+@font-face{font-family:"Metropolis";src:url(fonts/metropolis-700.woff2) format("woff2");font-weight:700}
+:root{--cream:#FFE5CE;--orange:#FF7139;--yellow:#FFCD40;--green:#60933E;--purple:#735587;--ink:#3B2A47;--paper:#FFF6EE;
+--grad:radial-gradient(circle at 18% 20%,#FFE76A 0,transparent 42%),radial-gradient(circle at 38% 62%,#F22A0A 0,transparent 45%),radial-gradient(circle at 80% 80%,#3E7E3A 0,transparent 45%),radial-gradient(circle at 85% 15%,#FFB27A 0,transparent 40%),linear-gradient(120deg,#FFCD40,#FF7139 45%,#C8401A 60%,#60933E);
+--mono:"Monotalic","Space Mono Fallback","Space Mono",monospace;--sans:"Metropolis","Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-weight:700}
+.example{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:99px;background:rgba(115,85,135,.12);color:var(--purple);vertical-align:middle}
+.wa{position:fixed;right:28px;bottom:28px;width:64px;height:64px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50}
+.wa svg{width:34px;height:34px}
+.marquee{display:flex;white-space:nowrap;overflow:hidden}
+.marquee .track{display:flex;gap:inherit;flex-shrink:0}

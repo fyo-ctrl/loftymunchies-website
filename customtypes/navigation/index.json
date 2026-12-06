@@ -1,0 +1,80 @@
+{
+  "format": "custom",
+  "id": "navigation",
+  "label": "Navigation",
+  "repeatable": false,
+  "status": true,
+  "json": {
+    "Main": {
+      "links": {
+        "type": "Group",
+        "config": {
+          "label": "Links",
+          "fields": {
+            "label": {
+              "type": "Text",
+              "config": {
+                "label": "Label",
+                "placeholder": ""
+              }
+            },
+            "link": {
+              "type": "Link",
+              "config": {
+                "label": "Link",
+                "placeholder": "",
+                "select": null,
+                "allowTargetBlank": true,
+                "allowText": false,
+                "repeat": false
+              }
+            }
+          }
+        }
+      },
+      "quote_label": {
+        "type": "Text",
+        "config": {
+          "label": "Quote button label",
+          "placeholder": ""
+        }
+      },
+      "snack_label": {
+        "type": "Text",
+        "config": {
+          "label": "Snack boxes choice",
+          "placeholder": ""
+        }
+      },
+      "snack_link": {
+        "type": "Link",
+        "config": {
+          "label": "Snack boxes link",
+          "placeholder": "",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": false,
+          "repeat": false
+        }
+      },
+      "vending_label": {
+        "type": "Text",
+        "config": {
+          "label": "Vending choice",
+          "placeholder": ""
+        }
+      },
+      "vending_link": {
+        "type": "Link",
+        "config": {
+          "label": "Vending link",
+          "placeholder": "",
+          "select": null,
+          "allowTargetBlank": true,
+          "allowText": false,
+          "repeat": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+[out:json][timeout:90];
+(
+ way["natural"="coastline"](38.680,-9.200,38.745,-9.110);
+ way["highway"~"^(primary|secondary|trunk|tertiary)$"]["name"~"^(Avenida da Liberdade|Avenida Fontes Pereira de Melo|Avenida da República|Avenida Vinte e Quatro de Julho|Avenida 24 de Julho|Avenida Infante Santo|Avenida António Augusto de Aguiar|Rua Marquês de Fronteira|Avenida Almirante Reis|Avenida de Ceuta|Avenida Duque de Ávila|Avenida Infante Dom Henrique|Avenida da Índia|Rua da Escola Politécnica|Avenida Álvares Cabral|Calçada da Estrela|Rua Braamcamp|Avenida Engenheiro Duarte Pacheco)$"](38.680,-9.200,38.745,-9.110);
+ way["leisure"="park"]["name"="Parque Eduardo VII"];
+);
+out geom;

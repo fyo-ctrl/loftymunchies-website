@@ -1,0 +1,27 @@
+{
+  "id": "cookie_declaration",
+  "type": "SharedSlice",
+  "name": "CookieDeclaration",
+  "description": "Cookiebot declaration script",
+  "variations": [
+    {
+      "id": "default",
+      "name": "default",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Default",
+      "primary": {
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

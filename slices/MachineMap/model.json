@@ -1,0 +1,136 @@
+{
+  "id": "machine_map",
+  "type": "SharedSlice",
+  "name": "MachineMap",
+  "description": "Where Lofty machines are",
+  "variations": [
+    {
+      "id": "listAndMap",
+      "name": "listAndMap",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "List and map",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "locations": {
+          "type": "Group",
+          "config": {
+            "label": "Locations",
+            "fields": {
+              "location": {
+                "type": "Link",
+                "config": {
+                  "label": "Location",
+                  "select": "document",
+                  "customtypes": [
+                    "location"
+                  ],
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        "map_credit": {
+          "type": "Text",
+          "config": {
+            "label": "Map credit",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "mapOnly",
+      "name": "mapOnly",
+      "docURL": "https://loftymunchies.com",
+      "version": "initial",
+      "description": "Map only",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          }
+        },
+        "title": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Title",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "heading1",
+            "labels": [
+              "highlight"
+            ]
+          }
+        },
+        "intro": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Intro",
+            "placeholder": "",
+            "allowTargetBlank": true,
+            "single": "paragraph"
+          }
+        },
+        "locations": {
+          "type": "Group",
+          "config": {
+            "label": "Locations",
+            "fields": {
+              "location": {
+                "type": "Link",
+                "config": {
+                  "label": "Location",
+                  "select": "document",
+                  "customtypes": [
+                    "location"
+                  ],
+                  "repeat": false
+                }
+              }
+            }
+          }
+        },
+        "map_credit": {
+          "type": "Text",
+          "config": {
+            "label": "Map credit",
+            "placeholder": ""
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}
