@@ -211,6 +211,17 @@
             "thumbnails": []
           }
         },
+        "image_style": {
+          "type": "Select",
+          "config": {
+            "label": "Image style",
+            "placeholder": "Auto: cutout if the file name says cutout",
+            "options": [
+              "photo",
+              "cutout"
+            ]
+          }
+        },
         "checks": {
           "type": "Group",
           "config": {

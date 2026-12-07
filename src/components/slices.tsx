@@ -140,6 +140,14 @@ function titleLength(value: unknown): number {
   return value.reduce((total: number, block: unknown) => total + (block && typeof block === "object" && "text" in block && typeof block.text === "string" ? block.text.length : 0), 0);
 }
 
+/* transparent cutouts get a taller slot so the machine reads at the size of the headline block; "photo" opts out */
+function heroCutout(style: unknown, url: string): boolean {
+  const value = str(style);
+  if (value === "cutout") return true;
+  if (value === "photo") return false;
+  return /cutout/i.test(url);
+}
+
 export function Hero({ slice, context }: Props) {
   const primary = slice.primary;
   const locale = site(context).locale;
@@ -179,7 +187,7 @@ export function Hero({ slice, context }: Props) {
         </div>
       ) : null}
       {slice.variation === "imageRight" && photo ? (
-        <div className="vis">
+        <div className={`vis ${heroCutout(primary.image_style, photo.url) ? "cut" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="photo" src={photo.url} alt={photo.alt} />
         </div>

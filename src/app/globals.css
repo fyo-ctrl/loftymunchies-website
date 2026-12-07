@@ -169,6 +169,8 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
 .hero.image-right{min-height:0;padding-top:56px;padding-bottom:56px}
 .hero.image-right .vis{height:auto}
 .hero.image-right .vis img.photo{position:relative;width:100%;height:560px;object-fit:cover;border-radius:28px;filter:none;transform:none;left:auto;top:auto}
+/* cutouts: no card, taller slot; cover on a wide transparent canvas only trims empty sides */
+.hero.image-right .vis.cut img.photo{height:660px;border-radius:0}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .steps.vertical{grid-template-columns:1fr;gap:0}
 .step{padding-top:8px}
@@ -283,6 +285,7 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .note.n2{left:0;bottom:0}
   .hero.image-right .vis{height:auto;order:-1;margin:0 0 18px}
   .hero.image-right .vis img.photo{height:240px;border-radius:20px}
+  .hero.image-right .vis.cut img.photo{height:360px;border-radius:0}
   .proof{grid-template-columns:1fr;gap:20px;padding:26px 20px}
   .proof .logos{gap:18px;justify-content:space-between;flex-wrap:nowrap}
   .proof img{height:auto!important;max-height:36px;max-width:22%}
