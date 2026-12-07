@@ -269,7 +269,7 @@ function build(locale: Locale): Doc[] {
       image: image("/images/cut-machine.webp", "Lofty vending machine", 605, 1000),
       badges: [
         { title: t(locale, "Stocked weekly", "Reposta todas as semanas"), text: t(locale, "Tracked remotely, never empty", "Monitorizada à distância, nunca vazia"), is_example: false },
-        { title: t(locale, "25+ local brands", "25+ marcas locais"), text: t(locale, "Sweet, savoury & functional", "Doces, salgados e funcionais"), is_example: true },
+        { title: t(locale, "25+ local brands", "25+ marcas locais"), text: t(locale, "Sweet, savoury & functional", "Doces, salgados e funcionais"), is_example: false },
       ],
       checks: [
         { text: t(locale, "No installation fee", "Sem custos de instalação") },
@@ -283,7 +283,7 @@ function build(locale: Locale): Doc[] {
       stats: [
         { value: "8", label: t(locale, "Machines in Lisbon", "Máquinas em Lisboa"), is_example: false },
         { value: t(locale, "Weekly", "Semanais"), label: t(locale, "Deliveries", "Entregas"), is_example: false },
-        { value: "25+", label: t(locale, "Local brands", "Marcas locais"), is_example: true },
+        { value: "25+", label: t(locale, "Local brands", "Marcas locais"), is_example: false },
       ],
       example_label: t(locale, "example", "exemplo"),
     }),
@@ -584,7 +584,7 @@ function build(locale: Locale): Doc[] {
       sl("brands-hero", "hero", "simple", {
         eyebrow: t(locale, "The makers", "Os produtores"),
         title: heading(t(locale, "Independent brands,\ntasted by us.", "Marcas independentes,\nprovadas por nós.")),
-        body: paragraphs([t(locale, "We meet the people who make the snacks, taste the range, and only then put them in a box or a machine. The 25+ figure on the homepage is still marked as an example until we publish a confirmed count.", "Conhecemos quem faz os snacks, provamos a gama e só depois os pomos numa caixa ou numa máquina. O número 25+ na página inicial continua marcado como exemplo até publicarmos uma contagem confirmada.")]),
+        body: paragraphs([t(locale, "We meet the people who make the snacks, taste the range, and only then put them in a box or a machine.", "Conhecemos quem faz os snacks, provamos a gama e só depois os pomos numa caixa ou numa máquina.")]),
         primary_label: t(locale, "Become a Lofty brand", "Ser uma marca Lofty"),
         primary_link: webLink(`${p.faq}#contact`),
         secondary_label: "",
