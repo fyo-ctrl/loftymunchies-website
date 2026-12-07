@@ -83,7 +83,7 @@ export async function SiteFrame({ locale, pathname, children }: { locale: Locale
         links={legal.map((item) => ({ label: text(item.label), href: linkHref(item.link, locale) }))}
         complaintsLabel={text(foot.complaints_label)}
         complaintsHref={linkHref(foot.complaints_link, locale)}
-        notice={Array.isArray(foot.notice) ? (foot.notice as never) : null}
+        notice={Array.isArray(foot.notice) && (foot.notice as { text?: string }[]).some((block) => typeof block?.text === "string" && block.text.trim()) ? (foot.notice as never) : null}
         cookieLabel={text(foot.cookie_settings_label, "Cookie settings")}
         instagram={instagram}
         linkedin={linkedin}

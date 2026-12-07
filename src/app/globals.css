@@ -382,3 +382,39 @@ a.bs-tile:hover .bs-art img{transform:rotate(0deg) scale(1.05)}
   .bs-tile{flex:none;width:68vw;max-width:290px;scroll-snap-align:start}
   .bs-cta .btn{width:100%}
 }
+
+/* ---- Type and spacing scale (site-wide QA, Dec 2026) ----
+   Display headings (Monotalic) scale fluidly so they never outgrow their column,
+   and always leave ~0.4em before body copy, eyebrows or buttons. */
+.wrap{min-height:100vh;display:flex;flex-direction:column}
+.wrap > main{flex:1 0 auto}
+.hero h1{font-size:clamp(40px,calc(4.2vw + 20px),80px);line-height:1.05;margin:24px 0 clamp(18px,.36em,30px);overflow-wrap:break-word}
+.hero.simple h1{font-size:clamp(38px,calc(3.4vw + 16px),64px)}
+.hero h1.long{font-size:clamp(36px,3.6vw,56px);line-height:1.08;text-wrap:balance;margin-bottom:clamp(20px,.42em,30px)}
+.h2{font-size:clamp(38px,calc(2.4vw + 20px),54px);line-height:1.08;margin-bottom:clamp(14px,.42em,24px);text-wrap:balance;overflow-wrap:break-word}
+.split .h2{margin-bottom:0}
+.final h2{font-size:clamp(36px,calc(2.6vw + 20px),58px);line-height:1.08;margin-bottom:clamp(14px,.42em,24px);text-wrap:balance;overflow-wrap:break-word}
+.final p{margin-top:0}
+/* section rhythm: one scale, and no doubled padding between two plain sections */
+section{padding-top:clamp(80px,calc(6vw + 34px),120px);padding-bottom:clamp(80px,calc(6vw + 34px),120px)}
+.claims{padding-top:0;padding-bottom:0}
+.map{padding-top:0}
+main > section:not(.brands):not(.founders):not(.claims) + section:not(.brands):not(.founders):not(.claims):not(.map){padding-top:clamp(48px,calc(3vw + 24px),72px)}
+/* a page that ends on a short hero (brand pages) keeps air above the footer */
+main > .hero.simple:last-child{padding-bottom:clamp(64px,calc(6vw + 20px),120px)}
+/* the cookie declaration only renders on the live domain; don't leave a blank band when it's empty */
+.cookie-decl:not(:has(.legal > :not(script))){display:none}
+@media (max-width:900px){
+  .claims.three .claim:last-child:nth-child(odd),.claims .claim:last-child:nth-child(odd){grid-column:1 / -1;border-right:none;margin-right:0}
+}
+@media (max-width:600px){
+  .hero h1,.hero.simple h1{font-size:clamp(32px,10.8vw,42px);margin:12px 0 18px}
+  .hero h1.long{font-size:clamp(28px,8.7vw,34px)}
+  .h2{font-size:clamp(28px,9.2vw,36px)}
+  .final h2{font-size:clamp(30px,9.6vw,38px)}
+  .split{gap:16px}
+  section{padding-top:72px;padding-bottom:72px}
+  .claims{padding-top:0;padding-bottom:0}
+  .map{padding-top:0}
+  main > section:not(.brands):not(.founders):not(.claims) + section:not(.brands):not(.founders):not(.claims):not(.map){padding-top:40px}
+}

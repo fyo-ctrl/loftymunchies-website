@@ -805,7 +805,7 @@ function slug(value: string) {
 
 export function CookieDeclaration({ slice }: Props) {
   return (
-    <section>
+    <section className="cookie-decl">
       <article className="legal">
         <Rich field={rich(slice.primary.intro)} />
         <script id="CookieDeclaration" src="https://consent.cookiebot.com/2e2300ea-576b-4ef2-9657-365da9af5222/cd.js" type="text/javascript" async />
