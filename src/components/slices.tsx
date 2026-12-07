@@ -135,6 +135,11 @@ function BrandTrack({ brands }: { brands: Record<string, unknown>[] }) {
   );
 }
 
+function titleLength(value: unknown): number {
+  if (!Array.isArray(value)) return 0;
+  return value.reduce((total: number, block: unknown) => total + (block && typeof block === "object" && "text" in block && typeof block.text === "string" ? block.text.length : 0), 0);
+}
+
 export function Hero({ slice, context }: Props) {
   const primary = slice.primary;
   const locale = site(context).locale;
@@ -145,7 +150,7 @@ export function Hero({ slice, context }: Props) {
     <header className={`hero ${slice.variation === "simple" ? "simple" : ""} ${slice.variation === "imageRight" ? "image-right" : ""}`}>
       <div>
         {str(primary.eyebrow) ? <div className="lbl">{str(primary.eyebrow)}</div> : null}
-        <h1><Rich field={rich(primary.title)} /></h1>
+        <h1 className={titleLength(primary.title) > 44 ? "long" : undefined}><Rich field={rich(primary.title)} /></h1>
         <Rich field={rich(primary.body)} className="lead" />
         <div className="ctas">
           <Cta className="btn p" label={str(primary.primary_label)} href={hrefFrom(linkField(primary.primary_link), locale)} />
@@ -164,9 +169,9 @@ export function Hero({ slice, context }: Props) {
           <div className="orb" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="m" src={photo.url} alt={photo.alt} />
-          {badges[0] ? <div className="note n1" style={{ left: 10, top: 170 }}><b>{str(badges[0].title)}</b>{str(badges[0].text)}</div> : null}
+          {badges[0] ? <div className="note n1"><b>{str(badges[0].title)}</b>{str(badges[0].text)}</div> : null}
           {badges[1] ? (
-            <div className="note n2" style={{ right: 0, bottom: 150 }}>
+            <div className="note n2">
               <b>{str(badges[1].title)}</b>
               {str(badges[1].text)} {bool(badges[1].is_example) ? <span className="example">{site(context).locale === "pt-pt" ? "exemplo" : "example"}</span> : null}
             </div>
@@ -419,7 +424,7 @@ export function Testimonial({ slice }: Props) {
     const shown = real.length ? real : [];
     if (!shown.length) return null;
     const item = shown[0];
-    return <Quote quote={str(item.quote)} name={str(item.name)} company={str(item.company)} example={false} label="" />;
+    return <Quote quote={str(item.quote)} name={str(item.name)} company={str(item.company)} avatar={picture(item.avatar)} logo={picture(item.company_logo)} example={false} label="" />;
   }
   const quote = str(slice.primary.quote).trim();
   if (!quote) return null;
@@ -429,20 +434,30 @@ export function Testimonial({ slice }: Props) {
       quote={quote}
       name={str(slice.primary.name)}
       company={str(slice.primary.company)}
+      avatar={picture(slice.primary.avatar)}
+      logo={picture(slice.primary.company_logo)}
       example={bool(slice.primary.is_example)}
       label={str(slice.primary.example_label)}
     />
   );
 }
 
-function Quote({ quote, name, company, example, label }: { quote: string; name: string; company: string; example: boolean; label: string }) {
+type Pic = ReturnType<typeof picture>;
+
+function Quote({ quote, name, company, avatar, logo, example, label }: { quote: string; name: string; company: string; avatar?: Pic; logo?: Pic; example: boolean; label: string }) {
   return (
     <section className="testi">
       <div className="qm">“</div>
       <div>
         {example && label ? <span className="example">{label}</span> : null}
         <blockquote>{quote}</blockquote>
-        <div className="who"><i /><span><b>{name}</b>{company ? ` · ${company}` : ""}</span></div>
+        <div className="who">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {avatar ? <img className="avatar" src={avatar.url} alt={avatar.alt || name} width={44} height={44} loading="lazy" /> : <i />}
+          <span><b>{name}</b>{company && !logo ? ` · ${company}` : ""}</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {logo ? <img className="co-logo" src={logo.url} alt={logo.alt || company} width={logo.width} height={logo.height} loading="lazy" /> : null}
+        </div>
       </div>
     </section>
   );

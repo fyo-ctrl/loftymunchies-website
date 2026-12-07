@@ -593,7 +593,7 @@ function build(locale: Locale): Doc[] {
       sl("brands-grid", "brand_wall", "grid", {
         eyebrow: t(locale, "On our shelves", "Nas nossas prateleiras"),
         title: heading(t(locale, "Filter by\nwhat you feel like.", "Filtre pelo\nque lhe apetece.")),
-        intro: paragraphs([t(locale, "Savoury, sweet, functional and drinks. Logos are shown with the makers’ permission for this site.", "Salgados, doces, funcionais e bebidas. Os logótipos aparecem com autorização dos produtores para este site.")]),
+        intro: paragraphs([t(locale, "Savoury, sweet, functional and drinks.", "Salgados, doces, funcionais e bebidas.")]),
         brands: allBrands,
         footer_note: "",
         cta_label: "",
