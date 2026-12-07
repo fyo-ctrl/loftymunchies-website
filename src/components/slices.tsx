@@ -5,6 +5,8 @@ import { Logo } from "@/components/chrome";
 import { HubSpotEmbed } from "@/components/forms";
 import { LisbonMap, type MapLocation } from "@/components/map-view";
 import { hrefFrom, Rich, textOf } from "@/components/rich";
+import type { CSSProperties } from "react";
+import { logoBox, ROW_LOGO } from "@/lib/logo";
 import { PATHS, brandPath, type Locale } from "@/lib/routes";
 
 export type SiteContext = {
@@ -92,33 +94,27 @@ function Tile({ data }: { data: Record<string, unknown> }) {
   const logo = picture(data.logo);
   if (!logo) return null;
   const name = str(data.name);
+  const box = logoBox(logo.width, logo.height, ROW_LOGO);
+  const size = { width: box.width, height: box.height, "--lw": box.width, "--lh": box.height } as CSSProperties;
   if (bool(data.logo_on_dark)) {
     return (
       <div className="tile" style={{ background: "var(--purple)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo.url} alt={name} style={{ width: 62, height: "auto" }} />
+        <img src={logo.url} alt={name} style={size} />
       </div>
     );
   }
   if (!bool(data.monochrome)) {
-    const ar = logo.width / logo.height;
     return (
       <div className="tile">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo.url} alt={name} style={{ width: Math.min(110, Math.round(64 * ar)), height: "auto", filter: "grayscale(1) contrast(1.1)", opacity: 0.75 }} />
+        <img src={logo.url} alt={name} style={{ ...size, filter: "grayscale(1) contrast(1.1)", opacity: 0.75 }} />
       </div>
     );
   }
-  const ar = logo.width / logo.height || 1;
-  let w = Math.min(140, Math.round(58 * ar));
-  let h = Math.round(w / ar);
-  if (h > 64) {
-    h = 64;
-    w = Math.round(64 * ar);
-  }
   return (
     <div className="tile">
-      <span className="lm" role="img" aria-label={name} style={{ width: w, height: h, WebkitMaskImage: `url(${logo.url})`, maskImage: `url(${logo.url})` }} />
+      <span className="lm" role="img" aria-label={name} style={{ ...size, WebkitMaskImage: `url(${logo.url})`, maskImage: `url(${logo.url})` }} />
     </div>
   );
 }
@@ -135,6 +131,19 @@ function BrandTrack({ brands }: { brands: Record<string, unknown>[] }) {
   );
 }
 
+function titleLength(value: unknown): number {
+  if (!Array.isArray(value)) return 0;
+  return value.reduce((total: number, block: unknown) => total + (block && typeof block === "object" && "text" in block && typeof block.text === "string" ? block.text.length : 0), 0);
+}
+
+/* transparent cutouts get a taller slot so the machine reads at the size of the headline block; "photo" opts out */
+function heroCutout(style: unknown, url: string): boolean {
+  const value = str(style);
+  if (value === "cutout") return true;
+  if (value === "photo") return false;
+  return /cutout/i.test(url);
+}
+
 export function Hero({ slice, context }: Props) {
   const primary = slice.primary;
   const locale = site(context).locale;
@@ -145,7 +154,7 @@ export function Hero({ slice, context }: Props) {
     <header className={`hero ${slice.variation === "simple" ? "simple" : ""} ${slice.variation === "imageRight" ? "image-right" : ""}`}>
       <div>
         {str(primary.eyebrow) ? <div className="lbl">{str(primary.eyebrow)}</div> : null}
-        <h1><Rich field={rich(primary.title)} /></h1>
+        <h1 className={titleLength(primary.title) > 44 ? "long" : undefined}><Rich field={rich(primary.title)} /></h1>
         <Rich field={rich(primary.body)} className="lead" />
         <div className="ctas">
           <Cta className="btn p" label={str(primary.primary_label)} href={hrefFrom(linkField(primary.primary_link), locale)} />
@@ -164,9 +173,9 @@ export function Hero({ slice, context }: Props) {
           <div className="orb" />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="m" src={photo.url} alt={photo.alt} />
-          {badges[0] ? <div className="note n1" style={{ left: 10, top: 170 }}><b>{str(badges[0].title)}</b>{str(badges[0].text)}</div> : null}
+          {badges[0] ? <div className="note n1"><b>{str(badges[0].title)}</b>{str(badges[0].text)}</div> : null}
           {badges[1] ? (
-            <div className="note n2" style={{ right: 0, bottom: 150 }}>
+            <div className="note n2">
               <b>{str(badges[1].title)}</b>
               {str(badges[1].text)} {bool(badges[1].is_example) ? <span className="example">{site(context).locale === "pt-pt" ? "exemplo" : "example"}</span> : null}
             </div>
@@ -174,7 +183,7 @@ export function Hero({ slice, context }: Props) {
         </div>
       ) : null}
       {slice.variation === "imageRight" && photo ? (
-        <div className="vis">
+        <div className={`vis ${heroCutout(primary.image_style, photo.url) ? "cut" : ""}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="photo" src={photo.url} alt={photo.alt} />
         </div>
@@ -419,7 +428,7 @@ export function Testimonial({ slice }: Props) {
     const shown = real.length ? real : [];
     if (!shown.length) return null;
     const item = shown[0];
-    return <Quote quote={str(item.quote)} name={str(item.name)} company={str(item.company)} example={false} label="" />;
+    return <Quote quote={str(item.quote)} name={str(item.name)} company={str(item.company)} avatar={picture(item.avatar)} logo={picture(item.company_logo)} example={false} label="" />;
   }
   const quote = str(slice.primary.quote).trim();
   if (!quote) return null;
@@ -429,20 +438,30 @@ export function Testimonial({ slice }: Props) {
       quote={quote}
       name={str(slice.primary.name)}
       company={str(slice.primary.company)}
+      avatar={picture(slice.primary.avatar)}
+      logo={picture(slice.primary.company_logo)}
       example={bool(slice.primary.is_example)}
       label={str(slice.primary.example_label)}
     />
   );
 }
 
-function Quote({ quote, name, company, example, label }: { quote: string; name: string; company: string; example: boolean; label: string }) {
+type Pic = ReturnType<typeof picture>;
+
+function Quote({ quote, name, company, avatar, logo, example, label }: { quote: string; name: string; company: string; avatar?: Pic; logo?: Pic; example: boolean; label: string }) {
   return (
     <section className="testi">
       <div className="qm">“</div>
       <div>
         {example && label ? <span className="example">{label}</span> : null}
         <blockquote>{quote}</blockquote>
-        <div className="who"><i /><span><b>{name}</b>{company ? ` · ${company}` : ""}</span></div>
+        <div className="who">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {avatar ? <img className="avatar" src={avatar.url} alt={avatar.alt || name} width={44} height={44} loading="lazy" /> : <i />}
+          <span><b>{name}</b>{company && !logo ? ` · ${company}` : ""}</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {logo ? <img className="co-logo" src={logo.url} alt={logo.alt || company} width={logo.width} height={logo.height} loading="lazy" /> : null}
+        </div>
       </div>
     </section>
   );
@@ -494,7 +513,7 @@ export function FounderStory({ slice, context }: Props) {
     <section className="founders" style={imageFirst ? undefined : { direction: "rtl" }}>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="portrait" src={photo.url} alt={photo.alt} style={{ objectPosition: "40% 30%", direction: "ltr" }} />
+        <img className="portrait" src={photo.url} alt={photo.alt} style={{ direction: "ltr" }} />
       ) : null}
       <div className="copy" style={{ direction: "ltr" }}>
         {str(slice.primary.eyebrow) ? <div className="lbl">{str(slice.primary.eyebrow)}</div> : null}
@@ -782,7 +801,7 @@ function slug(value: string) {
 
 export function CookieDeclaration({ slice }: Props) {
   return (
-    <section>
+    <section className="cookie-decl">
       <article className="legal">
         <Rich field={rich(slice.primary.intro)} />
         <script id="CookieDeclaration" src="https://consent.cookiebot.com/2e2300ea-576b-4ef2-9657-365da9af5222/cd.js" type="text/javascript" async />

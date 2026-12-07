@@ -1,142 +1,144 @@
 {
-  "id": "how_it_works",
-  "type": "SharedSlice",
-  "name": "HowItWorks",
   "description": "Numbered steps",
+  "id": "how_it_works",
+  "name": "HowItWorks",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "horizontal",
-      "name": "horizontal",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Horizontal steps",
+      "docURL": "https://loftymunchies.com",
+      "id": "horizontal",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "horizontal",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "steps": {
-          "type": "Group",
           "config": {
-            "label": "Steps",
             "fields": {
               "number": {
-                "type": "Text",
                 "config": {
                   "label": "Number",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Steps"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "vertical",
-      "name": "vertical",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Vertical steps",
+      "docURL": "https://loftymunchies.com",
+      "id": "vertical",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "vertical",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "steps": {
-          "type": "Group",
           "config": {
-            "label": "Steps",
             "fields": {
               "number": {
-                "type": "Text",
                 "config": {
                   "label": "Number",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Steps"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

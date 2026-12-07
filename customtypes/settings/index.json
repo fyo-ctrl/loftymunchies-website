@@ -1,118 +1,118 @@
 {
   "format": "custom",
   "id": "settings",
-  "label": "Settings",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "cookiebot_cbid": {
-        "type": "Text",
         "config": {
           "label": "Cookiebot CBID",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "hubspot_portal_id": {
-        "type": "Text",
         "config": {
           "label": "HubSpot portal ID",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "hubspot_region": {
-        "type": "Text",
         "config": {
           "label": "HubSpot region",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "hubspot_form_snackbox": {
-        "type": "Text",
         "config": {
           "label": "Snack box form ID",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "hubspot_form_vending": {
-        "type": "Text",
         "config": {
           "label": "Vending form ID",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "hubspot_form_contact": {
-        "type": "Text",
         "config": {
           "label": "Contact form ID",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "whatsapp_number": {
-        "type": "Text",
         "config": {
           "label": "WhatsApp number",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "whatsapp_message": {
-        "type": "Text",
         "config": {
           "label": "WhatsApp prefilled message",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "email": {
-        "type": "Text",
         "config": {
           "label": "Email",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "instagram": {
-        "type": "Link",
         "config": {
+          "allowTargetBlank": true,
+          "allowText": false,
           "label": "Instagram",
           "placeholder": "",
-          "select": null,
-          "allowTargetBlank": true,
-          "allowText": false,
-          "repeat": false
-        }
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "linkedin": {
-        "type": "Link",
         "config": {
-          "label": "LinkedIn",
-          "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
           "allowText": false,
-          "repeat": false
-        }
+          "label": "LinkedIn",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "default_meta_title": {
-        "type": "Text",
         "config": {
           "label": "Default meta title",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "default_meta_description": {
-        "type": "Text",
         "config": {
           "label": "Default meta description",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "default_og_image": {
-        "type": "Image",
         "config": {
-          "label": "Default OG image",
           "constraint": {},
+          "label": "Default OG image",
           "thumbnails": []
-        }
+        },
+        "type": "Image"
       }
     }
-  }
+  },
+  "label": "Settings",
+  "repeatable": false,
+  "status": true
 }

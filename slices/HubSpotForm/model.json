@@ -1,164 +1,166 @@
 {
-  "id": "hubspot_form",
-  "type": "SharedSlice",
-  "name": "HubSpotForm",
   "description": "Embedded HubSpot form",
+  "id": "hubspot_form",
+  "name": "HubSpotForm",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "inline",
-      "name": "inline",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Form under the intro",
+      "docURL": "https://loftymunchies.com",
+      "id": "inline",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "inline",
       "primary": {
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
-            "label": "Intro",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
-          }
+            "label": "Intro",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
         },
         "form_selector": {
-          "type": "Select",
           "config": {
+            "default_value": "contact",
             "label": "Form",
             "options": [
               "snackbox",
               "vending",
               "contact"
-            ],
-            "default_value": "contact"
-          }
+            ]
+          },
+          "type": "Select"
         },
         "portal_id": {
-          "type": "Text",
           "config": {
             "label": "HubSpot portal ID",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "form_id": {
-          "type": "Text",
           "config": {
             "label": "HubSpot form ID",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "region": {
-          "type": "Text",
           "config": {
             "label": "HubSpot region",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "consent_note": {
-          "type": "Text",
           "config": {
             "label": "Consent note",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "fallback_text": {
-          "type": "Text",
           "config": {
             "label": "Fallback text",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "split",
-      "name": "split",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Text on the left, form on the right",
+      "docURL": "https://loftymunchies.com",
+      "id": "split",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "split",
       "primary": {
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
-            "label": "Intro",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
-          }
+            "label": "Intro",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
         },
         "form_selector": {
-          "type": "Select",
           "config": {
+            "default_value": "snackbox",
             "label": "Form",
             "options": [
               "snackbox",
               "vending",
               "contact"
-            ],
-            "default_value": "snackbox"
-          }
+            ]
+          },
+          "type": "Select"
         },
         "portal_id": {
-          "type": "Text",
           "config": {
             "label": "HubSpot portal ID",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "form_id": {
-          "type": "Text",
           "config": {
             "label": "HubSpot form ID",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "region": {
-          "type": "Text",
           "config": {
             "label": "HubSpot region",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "consent_note": {
-          "type": "Text",
           "config": {
             "label": "Consent note",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "fallback_text": {
-          "type": "Text",
           "config": {
             "label": "Fallback text",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

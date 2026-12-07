@@ -1,58 +1,60 @@
 {
-  "id": "claim_marquee",
-  "type": "SharedSlice",
-  "name": "ClaimMarquee",
   "description": "Scrolling strip of brand claims",
+  "id": "claim_marquee",
+  "name": "ClaimMarquee",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "default",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "On paper",
+      "docURL": "https://loftymunchies.com",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "default",
       "primary": {
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Items",
             "fields": {
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Items"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "onColour",
-      "name": "onColour",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "On colour",
+      "docURL": "https://loftymunchies.com",
+      "id": "onColour",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "onColour",
       "primary": {
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Items",
             "fields": {
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Items"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

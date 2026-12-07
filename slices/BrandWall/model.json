@@ -1,191 +1,193 @@
 {
-  "id": "brand_wall",
-  "type": "SharedSlice",
-  "name": "BrandWall",
   "description": "Maker brand logos",
+  "id": "brand_wall",
+  "name": "BrandWall",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "marquee",
-      "name": "marquee",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Two scrolling rows",
+      "docURL": "https://loftymunchies.com",
+      "id": "marquee",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "marquee",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "row_one": {
-          "type": "Group",
           "config": {
-            "label": "First row",
             "fields": {
               "brand": {
-                "type": "Link",
                 "config": {
-                  "label": "Brand",
-                  "select": "document",
                   "customtypes": [
                     "brand"
                   ],
-                  "repeat": false
-                }
+                  "label": "Brand",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "First row"
+          },
+          "type": "Group"
         },
         "row_two": {
-          "type": "Group",
           "config": {
-            "label": "Second row",
             "fields": {
               "brand": {
-                "type": "Link",
                 "config": {
-                  "label": "Brand",
-                  "select": "document",
                   "customtypes": [
                     "brand"
                   ],
-                  "repeat": false
-                }
+                  "label": "Brand",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Second row"
+          },
+          "type": "Group"
         },
         "footer_note": {
-          "type": "Text",
           "config": {
             "label": "Footer note",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_label": {
-          "type": "Text",
           "config": {
             "label": "CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_link": {
-          "type": "Link",
           "config": {
-            "label": "CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "grid",
-      "name": "grid",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Filterable grid",
+      "docURL": "https://loftymunchies.com",
+      "id": "grid",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "grid",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "brands": {
-          "type": "Group",
           "config": {
-            "label": "Brands",
             "fields": {
               "brand": {
-                "type": "Link",
                 "config": {
-                  "label": "Brand",
-                  "select": "document",
                   "customtypes": [
                     "brand"
                   ],
-                  "repeat": false
-                }
+                  "label": "Brand",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Brands"
+          },
+          "type": "Group"
         },
         "footer_note": {
-          "type": "Text",
           "config": {
             "label": "Footer note",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_label": {
-          "type": "Text",
           "config": {
             "label": "CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_link": {
-          "type": "Link",
           "config": {
-            "label": "CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

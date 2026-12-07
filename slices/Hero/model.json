@@ -1,307 +1,321 @@
 {
-  "id": "hero",
-  "type": "SharedSlice",
-  "name": "Hero",
   "description": "Page opener with headline and CTAs",
+  "id": "hero",
+  "name": "Hero",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "homeVisual",
-      "name": "homeVisual",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Gradient orb and machine",
+      "docURL": "https://loftymunchies.com",
+      "id": "homeVisual",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "homeVisual",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "body": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Body",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "primary_label": {
-          "type": "Text",
           "config": {
             "label": "Primary CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "primary_link": {
-          "type": "Link",
           "config": {
-            "label": "Primary CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Primary CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         },
         "secondary_label": {
-          "type": "Text",
           "config": {
             "label": "Secondary CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "secondary_link": {
-          "type": "Link",
           "config": {
-            "label": "Secondary CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Secondary CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         },
         "image": {
-          "type": "Image",
           "config": {
-            "label": "Image",
             "constraint": {},
+            "label": "Image",
             "thumbnails": []
-          }
+          },
+          "type": "Image"
         },
         "badges": {
-          "type": "Group",
           "config": {
-            "label": "Floating badges",
             "fields": {
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "is_example": {
-                "type": "Boolean",
                 "config": {
-                  "label": "Example",
                   "default_value": false,
-                  "placeholder_true": "Yes",
-                  "placeholder_false": "No"
-                }
+                  "label": "Example",
+                  "placeholder_false": "No",
+                  "placeholder_true": "Yes"
+                },
+                "type": "Boolean"
               }
-            }
-          }
+            },
+            "label": "Floating badges"
+          },
+          "type": "Group"
         },
         "checks": {
-          "type": "Group",
           "config": {
-            "label": "Check items",
             "fields": {
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Check items"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "imageRight",
-      "name": "imageRight",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Text with a photo on the right",
+      "docURL": "https://loftymunchies.com",
+      "id": "imageRight",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "imageRight",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "body": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Body",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "primary_label": {
-          "type": "Text",
           "config": {
             "label": "Primary CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "primary_link": {
-          "type": "Link",
           "config": {
-            "label": "Primary CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Primary CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         },
         "secondary_label": {
-          "type": "Text",
           "config": {
             "label": "Secondary CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "secondary_link": {
-          "type": "Link",
           "config": {
-            "label": "Secondary CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Secondary CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         },
         "image": {
-          "type": "Image",
           "config": {
-            "label": "Image",
             "constraint": {},
+            "label": "Image",
             "thumbnails": []
-          }
+          },
+          "type": "Image"
         },
-        "checks": {
-          "type": "Group",
+        "image_style": {
+          "type": "Select",
           "config": {
-            "label": "Check items",
-            "fields": {
-              "text": {
-                "type": "Text",
-                "config": {
-                  "label": "Text",
-                  "placeholder": ""
-                }
-              }
-            }
-          }
-        }
-      },
-      "items": {}
-    },
-    {
-      "id": "simple",
-      "name": "simple",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
-      "description": "Inner page opener, no image",
-      "primary": {
-        "eyebrow": {
-          "type": "Text",
-          "config": {
-            "label": "Eyebrow",
-            "placeholder": ""
-          }
-        },
-        "title": {
-          "type": "StructuredText",
-          "config": {
-            "label": "Title",
-            "placeholder": "",
-            "allowTargetBlank": true,
-            "single": "heading1",
-            "labels": [
-              "highlight"
+            "label": "Image style",
+            "placeholder": "Auto: cutout if the file name says cutout",
+            "options": [
+              "photo",
+              "cutout"
             ]
           }
         },
-        "body": {
-          "type": "StructuredText",
+        "checks": {
           "config": {
+            "fields": {
+              "text": {
+                "config": {
+                  "label": "Text",
+                  "placeholder": ""
+                },
+                "type": "Text"
+              }
+            },
+            "label": "Check items"
+          },
+          "type": "Group"
+        }
+      },
+      "version": "initial"
+    },
+    {
+      "description": "Inner page opener, no image",
+      "docURL": "https://loftymunchies.com",
+      "id": "simple",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "simple",
+      "primary": {
+        "eyebrow": {
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": ""
+          },
+          "type": "Text"
+        },
+        "title": {
+          "config": {
+            "allowTargetBlank": true,
+            "label": "Title",
+            "labels": [
+              "highlight"
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
+        },
+        "body": {
+          "config": {
+            "allowTargetBlank": true,
             "label": "Body",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "primary_label": {
-          "type": "Text",
           "config": {
             "label": "Primary CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "primary_link": {
-          "type": "Link",
           "config": {
-            "label": "Primary CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Primary CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         },
         "secondary_label": {
-          "type": "Text",
           "config": {
             "label": "Secondary CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "secondary_link": {
-          "type": "Link",
           "config": {
-            "label": "Secondary CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Secondary CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

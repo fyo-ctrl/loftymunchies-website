@@ -1,210 +1,213 @@
 {
-  "id": "proof_strip",
-  "type": "SharedSlice",
-  "name": "ProofStrip",
   "description": "Client logos and key figures",
+  "id": "proof_strip",
+  "name": "ProofStrip",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "logosAndStats",
-      "name": "logosAndStats",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Logos and stats",
+      "docURL": "https://loftymunchies.com",
+      "id": "logosAndStats",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "logosAndStats",
       "primary": {
         "label": {
-          "type": "Text",
           "config": {
             "label": "Label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "logos": {
-          "type": "Group",
           "config": {
-            "label": "Client logos",
             "fields": {
               "logo": {
-                "type": "Image",
                 "config": {
-                  "label": "Logo",
                   "constraint": {},
+                  "label": "Logo",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "name": {
-                "type": "Text",
                 "config": {
                   "label": "Name",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "link": {
-                "type": "Link",
                 "config": {
-                  "label": "Link",
-                  "placeholder": "",
-                  "select": null,
                   "allowTargetBlank": true,
                   "allowText": false,
-                  "repeat": false
-                }
+                  "label": "Link",
+                  "placeholder": "",
+                  "repeat": false,
+                  "select": null
+                },
+                "type": "Link"
               },
               "height": {
-                "type": "Number",
                 "config": {
                   "label": "Height",
                   "placeholder": ""
-                }
+                },
+                "type": "Number"
               }
-            }
-          }
+            },
+            "label": "Client logos"
+          },
+          "type": "Group"
         },
         "stats": {
-          "type": "Group",
           "config": {
-            "label": "Stats",
             "fields": {
               "value": {
-                "type": "Text",
                 "config": {
                   "label": "Value",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "label": {
-                "type": "Text",
                 "config": {
                   "label": "Label",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "is_example": {
-                "type": "Boolean",
                 "config": {
-                  "label": "Example",
                   "default_value": false,
-                  "placeholder_true": "Yes",
-                  "placeholder_false": "No"
-                }
+                  "label": "Example",
+                  "placeholder_false": "No",
+                  "placeholder_true": "Yes"
+                },
+                "type": "Boolean"
               }
-            }
-          }
+            },
+            "label": "Stats"
+          },
+          "type": "Group"
         },
         "example_label": {
-          "type": "Text",
           "config": {
             "label": "Example label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "logosOnly",
-      "name": "logosOnly",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Logos only",
+      "docURL": "https://loftymunchies.com",
+      "id": "logosOnly",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "logosOnly",
       "primary": {
         "label": {
-          "type": "Text",
           "config": {
             "label": "Label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "logos": {
-          "type": "Group",
           "config": {
-            "label": "Client logos",
             "fields": {
               "logo": {
-                "type": "Image",
                 "config": {
-                  "label": "Logo",
                   "constraint": {},
+                  "label": "Logo",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "name": {
-                "type": "Text",
                 "config": {
                   "label": "Name",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "link": {
-                "type": "Link",
                 "config": {
-                  "label": "Link",
-                  "placeholder": "",
-                  "select": null,
                   "allowTargetBlank": true,
                   "allowText": false,
-                  "repeat": false
-                }
+                  "label": "Link",
+                  "placeholder": "",
+                  "repeat": false,
+                  "select": null
+                },
+                "type": "Link"
               },
               "height": {
-                "type": "Number",
                 "config": {
                   "label": "Height",
                   "placeholder": ""
-                }
+                },
+                "type": "Number"
               }
-            }
-          }
+            },
+            "label": "Client logos"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "statsOnly",
-      "name": "statsOnly",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Stats only",
+      "docURL": "https://loftymunchies.com",
+      "id": "statsOnly",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "statsOnly",
       "primary": {
         "stats": {
-          "type": "Group",
           "config": {
-            "label": "Stats",
             "fields": {
               "value": {
-                "type": "Text",
                 "config": {
                   "label": "Value",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "label": {
-                "type": "Text",
                 "config": {
                   "label": "Label",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "is_example": {
-                "type": "Boolean",
                 "config": {
-                  "label": "Example",
                   "default_value": false,
-                  "placeholder_true": "Yes",
-                  "placeholder_false": "No"
-                }
+                  "label": "Example",
+                  "placeholder_false": "No",
+                  "placeholder_true": "Yes"
+                },
+                "type": "Boolean"
               }
-            }
-          }
+            },
+            "label": "Stats"
+          },
+          "type": "Group"
         },
         "example_label": {
-          "type": "Text",
           "config": {
             "label": "Example label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

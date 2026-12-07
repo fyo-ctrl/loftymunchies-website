@@ -1,136 +1,138 @@
 {
-  "id": "machine_map",
-  "type": "SharedSlice",
-  "name": "MachineMap",
   "description": "Where Lofty machines are",
+  "id": "machine_map",
+  "name": "MachineMap",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "listAndMap",
-      "name": "listAndMap",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "List and map",
+      "docURL": "https://loftymunchies.com",
+      "id": "listAndMap",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "listAndMap",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "locations": {
-          "type": "Group",
           "config": {
-            "label": "Locations",
             "fields": {
               "location": {
-                "type": "Link",
                 "config": {
-                  "label": "Location",
-                  "select": "document",
                   "customtypes": [
                     "location"
                   ],
-                  "repeat": false
-                }
+                  "label": "Location",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Locations"
+          },
+          "type": "Group"
         },
         "map_credit": {
-          "type": "Text",
           "config": {
             "label": "Map credit",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "mapOnly",
-      "name": "mapOnly",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Map only",
+      "docURL": "https://loftymunchies.com",
+      "id": "mapOnly",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "mapOnly",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "locations": {
-          "type": "Group",
           "config": {
-            "label": "Locations",
             "fields": {
               "location": {
-                "type": "Link",
                 "config": {
-                  "label": "Location",
-                  "select": "document",
                   "customtypes": [
                     "location"
                   ],
-                  "repeat": false
-                }
+                  "label": "Location",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Locations"
+          },
+          "type": "Group"
         },
         "map_credit": {
-          "type": "Text",
           "config": {
             "label": "Map credit",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

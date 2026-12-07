@@ -40,6 +40,7 @@ export const FETCH_LINKS = [
   "testimonial.role",
   "testimonial.company",
   "testimonial.avatar",
+  "testimonial.company_logo",
   "testimonial.is_example",
 ];
 

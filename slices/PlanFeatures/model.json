@@ -1,93 +1,94 @@
 {
-  "id": "plan_features",
-  "type": "SharedSlice",
-  "name": "PlanFeatures",
   "description": "Monthly service and maintenance plan. No price field.",
+  "id": "plan_features",
+  "name": "PlanFeatures",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "default",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Default",
+      "docURL": "https://loftymunchies.com",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "default",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "features": {
-          "type": "Group",
           "config": {
-            "label": "Features",
             "fields": {
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Features"
+          },
+          "type": "Group"
         },
         "note": {
-          "type": "Text",
           "config": {
             "label": "Note",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_label": {
-          "type": "Text",
           "config": {
             "label": "CTA label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_link": {
-          "type": "Link",
           "config": {
-            "label": "CTA link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "CTA link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

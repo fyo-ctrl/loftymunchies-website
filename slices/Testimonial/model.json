@@ -1,98 +1,112 @@
 {
-  "id": "testimonial",
-  "type": "SharedSlice",
-  "name": "Testimonial",
   "description": "Optional quote. Hidden when empty.",
+  "id": "testimonial",
+  "name": "Testimonial",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "single",
-      "name": "single",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "One quote",
+      "docURL": "https://loftymunchies.com",
+      "id": "single",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "single",
       "primary": {
         "quote": {
-          "type": "Text",
           "config": {
             "label": "Quote",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "name": {
-          "type": "Text",
           "config": {
             "label": "Name",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "role": {
-          "type": "Text",
           "config": {
             "label": "Role",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "company": {
-          "type": "Text",
           "config": {
             "label": "Company",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "is_example": {
-          "type": "Boolean",
           "config": {
-            "label": "Example",
             "default_value": false,
-            "placeholder_true": "Yes",
-            "placeholder_false": "No"
-          }
+            "label": "Example",
+            "placeholder_false": "No",
+            "placeholder_true": "Yes"
+          },
+          "type": "Boolean"
         },
         "example_label": {
-          "type": "Text",
           "config": {
             "label": "Example label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
+        },
+        "avatar": {
+          "config": {
+            "label": "Photo"
+          },
+          "type": "Image"
+        },
+        "company_logo": {
+          "config": {
+            "label": "Company logo"
+          },
+          "type": "Image"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "carousel",
-      "name": "carousel",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Relationship to testimonial documents",
+      "docURL": "https://loftymunchies.com",
+      "id": "carousel",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "carousel",
       "primary": {
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Testimonials",
             "fields": {
               "testimonial": {
-                "type": "Link",
                 "config": {
-                  "label": "Testimonial",
-                  "select": "document",
                   "customtypes": [
                     "testimonial"
                   ],
-                  "repeat": false
-                }
+                  "label": "Testimonial",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Testimonials"
+          },
+          "type": "Group"
         },
         "example_label": {
-          "type": "Text",
           "config": {
             "label": "Example label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

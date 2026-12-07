@@ -44,6 +44,8 @@ nav ul a.is-current{color:var(--purple);font-weight:600}
 .hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:760px;padding:0 var(--pad);align-items:center;position:relative;gap:20px}
 .hero h1{font:700 80px/1.03 var(--mono);color:var(--purple);margin:24px 0 26px;letter-spacing:-.015em;white-space:pre-line}
 .hero h1 span{color:var(--orange)}
+/* long hero titles (over ~44 characters) drop a size so they sit in three or four balanced lines */
+.hero h1.long{font-size:clamp(40px,3.6vw,56px);line-height:1.06;text-wrap:balance}
 .hero p.lead,.hero .lead,.hero .lead p{font:400 19px/1.65 var(--sans);max-width:500px;color:var(--muted)}
 .ctas{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
 .choice{display:flex;gap:26px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line);font:500 14px var(--sans);color:var(--muted);max-width:560px}
@@ -55,6 +57,9 @@ nav ul a.is-current{color:var(--purple);font-weight:600}
 .vis .m{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);height:590px;width:auto;max-width:none;filter:drop-shadow(0 36px 36px rgba(59,42,71,.22))}
 .note{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 18px 44px rgba(59,42,71,.12);font:500 13px/1.45 var(--sans);color:var(--muted)}
 .note b{display:block;font:700 15px var(--mono);color:var(--purple);margin-bottom:2px}
+/* badges sit clear of the Lofty logo on the machine side panel */
+.note.n1{right:0;top:40px}
+.note.n2{left:0;bottom:60px}
 .proof{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px 40px;padding:30px var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .proof .logos{display:flex;align-items:center;flex-wrap:wrap;gap:24px 40px;min-width:0}
 .proof img{height:38px;width:auto;max-width:100%;filter:grayscale(1);opacity:.5}
@@ -102,6 +107,8 @@ section{padding:120px var(--pad)}
 .testi blockquote{font:700 38px/1.28 var(--mono);color:var(--purple);margin:18px 0 28px;max-width:980px}
 .testi .who{display:flex;align-items:center;gap:14px;font:500 15px var(--sans);color:var(--soft)}
 .testi .who i{width:44px;height:44px;border-radius:50%;background:var(--cream);flex:none}
+.testi .who img.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--cream)}
+.testi .who img.co-logo{height:22px;width:auto;margin-left:6px;padding-left:14px;border-left:1px solid rgba(115,85,135,.2);box-sizing:content-box}
 .testi .who b{color:var(--ink);font-weight:600}
 .map{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center;padding-top:0}
 .mapbox{position:relative;border-radius:28px;overflow:hidden;background:#F7EEE6}
@@ -112,7 +119,8 @@ section{padding:120px var(--pad)}
 .loc span{color:var(--soft);font-size:14px}
 .founders{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;background:#fff}
 .founders.image-left{direction:ltr}
-.founders img.portrait{width:100%;height:600px;object-fit:cover;border-radius:28px}
+/* near-square box so the duo photo is never cropped hard on one side */
+.founders img.portrait{width:100%;height:auto;aspect-ratio:1/1;max-height:640px;object-fit:cover;object-position:50% 30%;border-radius:28px}
 .founders .copy p{font:400 18px/1.7 var(--sans);color:var(--muted);margin-top:18px;max-width:520px}
 .founders .sig{font:700 20px var(--mono);color:var(--orange);margin-top:28px}
 .faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}
@@ -161,6 +169,8 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
 .hero.image-right{min-height:0;padding-top:56px;padding-bottom:56px}
 .hero.image-right .vis{height:auto}
 .hero.image-right .vis img.photo{position:relative;width:100%;height:560px;object-fit:cover;border-radius:28px;filter:none;transform:none;left:auto;top:auto}
+/* cutouts: no card, taller slot; cover on a wide transparent canvas only trims empty sides */
+.hero.image-right .vis.cut img.photo{height:660px;border-radius:0}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .steps.vertical{grid-template-columns:1fr;gap:0}
 .step{padding-top:8px}
@@ -195,13 +205,13 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
 .filters button.on{background:var(--purple);color:#fff;border-color:var(--purple)}
 .brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .brand-card{background:#fff;border-radius:22px;padding:22px;min-height:180px;display:flex;flex-direction:column;gap:12px}
-.brand-card .logo-slot{height:72px;display:grid;place-items:center}
+.brand-card .logo-slot{height:84px;display:grid;place-items:center}
 .brand-card h3{font:700 20px var(--mono);color:var(--purple)}
 .brand-card p{font:400 14px/1.55 var(--sans);color:var(--muted)}
 .brand-card .meta{margin-top:auto;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .team{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .team article{background:#fff;border-radius:24px;overflow:hidden}
-.team img{width:100%;height:360px;object-fit:cover}
+.team img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%}
 .team div{padding:20px 22px 24px}
 .team h3{font:700 24px var(--mono);color:var(--purple)}
 .team p{color:var(--muted);margin-top:4px}
@@ -259,6 +269,7 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .burger i{display:block;width:18px;height:2px;background:var(--purple)}
   .hero{grid-template-columns:1fr;min-height:0;padding:36px 20px 44px;gap:0}
   .hero h1,.hero.simple h1{font-size:42px;margin:12px 0 16px}
+  .hero h1.long{font-size:34px;text-wrap:balance}
   .hero p.lead{font-size:16px}
   .lbl{font-size:11px;letter-spacing:.18em}
   .ctas{flex-direction:column;margin-top:26px}
@@ -270,10 +281,11 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .vis .m{height:270px}
   .note{font-size:11px;padding:10px 12px;border-radius:12px}
   .note b{font-size:12px}
-  .note.n1{left:0!important;top:40px!important}
-  .note.n2{right:0!important;bottom:30px!important}
+  .note.n1{right:0;top:-6px}
+  .note.n2{left:0;bottom:0}
   .hero.image-right .vis{height:auto;order:-1;margin:0 0 18px}
   .hero.image-right .vis img.photo{height:240px;border-radius:20px}
+  .hero.image-right .vis.cut img.photo{height:360px;border-radius:0}
   .proof{grid-template-columns:1fr;gap:20px;padding:26px 20px}
   .proof .logos{gap:18px;justify-content:space-between;flex-wrap:nowrap}
   .proof img{height:auto!important;max-height:36px;max-width:22%}
@@ -300,8 +312,8 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .trow .track .tile:nth-child(n+10){display:none}
   .trow.r2{margin-left:0}
   .tile{width:auto;min-width:0;overflow:hidden;height:72px;border-radius:12px}
-  .tile .lm{transform:none;width:78%!important;height:56%!important}
-  .tile img{transform:none;max-width:78%!important;max-height:56%!important;width:auto!important;height:auto!important;object-fit:contain}
+  .tile .lm{transform:none;width:min(calc(var(--lw) * .58px),86%)!important;height:min(calc(var(--lh) * .58px),62%)!important}
+  .tile img{transform:none;width:min(calc(var(--lw) * .58px),86%)!important;height:min(calc(var(--lh) * .58px),62%)!important;object-fit:contain}
   .bfoot{flex-direction:column;align-items:flex-start;gap:14px;margin-top:24px}
   .claims,.claims.three{grid-template-columns:1fr 1fr;border-bottom:none;padding:0 20px}
   .claim{padding:30px 14px 30px 0;margin-right:14px;border-bottom:1px solid var(--line)}
@@ -317,7 +329,7 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .mlab{font-size:9.5px;padding:3px 7px}
   .dot{width:8px;height:8px;box-shadow:0 0 0 3px rgba(255,113,57,.22)}
   .founders{grid-template-columns:1fr;gap:28px}
-  .founders img.portrait{height:340px;border-radius:20px}
+  .founders img.portrait{height:auto;aspect-ratio:1/1;border-radius:20px}
   .founders .copy p{font-size:16px}
   .faq{grid-template-columns:1fr;gap:28px}
   details.qa summary{font-size:16px;grid-template-columns:32px 1fr 20px}
@@ -369,4 +381,40 @@ a.bs-tile:hover .bs-art img{transform:rotate(0deg) scale(1.05)}
   .bs-grid::-webkit-scrollbar{display:none}
   .bs-tile{flex:none;width:68vw;max-width:290px;scroll-snap-align:start}
   .bs-cta .btn{width:100%}
+}
+
+/* ---- Type and spacing scale (site-wide QA, Dec 2026) ----
+   Display headings (Monotalic) scale fluidly so they never outgrow their column,
+   and always leave ~0.4em before body copy, eyebrows or buttons. */
+.wrap{min-height:100vh;display:flex;flex-direction:column}
+.wrap > main{flex:1 0 auto}
+.hero h1{font-size:clamp(40px,calc(4.2vw + 20px),80px);line-height:1.05;margin:24px 0 clamp(18px,.36em,30px);overflow-wrap:break-word}
+.hero.simple h1{font-size:clamp(38px,calc(3.4vw + 16px),64px)}
+.hero h1.long{font-size:clamp(36px,3.6vw,56px);line-height:1.08;text-wrap:balance;margin-bottom:clamp(20px,.42em,30px)}
+.h2{font-size:clamp(38px,calc(2.4vw + 20px),54px);line-height:1.08;margin-bottom:clamp(14px,.42em,24px);text-wrap:balance;overflow-wrap:break-word}
+.split .h2{margin-bottom:0}
+.final h2{font-size:clamp(36px,calc(2.6vw + 20px),58px);line-height:1.08;margin-bottom:clamp(14px,.42em,24px);text-wrap:balance;overflow-wrap:break-word}
+.final p{margin-top:0}
+/* section rhythm: one scale, and no doubled padding between two plain sections */
+section{padding-top:clamp(80px,calc(6vw + 34px),120px);padding-bottom:clamp(80px,calc(6vw + 34px),120px)}
+.claims{padding-top:0;padding-bottom:0}
+.map{padding-top:0}
+main > section:not(.brands):not(.founders):not(.claims) + section:not(.brands):not(.founders):not(.claims):not(.map){padding-top:clamp(48px,calc(3vw + 24px),72px)}
+/* a page that ends on a short hero (brand pages) keeps air above the footer */
+main > .hero.simple:last-child{padding-bottom:clamp(64px,calc(6vw + 20px),120px)}
+/* the cookie declaration only renders on the live domain; don't leave a blank band when it's empty */
+.cookie-decl:not(:has(.legal > :not(script))){display:none}
+@media (max-width:900px){
+  .claims.three .claim:last-child:nth-child(odd),.claims .claim:last-child:nth-child(odd){grid-column:1 / -1;border-right:none;margin-right:0}
+}
+@media (max-width:600px){
+  .hero h1,.hero.simple h1{font-size:clamp(32px,10.8vw,42px);margin:12px 0 18px}
+  .hero h1.long{font-size:clamp(28px,8.7vw,34px)}
+  .h2{font-size:clamp(28px,9.2vw,36px)}
+  .final h2{font-size:clamp(30px,9.6vw,38px)}
+  .split{gap:16px}
+  section{padding-top:72px;padding-bottom:72px}
+  .claims{padding-top:0;padding-bottom:0}
+  .map{padding-top:0}
+  main > section:not(.brands):not(.founders):not(.claims) + section:not(.brands):not(.founders):not(.claims):not(.map){padding-top:40px}
 }

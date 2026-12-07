@@ -1,146 +1,148 @@
 {
-  "id": "cta_banner",
-  "type": "SharedSlice",
-  "name": "CTABanner",
   "description": "Closing call to action",
+  "id": "cta_banner",
+  "name": "CTABanner",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "twoButtons",
-      "name": "twoButtons",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Two buttons",
+      "docURL": "https://loftymunchies.com",
+      "id": "twoButtons",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "twoButtons",
       "primary": {
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "body": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Body",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "cta1_label": {
-          "type": "Text",
           "config": {
             "label": "CTA 1 label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta1_link": {
-          "type": "Link",
           "config": {
-            "label": "CTA 1 link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "CTA 1 link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         },
         "cta2_label": {
-          "type": "Text",
           "config": {
             "label": "CTA 2 label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta2_link": {
-          "type": "Link",
           "config": {
-            "label": "CTA 2 link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "CTA 2 link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "withHubSpotForm",
-      "name": "withHubSpotForm",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Banner with a HubSpot form",
+      "docURL": "https://loftymunchies.com",
+      "id": "withHubSpotForm",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "withHubSpotForm",
       "primary": {
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "body": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Body",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "form_selector": {
-          "type": "Select",
           "config": {
+            "default_value": "contact",
             "label": "Form",
             "options": [
               "snackbox",
               "vending",
               "contact"
-            ],
-            "default_value": "contact"
-          }
+            ]
+          },
+          "type": "Select"
         },
         "portal_id": {
-          "type": "Text",
           "config": {
             "label": "HubSpot portal ID",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "form_id": {
-          "type": "Text",
           "config": {
             "label": "HubSpot form ID",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "region": {
-          "type": "Text",
           "config": {
             "label": "HubSpot region",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "consent_note": {
-          "type": "Text",
           "config": {
             "label": "Consent note",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

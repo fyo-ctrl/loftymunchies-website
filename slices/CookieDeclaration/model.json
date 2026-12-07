@@ -1,27 +1,28 @@
 {
-  "id": "cookie_declaration",
-  "type": "SharedSlice",
-  "name": "CookieDeclaration",
   "description": "Cookiebot declaration script",
+  "id": "cookie_declaration",
+  "name": "CookieDeclaration",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "default",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Default",
+      "docURL": "https://loftymunchies.com",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "default",
       "primary": {
         "intro": {
-          "type": "StructuredText",
           "config": {
-            "label": "Intro",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
-          }
+            "label": "Intro",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }
