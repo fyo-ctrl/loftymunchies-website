@@ -509,7 +509,7 @@ export function FounderStory({ slice, context }: Props) {
     <section className="founders" style={imageFirst ? undefined : { direction: "rtl" }}>
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className="portrait" src={photo.url} alt={photo.alt} style={{ objectPosition: "40% 30%", direction: "ltr" }} />
+        <img className="portrait" src={photo.url} alt={photo.alt} style={{ direction: "ltr" }} />
       ) : null}
       <div className="copy" style={{ direction: "ltr" }}>
         {str(slice.primary.eyebrow) ? <div className="lbl">{str(slice.primary.eyebrow)}</div> : null}
