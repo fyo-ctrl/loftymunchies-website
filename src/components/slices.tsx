@@ -5,6 +5,8 @@ import { Logo } from "@/components/chrome";
 import { HubSpotEmbed } from "@/components/forms";
 import { LisbonMap, type MapLocation } from "@/components/map-view";
 import { hrefFrom, Rich, textOf } from "@/components/rich";
+import type { CSSProperties } from "react";
+import { logoBox, ROW_LOGO } from "@/lib/logo";
 import { PATHS, brandPath, type Locale } from "@/lib/routes";
 
 export type SiteContext = {
@@ -92,33 +94,27 @@ function Tile({ data }: { data: Record<string, unknown> }) {
   const logo = picture(data.logo);
   if (!logo) return null;
   const name = str(data.name);
+  const box = logoBox(logo.width, logo.height, ROW_LOGO);
+  const size = { width: box.width, height: box.height, "--lw": box.width, "--lh": box.height } as CSSProperties;
   if (bool(data.logo_on_dark)) {
     return (
       <div className="tile" style={{ background: "var(--purple)" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo.url} alt={name} style={{ width: 62, height: "auto" }} />
+        <img src={logo.url} alt={name} style={size} />
       </div>
     );
   }
   if (!bool(data.monochrome)) {
-    const ar = logo.width / logo.height;
     return (
       <div className="tile">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logo.url} alt={name} style={{ width: Math.min(110, Math.round(64 * ar)), height: "auto", filter: "grayscale(1) contrast(1.1)", opacity: 0.75 }} />
+        <img src={logo.url} alt={name} style={{ ...size, filter: "grayscale(1) contrast(1.1)", opacity: 0.75 }} />
       </div>
     );
   }
-  const ar = logo.width / logo.height || 1;
-  let w = Math.min(140, Math.round(58 * ar));
-  let h = Math.round(w / ar);
-  if (h > 64) {
-    h = 64;
-    w = Math.round(64 * ar);
-  }
   return (
     <div className="tile">
-      <span className="lm" role="img" aria-label={name} style={{ width: w, height: h, WebkitMaskImage: `url(${logo.url})`, maskImage: `url(${logo.url})` }} />
+      <span className="lm" role="img" aria-label={name} style={{ ...size, WebkitMaskImage: `url(${logo.url})`, maskImage: `url(${logo.url})` }} />
     </div>
   );
 }

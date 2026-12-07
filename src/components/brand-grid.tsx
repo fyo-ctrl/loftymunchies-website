@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { GRID_LOGO, logoBox } from "@/lib/logo";
 import type { Locale } from "@/lib/routes";
 
 export type BrandCard = {
@@ -46,7 +47,7 @@ export function BrandGrid({ brands, locale }: { brands: BrandCard[]; locale: Loc
           <Link key={brand.uid} href={brand.href} className="brand-card">
             <div className="logo-slot" style={brand.dark ? { background: "var(--purple)", borderRadius: 12 } : undefined}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={brand.logo} alt={brand.alt} style={{ maxHeight: 56, width: "auto", maxWidth: "70%", filter: brand.mono || brand.dark ? undefined : "grayscale(1)", opacity: brand.mono || brand.dark ? 1 : 0.8 }} />
+              <img src={brand.logo} alt={brand.alt} width={logoBox(brand.width, brand.height, GRID_LOGO).width} height={logoBox(brand.width, brand.height, GRID_LOGO).height} style={{ maxWidth: "100%", height: "auto", filter: brand.mono || brand.dark ? undefined : "grayscale(1)", opacity: brand.mono || brand.dark ? 1 : 0.8 }} />
             </div>
             <h3>{brand.name}</h3>
             {brand.text ? <p>{brand.text}</p> : null}

@@ -66,28 +66,36 @@ type BrandSpec = {
 };
 
 const BRANDS: BrandSpec[] = [
-  { uid: "aquela-kombucha", name: "Aquela Kombucha", file: "/brands/aquela.webp", w: 613, h: 157, mono: true, dark: false, category: "drinks", en: "Kombucha brewed by a Portuguese maker.", pt: "Kombucha de um produtor português." },
-  { uid: "why-not", name: "Why Not", file: "/brands/whynot.webp", w: 395, h: 240, mono: true, dark: false, category: "drinks", en: "Sparkling drinks with a short ingredient list.", pt: "Bebidas com gás e uma lista curta de ingredientes." },
-  { uid: "better-with", name: "Better With", file: "/brands/betterwith.webp", w: 900, h: 497, mono: true, dark: false, category: "functional", en: "Plant-based snacks we stock for offices.", pt: "Snacks de base vegetal que levamos aos escritórios." },
-  { uid: "tarwi", name: "Tarwi", file: "/brands/tarwi.webp", w: 900, h: 241, mono: true, dark: false, category: "savoury", en: "Lupin snacks from a Portuguese maker.", pt: "Snacks de tremoço de um produtor português." },
-  { uid: "im-nat", name: "I'm Nat", file: "/brands/imnat.webp", w: 250, h: 215, mono: true, dark: false, category: "functional", en: "Bars and bites for a working day.", pt: "Barras e snacks para um dia de trabalho." },
-  { uid: "pepita", name: "Pepita", file: "/brands/pepita.svg", w: 473, h: 107, mono: true, dark: false, category: "savoury", en: "Seed snacks from Portugal.", pt: "Snacks de sementes feitos em Portugal." },
-  { uid: "biobarra", name: "BioBarra", file: "/brands/biobarra.webp", w: 900, h: 148, mono: true, dark: false, category: "sweet", en: "Organic bars we rotate through the mix.", pt: "Barras biológicas que entram na rotação." },
-  { uid: "oh-my-snacks", name: "Oh!MySnacks", file: "/brands/ohmysnacks.webp", w: 782, h: 139, mono: true, dark: false, category: "savoury", en: "Savoury snacks from an independent maker.", pt: "Snacks salgados de um produtor independente." },
-  { uid: "paparico", name: "Paparico", file: "/brands/paparico.webp", w: 226, h: 62, mono: true, dark: false, category: "savoury", en: "A Portuguese savoury snack we keep on the shelf.", pt: "Um snack salgado português que mantemos na prateleira." },
-  { uid: "bettery", name: "Bettery", file: "/brands/bettery.webp", w: 439, h: 101, mono: true, dark: false, category: "functional", en: "Functional bars made in Portugal.", pt: "Barras funcionais feitas em Portugal." },
-  { uid: "gutsy-captain", name: "Gutsy Captain", file: "/brands/gutsy.svg", w: 100, h: 106, mono: true, dark: false, category: "drinks", en: "Fermented drinks for the fridge or the machine.", pt: "Bebidas fermentadas para o frigorífico ou para a máquina." },
-  { uid: "urban-foods", name: "Urban Foods", file: "/brands/urbanfoods.webp", w: 900, h: 514, mono: false, dark: false, category: "savoury", en: "Savoury snacks from a Portuguese maker.", pt: "Snacks salgados de um produtor português." },
-  { uid: "sunlover", name: "Sunlover", file: "/brands/sunlover.webp", w: 253, h: 253, mono: false, dark: true, category: "drinks", en: "Sparkling botanical drinks.", pt: "Bebidas com gás de base botânica." },
-  { uid: "truppi", name: "Truppi", file: "/brands/truppi.webp", w: 879, h: 480, mono: true, dark: false, category: "sweet", en: "Chocolate snacks from Portugal.", pt: "Snacks de chocolate feitos em Portugal." },
-  { uid: "fruut", name: "Fruut", file: "/brands/fruut.webp", w: 900, h: 215, mono: true, dark: false, category: "sweet", en: "Fruit snacks we add to the sweet side of a box.", pt: "Snacks de fruta que entram no lado doce da caixa." },
-  { uid: "nau-do-cacau", name: "Nau do Cacau", file: "/brands/naudocacau.webp", w: 250, h: 148, mono: true, dark: false, category: "sweet", en: "Portuguese chocolate, made for a proper break.", pt: "Chocolate português, para uma pausa a sério." },
-  { uid: "spalls", name: "Spall's", file: "/brands/spalls.webp", w: 507, h: 420, mono: true, dark: false, category: "savoury", en: "Chickpea snacks from a Portuguese maker.", pt: "Snacks de grão de um produtor português." },
-  { uid: "gluoff", name: "GluOff", file: "/brands/gluoff.webp", w: 900, h: 345, mono: true, dark: false, category: "functional", en: "Lower-sugar snacks for the functional shelf.", pt: "Snacks com menos açúcar para a prateleira funcional." },
+  { uid: "aquela-kombucha", name: "Aquela Kombucha", file: "/brands/aquela-kombucha.png", w: 1281, h: 346, mono: true, dark: false, category: "drinks", en: "Kombucha brewed by a Portuguese maker.", pt: "Kombucha de um produtor português." },
+  { uid: "why-not", name: "Why Not", file: "/brands/why-not.png", w: 553, h: 346, mono: true, dark: false, category: "drinks", en: "Sparkling drinks with a short ingredient list.", pt: "Bebidas com gás e uma lista curta de ingredientes." },
+  { uid: "better-with", name: "Better With", file: "/brands/better-with.png", w: 1557, h: 346, mono: true, dark: false, category: "functional", en: "Plant-based snacks we stock for offices.", pt: "Snacks de base vegetal que levamos aos escritórios." },
+  { uid: "tarwi", name: "Tarwi", file: "/brands/tarwi.png", w: 1221, h: 346, mono: true, dark: false, category: "savoury", en: "Lupin snacks from a Portuguese maker.", pt: "Snacks de tremoço de um produtor português." },
+  { uid: "im-nat", name: "I'm Nat", file: "/brands/im-nat.png", w: 1453, h: 346, mono: true, dark: false, category: "functional", en: "Bars and bites for a working day.", pt: "Barras e snacks para um dia de trabalho." },
+  { uid: "pepita", name: "Pepita", file: "/brands/pepita.png", w: 1473, h: 346, mono: true, dark: false, category: "savoury", en: "Seed snacks from Portugal.", pt: "Snacks de sementes feitos em Portugal." },
+  { uid: "biobarra", name: "BioBarra", file: "/brands/biobarra.png", w: 1972, h: 346, mono: true, dark: false, category: "sweet", en: "Organic bars we rotate through the mix.", pt: "Barras biológicas que entram na rotação." },
+  { uid: "oh-my-snacks", name: "Oh!MySnacks", file: "/brands/oh-my-snacks.png", w: 1870, h: 346, mono: true, dark: false, category: "savoury", en: "Savoury snacks from an independent maker.", pt: "Snacks salgados de um produtor independente." },
+  { uid: "paparico", name: "Paparico", file: "/brands/paparico.png", w: 1192, h: 346, mono: true, dark: false, category: "savoury", en: "A Portuguese savoury snack we keep on the shelf.", pt: "Um snack salgado português que mantemos na prateleira." },
+  { uid: "bettery", name: "Bettery", file: "/brands/bettery.png", w: 1417, h: 346, mono: true, dark: false, category: "functional", en: "Functional bars made in Portugal.", pt: "Barras funcionais feitas em Portugal." },
+  { uid: "gutsy-captain", name: "Gutsy Captain", file: "/brands/gutsy-captain.png", w: 1074, h: 346, mono: true, dark: false, category: "drinks", en: "Fermented drinks for the fridge or the machine.", pt: "Bebidas fermentadas para o frigorífico ou para a máquina." },
+  { uid: "urban-foods", name: "Urban Foods", file: "/brands/urban-foods.png", w: 631, h: 346, mono: true, dark: false, category: "savoury", en: "Savoury snacks from a Portuguese maker.", pt: "Snacks salgados de um produtor português." },
+  { uid: "sunlover", name: "Sunlover", file: "/brands/sunlover.png", w: 1505, h: 346, mono: true, dark: false, category: "drinks", en: "Sparkling botanical drinks.", pt: "Bebidas com gás de base botânica." },
+  { uid: "truppi", name: "Truppi", file: "/brands/truppi.png", w: 612, h: 346, mono: true, dark: false, category: "sweet", en: "Chocolate snacks from Portugal.", pt: "Snacks de chocolate feitos em Portugal." },
+  { uid: "fruut", name: "Fruut", file: "/brands/fruut.png", w: 1366, h: 346, mono: true, dark: false, category: "sweet", en: "Fruit snacks we add to the sweet side of a box.", pt: "Snacks de fruta que entram no lado doce da caixa." },
+  { uid: "nau-do-cacau", name: "Nau do Cacau", file: "/brands/nau-do-cacau.png", w: 622, h: 346, mono: true, dark: false, category: "sweet", en: "Portuguese chocolate, made for a proper break.", pt: "Chocolate português, para uma pausa a sério." },
+  { uid: "spalls", name: "Spall's", file: "/brands/spalls.png", w: 517, h: 346, mono: true, dark: false, category: "savoury", en: "Chickpea snacks from a Portuguese maker.", pt: "Snacks de grão de um produtor português." },
+  { uid: "gluoff", name: "GluOff", file: "/brands/gluoff.png", w: 870, h: 346, mono: true, dark: false, category: "functional", en: "Lower-sugar snacks for the functional shelf.", pt: "Snacks com menos açúcar para a prateleira funcional." },
+  { uid: "klaaark", name: "Klaaark", file: "/brands/klaaark.png", w: 1235, h: 271, mono: true, dark: false, category: "drinks", en: "Organic ginger beer made in Portugal, with real ginger.", pt: "Ginger beer biológica feita em Portugal, com gengibre a sério." },
+  { uid: "pace", name: "Pace", file: "/brands/pace.png", w: 1021, h: 358, mono: true, dark: false, category: "drinks", en: "Alcohol-free craft beer with added electrolytes, from a Portuguese brand.", pt: "Cerveja artesanal sem álcool com eletrólitos, de uma marca portuguesa." },
+  { uid: "frutacool", name: "Frutacool", file: "/brands/frutacool.png", w: 1799, h: 394, mono: true, dark: false, category: "sweet", en: "Fruit snacks with no added sugar, made in Oeiras.", pt: "Snacks de fruta sem açúcar adicionado, feitos em Oeiras." },
+  { uid: "hey-kay", name: "Hey Kay", file: "/brands/hey-kay.png", w: 1472, h: 398, mono: true, dark: false, category: "drinks", en: "Organic functional sodas made in Portugal.", pt: "Refrigerantes biológicos e funcionais feitos em Portugal." },
+  { uid: "perfect-peaks", name: "Perfect Peaks", file: "/brands/perfect-peaks.png", w: 1247, h: 346, mono: true, dark: false, category: "drinks", en: "Sparkling hop water from Cascais, with no sugar and no alcohol.", pt: "Água com gás e lúpulo, de Cascais, sem açúcar nem álcool." },
+  { uid: "corial", name: "Corial", file: "/brands/corial.png", w: 2268, h: 581, mono: true, dark: false, category: "functional", en: "Protein crackers and creatine bars made in Portugal.", pt: "Crackers proteicas e barras de creatina feitas em Portugal." },
+  { uid: "incribel", name: "IncríBel", file: "/brands/incribel.png", w: 2229, h: 676, mono: true, dark: false, category: "functional", en: "Oat-based snack bars from a Portuguese maker.", pt: "Barras de aveia de um produtor português." },
+  { uid: "vitalshot", name: "VitalShot", file: "/brands/vitalshot.png", w: 1191, h: 198, mono: true, dark: false, category: "drinks", en: "Ginger shots made in Lisbon.", pt: "Shots de gengibre feitos em Lisboa." },
 ];
 
-const ROW_ONE = ["aquela-kombucha", "truppi", "why-not", "better-with", "fruut", "tarwi", "im-nat", "nau-do-cacau", "pepita"];
-const ROW_TWO = ["biobarra", "spalls", "oh-my-snacks", "paparico", "gluoff", "bettery", "gutsy-captain", "urban-foods", "sunlover"];
+const ROW_ONE = ["aquela-kombucha", "truppi", "perfect-peaks", "why-not", "better-with", "fruut", "tarwi", "klaaark", "im-nat", "incribel", "nau-do-cacau", "vitalshot", "pepita", "frutacool"];
+const ROW_TWO = ["biobarra", "pace", "spalls", "oh-my-snacks", "paparico", "hey-kay", "gluoff", "bettery", "corial", "gutsy-captain", "urban-foods", "sunlover"];
 
 type LocSpec = {
   uid: string;
@@ -246,7 +254,8 @@ function build(locale: Locale): Doc[] {
   }));
 
   const row = (uids: string[]) => uids.map((uid) => ({ brand: rel(brandBy[uid]) }));
-  const allBrands = BRANDS.map((b) => ({ brand: rel(brandBy[b.uid]) }));
+  const gridOrder = ["aquela-kombucha", "why-not", "klaaark", "better-with", "tarwi", "im-nat", "incribel", "pepita", "biobarra", "oh-my-snacks", "paparico", "bettery", "corial", "gutsy-captain", "hey-kay", "vitalshot", "urban-foods", "sunlover", "perfect-peaks", "truppi", "fruut", "frutacool", "nau-do-cacau", "spalls", "pace", "gluoff"];
+  const allBrands = [...BRANDS].sort((a, b) => gridOrder.indexOf(a.uid) - gridOrder.indexOf(b.uid)).map((b) => ({ brand: rel(brandBy[b.uid]) }));
   const locGroup = locations.map((d) => ({ location: rel(d) }));
   const faqGroup = (uids: string[]) => uids.map((uid) => ({ item: rel(faq(uid)) }));
 
