@@ -211,14 +211,14 @@ function build(locale: Locale): Doc[] {
 
   docs.push(envelope(locale, "navigation", null, {
     links: [
-      { label: t(locale, "Snack boxes", "Caixas de snacks"), link: webLink(p["snack-boxes"]) },
+      { label: t(locale, "Snack Boxes", "Caixas de snacks"), link: webLink(p["snack-boxes"]) },
       { label: t(locale, "Vending", "Máquinas"), link: webLink(p.vending) },
       { label: t(locale, "Brands", "Marcas"), link: webLink(p.brands) },
       { label: t(locale, "About", "Sobre nós"), link: webLink(p.about) },
       { label: t(locale, "FAQ", "FAQ"), link: webLink(p.faq) },
     ],
     quote_label: t(locale, "Get a quote", "Pedir orçamento"),
-    snack_label: t(locale, "Snack boxes", "Caixas de snacks"),
+    snack_label: t(locale, "Snack Boxes", "Caixas de snacks"),
     snack_link: webLink(`${p["snack-boxes"]}#quote`),
     vending_label: t(locale, "Vending", "Máquinas"),
     vending_link: webLink(`${p.vending}#quote`),
