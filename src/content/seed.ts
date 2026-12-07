@@ -661,16 +661,6 @@ function build(locale: Locale): Doc[] {
           { photo: image("/images/founders-wide.webp", "Alex and Fyodor", 1600, 1067), name: "Alex", role: t(locale, "Co-founder", "Cofundadora") },
         ],
       }),
-      sl("about-gallery", "gallery", "carousel", {
-        eyebrow: t(locale, "Lisbon", "Lisboa"),
-        title: heading(t(locale, "Where the snacks\nactually are.", "Onde os snacks\nestão mesmo.")),
-        images: [
-          { image: image("/images/space-lounge.webp", t(locale, "A coworking lounge", "Um lounge de coworking"), 1280, 960), caption: t(locale, "Workspaces we supply", "Espaços que abastecemos") },
-          { image: image("/images/machine-hand.webp", t(locale, "Paying at a Lofty machine", "A pagar numa máquina Lofty"), 800, 534), caption: t(locale, "Card only", "Só cartão") },
-          { image: image("/images/lisbon-street.webp", t(locale, "A Lisbon street", "Uma rua de Lisboa"), 1200, 521), caption: t(locale, "Made in Lisbon", "Criada em Lisboa") },
-          { image: image("/images/space-bar.webp", t(locale, "A colourful workspace", "Um espaço de trabalho com cor"), 800, 600), caption: t(locale, "Offices and coworkings", "Escritórios e coworkings") },
-        ],
-      }),
       sl("about-cta", "cta_banner", "twoButtons", {
         title: heading(t(locale, "Come and\nsay hello.", "Venha dizer\nolá.")),
         body: paragraphs([t(locale, "A box, a machine, or a brand we should meet.", "Uma caixa, uma máquina, ou uma marca que devíamos conhecer.")]),
