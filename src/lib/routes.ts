@@ -111,3 +111,16 @@ export function documentUrl(type: string, uid: string | null | undefined, lang: 
   if (match) return PATHS[locale][match[0]];
   return PATHS[locale].home;
 }
+
+/**
+ * Where a Prismic preview of a document should land. Pages, legal pages, brands and the homepage use their
+ * own URL; documents that only appear inside other pages go to the page that shows them.
+ */
+export function previewUrl(type: string, uid: string | null | undefined, lang: string): string {
+  const locale: Locale = lang === "pt-pt" ? "pt-pt" : "en-gb";
+  if (type === "faq_item") return PATHS[locale].faq;
+  if (type === "location") return `${PATHS[locale].vending}#map`;
+  if (type === "brand" && !uid) return PATHS[locale].brands;
+  // testimonial, navigation, footer, settings and anything new: the homepage shows them all
+  return documentUrl(type, uid, lang);
+}
