@@ -398,7 +398,8 @@ a.bs-tile:hover .bs-art img{transform:rotate(0deg) scale(1.05)}
 /* section rhythm: one scale, and no doubled padding between two plain sections */
 section{padding-top:clamp(80px,calc(6vw + 34px),120px);padding-bottom:clamp(80px,calc(6vw + 34px),120px)}
 .claims{padding-top:0;padding-bottom:0}
-.map{padding-top:0}
+/* the map follows a ruled band (claims / proof): give its eyebrow the same air as adjacent sections instead of sitting on the line */
+.map{padding-top:clamp(48px,calc(3vw + 24px),72px)}
 main > section:not(.brands):not(.founders):not(.claims) + section:not(.brands):not(.founders):not(.claims):not(.map){padding-top:clamp(48px,calc(3vw + 24px),72px)}
 /* a page that ends on a short hero (brand pages) keeps air above the footer */
 main > .hero.simple:last-child{padding-bottom:clamp(64px,calc(6vw + 20px),120px)}
@@ -415,6 +416,6 @@ main > .hero.simple:last-child{padding-bottom:clamp(64px,calc(6vw + 20px),120px)
   .split{gap:16px}
   section{padding-top:72px;padding-bottom:72px}
   .claims{padding-top:0;padding-bottom:0}
-  .map{padding-top:0}
+  .map{padding-top:40px}
   main > section:not(.brands):not(.founders):not(.claims) + section:not(.brands):not(.founders):not(.claims):not(.map){padding-top:40px}
 }
