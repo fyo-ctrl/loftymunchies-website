@@ -1,80 +1,80 @@
 {
   "format": "custom",
   "id": "navigation",
-  "label": "Navigation",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "links": {
-        "type": "Group",
         "config": {
-          "label": "Links",
           "fields": {
             "label": {
-              "type": "Text",
               "config": {
                 "label": "Label",
                 "placeholder": ""
-              }
+              },
+              "type": "Text"
             },
             "link": {
-              "type": "Link",
               "config": {
-                "label": "Link",
-                "placeholder": "",
-                "select": null,
                 "allowTargetBlank": true,
                 "allowText": false,
-                "repeat": false
-              }
+                "label": "Link",
+                "placeholder": "",
+                "repeat": false,
+                "select": null
+              },
+              "type": "Link"
             }
-          }
-        }
+          },
+          "label": "Links"
+        },
+        "type": "Group"
       },
       "quote_label": {
-        "type": "Text",
         "config": {
           "label": "Quote button label",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "snack_label": {
-        "type": "Text",
         "config": {
           "label": "Snack boxes choice",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "snack_link": {
-        "type": "Link",
         "config": {
-          "label": "Snack boxes link",
-          "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
           "allowText": false,
-          "repeat": false
-        }
+          "label": "Snack boxes link",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "vending_label": {
-        "type": "Text",
         "config": {
           "label": "Vending choice",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "vending_link": {
-        "type": "Link",
         "config": {
-          "label": "Vending link",
-          "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
           "allowText": false,
-          "repeat": false
-        }
+          "label": "Vending link",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       }
     }
-  }
+  },
+  "label": "Navigation",
+  "repeatable": false,
+  "status": true
 }

@@ -1,21 +1,16 @@
 {
   "format": "custom",
   "id": "page",
-  "label": "Page",
-  "repeatable": true,
-  "status": true,
   "json": {
     "Main": {
       "uid": {
-        "type": "UID",
         "config": {
           "label": "UID",
           "placeholder": ""
-        }
+        },
+        "type": "UID"
       },
       "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
         "config": {
           "choices": {
             "hero": {
@@ -70,41 +65,46 @@
               "type": "SharedSlice"
             }
           }
-        }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
       }
     },
     "SEO": {
       "meta_title": {
-        "type": "Text",
         "config": {
           "label": "Meta title",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "meta_description": {
-        "type": "Text",
         "config": {
           "label": "Meta description",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "og_image": {
-        "type": "Image",
         "config": {
-          "label": "OG image",
           "constraint": {},
+          "label": "OG image",
           "thumbnails": []
-        }
+        },
+        "type": "Image"
       },
       "noindex": {
-        "type": "Boolean",
         "config": {
-          "label": "No index",
           "default_value": false,
-          "placeholder_true": "Yes",
-          "placeholder_false": "No"
-        }
+          "label": "No index",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
       }
     }
-  }
+  },
+  "label": "Page",
+  "repeatable": true,
+  "status": true
 }

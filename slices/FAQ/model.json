@@ -1,136 +1,138 @@
 {
-  "id": "faq",
-  "type": "SharedSlice",
-  "name": "FAQ",
   "description": "Accordion, with an optional contact card",
+  "id": "faq",
+  "name": "FAQ",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "withContactCard",
-      "name": "withContactCard",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Questions plus a contact card",
+      "docURL": "https://loftymunchies.com",
+      "id": "withContactCard",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "withContactCard",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Questions",
             "fields": {
               "item": {
-                "type": "Link",
                 "config": {
-                  "label": "FAQ item",
-                  "select": "document",
                   "customtypes": [
                     "faq_item"
                   ],
-                  "repeat": false
-                }
+                  "label": "FAQ item",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Questions"
+          },
+          "type": "Group"
         },
         "card_title": {
-          "type": "Text",
           "config": {
             "label": "Card title",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "card_text": {
-          "type": "Text",
           "config": {
             "label": "Card text",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "plain",
-      "name": "plain",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Questions only",
+      "docURL": "https://loftymunchies.com",
+      "id": "plain",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "plain",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "intro": {
-          "type": "StructuredText",
           "config": {
+            "allowTargetBlank": true,
             "label": "Intro",
             "placeholder": "",
-            "allowTargetBlank": true,
             "single": "paragraph"
-          }
+          },
+          "type": "StructuredText"
         },
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Questions",
             "fields": {
               "item": {
-                "type": "Link",
                 "config": {
-                  "label": "FAQ item",
-                  "select": "document",
                   "customtypes": [
                     "faq_item"
                   ],
-                  "repeat": false
-                }
+                  "label": "FAQ item",
+                  "repeat": false,
+                  "select": "document"
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Questions"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

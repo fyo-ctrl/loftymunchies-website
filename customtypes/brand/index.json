@@ -1,120 +1,120 @@
 {
   "format": "custom",
   "id": "brand",
-  "label": "Brand",
-  "repeatable": true,
-  "status": true,
   "json": {
     "Main": {
       "uid": {
-        "type": "UID",
         "config": {
           "label": "UID",
           "placeholder": ""
-        }
+        },
+        "type": "UID"
       },
       "name": {
-        "type": "Text",
         "config": {
           "label": "Name",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "logo": {
-        "type": "Image",
         "config": {
-          "label": "Logo",
           "constraint": {},
+          "label": "Logo",
           "thumbnails": []
-        }
+        },
+        "type": "Image"
       },
       "logo_on_dark": {
-        "type": "Boolean",
         "config": {
-          "label": "Logo on dark",
           "default_value": false,
-          "placeholder_true": "Yes",
-          "placeholder_false": "No"
-        }
+          "label": "Logo on dark",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
       },
       "monochrome": {
-        "type": "Boolean",
         "config": {
-          "label": "Monochrome mask",
           "default_value": false,
-          "placeholder_true": "Yes",
-          "placeholder_false": "No"
-        }
+          "label": "Monochrome mask",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
       },
       "category": {
-        "type": "Select",
         "config": {
+          "default_value": "savoury",
           "label": "Category",
           "options": [
             "savoury",
             "sweet",
             "functional",
             "drinks"
-          ],
-          "default_value": "savoury"
-        }
+          ]
+        },
+        "type": "Select"
       },
       "origin_town": {
-        "type": "Text",
         "config": {
           "label": "Origin town",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "short_description": {
-        "type": "StructuredText",
         "config": {
+          "allowTargetBlank": true,
           "label": "Short description",
           "placeholder": "",
-          "allowTargetBlank": true,
           "single": "paragraph"
-        }
+        },
+        "type": "StructuredText"
       },
       "website": {
-        "type": "Link",
         "config": {
+          "allowTargetBlank": true,
+          "allowText": false,
           "label": "Website",
           "placeholder": "",
-          "select": null,
-          "allowTargetBlank": true,
-          "allowText": false,
-          "repeat": false
-        }
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "instagram": {
-        "type": "Link",
         "config": {
-          "label": "Instagram",
-          "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
           "allowText": false,
-          "repeat": false
-        }
+          "label": "Instagram",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "permission_confirmed": {
-        "type": "Boolean",
         "config": {
-          "label": "Permission confirmed",
           "default_value": false,
-          "placeholder_true": "Yes",
-          "placeholder_false": "No"
-        }
+          "label": "Permission confirmed",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
       },
       "featured": {
-        "type": "Boolean",
         "config": {
-          "label": "Featured",
           "default_value": false,
-          "placeholder_true": "Yes",
-          "placeholder_false": "No"
-        }
+          "label": "Featured",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
       }
     }
-  }
+  },
+  "label": "Brand",
+  "repeatable": true,
+  "status": true
 }

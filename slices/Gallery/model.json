@@ -1,155 +1,156 @@
 {
-  "id": "gallery",
-  "type": "SharedSlice",
-  "name": "Gallery",
   "description": "Photos of machines, boxes and spaces",
+  "id": "gallery",
+  "name": "Gallery",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "grid",
-      "name": "grid",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Grid",
+      "docURL": "https://loftymunchies.com",
+      "id": "grid",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "grid",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "images": {
-          "type": "Group",
           "config": {
-            "label": "Images",
             "fields": {
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {},
+                  "label": "Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "caption": {
-                "type": "Text",
                 "config": {
                   "label": "Caption",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Images"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "carousel",
-      "name": "carousel",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Carousel",
+      "docURL": "https://loftymunchies.com",
+      "id": "carousel",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "carousel",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "images": {
-          "type": "Group",
           "config": {
-            "label": "Images",
             "fields": {
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {},
+                  "label": "Image",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "caption": {
-                "type": "Text",
                 "config": {
                   "label": "Caption",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Images"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "bestsellers",
-      "name": "bestsellers",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Bestsellers: coloured product tiles with a sticker",
+      "docURL": "https://loftymunchies.com",
+      "id": "bestsellers",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "bestsellers",
       "primary": {
         "eyebrow": {
-          "type": "Text",
           "config": {
             "label": "Eyebrow",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "title": {
-          "type": "StructuredText",
           "config": {
-            "label": "Title",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "single": "heading1",
+            "label": "Title",
             "labels": [
               "highlight"
-            ]
-          }
+            ],
+            "placeholder": "",
+            "single": "heading1"
+          },
+          "type": "StructuredText"
         },
         "tiles": {
-          "type": "Group",
           "config": {
-            "label": "Tiles",
             "fields": {
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Product image (transparent PNG cut-out)",
                   "constraint": {},
+                  "label": "Product image (transparent PNG cut-out)",
                   "thumbnails": []
-                }
+                },
+                "type": "Image"
               },
               "background": {
-                "type": "Select",
                 "config": {
+                  "default_value": "Purple",
                   "label": "Tile colour",
                   "options": [
                     "Purple",
@@ -158,65 +159,67 @@
                     "Green",
                     "Peach",
                     "Cream"
-                  ],
-                  "default_value": "Purple"
-                }
+                  ]
+                },
+                "type": "Select"
               },
               "sticker": {
-                "type": "Text",
                 "config": {
                   "label": "Sticker text (keep it short and true)",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "brand": {
-                "type": "Text",
                 "config": {
                   "label": "Brand name",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "description": {
-                "type": "Text",
                 "config": {
                   "label": "One-line description",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "link": {
-                "type": "Link",
                 "config": {
-                  "label": "Link (optional)",
-                  "placeholder": "",
-                  "select": null,
                   "allowTargetBlank": true,
                   "allowText": false,
-                  "repeat": false
-                }
+                  "label": "Link (optional)",
+                  "placeholder": "",
+                  "repeat": false,
+                  "select": null
+                },
+                "type": "Link"
               }
-            }
-          }
+            },
+            "label": "Tiles"
+          },
+          "type": "Group"
         },
         "cta_label": {
-          "type": "Text",
           "config": {
             "label": "Button label",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "cta_link": {
-          "type": "Link",
           "config": {
-            "label": "Button link",
-            "placeholder": "",
-            "select": null,
             "allowTargetBlank": true,
             "allowText": false,
-            "repeat": false
-          }
+            "label": "Button link",
+            "placeholder": "",
+            "repeat": false,
+            "select": null
+          },
+          "type": "Link"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

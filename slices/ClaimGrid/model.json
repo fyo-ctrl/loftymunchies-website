@@ -1,98 +1,100 @@
 {
-  "id": "claim_grid",
-  "type": "SharedSlice",
-  "name": "ClaimGrid",
   "description": "Value propositions",
+  "id": "claim_grid",
+  "name": "ClaimGrid",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "four",
-      "name": "four",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Four items",
+      "docURL": "https://loftymunchies.com",
+      "id": "four",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "four",
       "primary": {
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Items",
             "fields": {
               "color": {
-                "type": "Select",
                 "config": {
+                  "default_value": "orange",
                   "label": "Colour",
                   "options": [
                     "orange",
                     "green",
                     "yellow",
                     "purple"
-                  ],
-                  "default_value": "orange"
-                }
+                  ]
+                },
+                "type": "Select"
               },
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Items"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     },
     {
-      "id": "three",
-      "name": "three",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Three items",
+      "docURL": "https://loftymunchies.com",
+      "id": "three",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "three",
       "primary": {
         "items": {
-          "type": "Group",
           "config": {
-            "label": "Items",
             "fields": {
               "color": {
-                "type": "Select",
                 "config": {
+                  "default_value": "orange",
                   "label": "Colour",
                   "options": [
                     "orange",
                     "green",
                     "yellow",
                     "purple"
-                  ],
-                  "default_value": "orange"
-                }
+                  ]
+                },
+                "type": "Select"
               },
               "title": {
-                "type": "Text",
                 "config": {
                   "label": "Title",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               },
               "text": {
-                "type": "Text",
                 "config": {
                   "label": "Text",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Items"
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

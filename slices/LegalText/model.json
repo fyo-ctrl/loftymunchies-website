@@ -1,50 +1,51 @@
 {
-  "id": "legal_text",
-  "type": "SharedSlice",
-  "name": "LegalText",
   "description": "Long legal copy",
+  "id": "legal_text",
+  "name": "LegalText",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "default",
-      "docURL": "https://loftymunchies.com",
-      "version": "initial",
       "description": "Default",
+      "docURL": "https://loftymunchies.com",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "default",
       "primary": {
         "title": {
-          "type": "Text",
           "config": {
             "label": "Title",
             "placeholder": ""
-          }
+          },
+          "type": "Text"
         },
         "updated": {
-          "type": "Date",
           "config": {
             "label": "Last updated",
             "placeholder": ""
-          }
+          },
+          "type": "Date"
         },
         "show_toc": {
-          "type": "Boolean",
           "config": {
-            "label": "Show table of contents",
             "default_value": false,
-            "placeholder_true": "Yes",
-            "placeholder_false": "No"
-          }
+            "label": "Show table of contents",
+            "placeholder_false": "No",
+            "placeholder_true": "Yes"
+          },
+          "type": "Boolean"
         },
         "body": {
-          "type": "StructuredText",
           "config": {
-            "label": "Body",
-            "placeholder": "",
             "allowTargetBlank": true,
-            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item"
-          }
+            "label": "Body",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "placeholder": ""
+          },
+          "type": "StructuredText"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

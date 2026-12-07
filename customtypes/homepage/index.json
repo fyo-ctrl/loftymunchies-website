@@ -1,14 +1,9 @@
 {
   "format": "custom",
   "id": "homepage",
-  "label": "Homepage",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "slices": {
-        "type": "Slices",
-        "fieldset": "Slice Zone",
         "config": {
           "choices": {
             "hero": {
@@ -63,41 +58,46 @@
               "type": "SharedSlice"
             }
           }
-        }
+        },
+        "fieldset": "Slice Zone",
+        "type": "Slices"
       }
     },
     "SEO": {
       "meta_title": {
-        "type": "Text",
         "config": {
           "label": "Meta title",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "meta_description": {
-        "type": "Text",
         "config": {
           "label": "Meta description",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "og_image": {
-        "type": "Image",
         "config": {
-          "label": "OG image",
           "constraint": {},
+          "label": "OG image",
           "thumbnails": []
-        }
+        },
+        "type": "Image"
       },
       "noindex": {
-        "type": "Boolean",
         "config": {
-          "label": "No index",
           "default_value": false,
-          "placeholder_true": "Yes",
-          "placeholder_false": "No"
-        }
+          "label": "No index",
+          "placeholder_false": "No",
+          "placeholder_true": "Yes"
+        },
+        "type": "Boolean"
       }
     }
-  }
+  },
+  "label": "Homepage",
+  "repeatable": false,
+  "status": true
 }

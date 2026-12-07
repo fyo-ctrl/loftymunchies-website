@@ -1,128 +1,128 @@
 {
   "format": "custom",
   "id": "footer",
-  "label": "Footer",
-  "repeatable": false,
-  "status": true,
   "json": {
     "Main": {
       "copyright": {
-        "type": "Text",
         "config": {
           "label": "Copyright",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "entity": {
-        "type": "Text",
         "config": {
           "label": "Entity",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "address": {
-        "type": "Text",
         "config": {
           "label": "Address",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "nif": {
-        "type": "Text",
         "config": {
           "label": "NIF",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "links": {
-        "type": "Group",
         "config": {
-          "label": "Legal links",
           "fields": {
             "label": {
-              "type": "Text",
               "config": {
                 "label": "Label",
                 "placeholder": ""
-              }
+              },
+              "type": "Text"
             },
             "link": {
-              "type": "Link",
               "config": {
-                "label": "Link",
-                "placeholder": "",
-                "select": null,
                 "allowTargetBlank": true,
                 "allowText": false,
-                "repeat": false
-              }
+                "label": "Link",
+                "placeholder": "",
+                "repeat": false,
+                "select": null
+              },
+              "type": "Link"
             }
-          }
-        }
+          },
+          "label": "Legal links"
+        },
+        "type": "Group"
       },
       "complaints_label": {
-        "type": "Text",
         "config": {
           "label": "Complaints book label",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "complaints_link": {
-        "type": "Link",
         "config": {
-          "label": "Complaints book link",
-          "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
           "allowText": false,
-          "repeat": false
-        }
+          "label": "Complaints book link",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "notice": {
-        "type": "StructuredText",
         "config": {
-          "label": "Dispute notice",
-          "placeholder": "",
           "allowTargetBlank": true,
-          "multi": "paragraph,strong,em,hyperlink"
-        }
+          "label": "Dispute notice",
+          "multi": "paragraph,strong,em,hyperlink",
+          "placeholder": ""
+        },
+        "type": "StructuredText"
       },
       "cookie_settings_label": {
-        "type": "Text",
         "config": {
           "label": "Cookie settings label",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "email": {
-        "type": "Text",
         "config": {
           "label": "Email",
           "placeholder": ""
-        }
+        },
+        "type": "Text"
       },
       "instagram": {
-        "type": "Link",
         "config": {
+          "allowTargetBlank": true,
+          "allowText": false,
           "label": "Instagram",
           "placeholder": "",
-          "select": null,
-          "allowTargetBlank": true,
-          "allowText": false,
-          "repeat": false
-        }
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       },
       "linkedin": {
-        "type": "Link",
         "config": {
-          "label": "LinkedIn",
-          "placeholder": "",
-          "select": null,
           "allowTargetBlank": true,
           "allowText": false,
-          "repeat": false
-        }
+          "label": "LinkedIn",
+          "placeholder": "",
+          "repeat": false,
+          "select": null
+        },
+        "type": "Link"
       }
     }
-  }
+  },
+  "label": "Footer",
+  "repeatable": false,
+  "status": true
 }
