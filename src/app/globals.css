@@ -266,6 +266,13 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
 .hs-card .hsfc-Button:hover{background:var(--ink)}
 .hs-card .hsfc-NavigationRow{margin-top:6px}
 .hs-card .consent{margin:14px 0 0}
+/* Content tidy-ups that work without editing the forms in HubSpot (harmless if HubSpot is updated later) */
+.hs-card .hsfc-Step__Content>.hsfc-Row:first-child:not(:has(input,textarea,select,button)){display:none} /* generic "We'd love to hear from you" intro */
+.hs-card .hsfc-Step__Content{display:flex;flex-direction:column}
+.hs-card .hsfc-Step__Content>.hsfc-Row:has(input[name^="LEGAL_CONSENT"]){order:2} /* consent block after all fields (vending: address + city move up) */
+.hs-card .hsfc-Step__Content>.hsfc-NavigationRow{order:3;margin-top:8px}
+.hs-card :is(.hsfc-TextField,.hsfc-EmailField,.hsfc-PhoneField,.hsfc-DropdownField,.hsfc-TextareaField)>.hsfc-FieldLabel>span>span:first-child{display:inline-block;text-transform:lowercase} /* sentence-case labels */
+.hs-card :is(.hsfc-TextField,.hsfc-EmailField,.hsfc-PhoneField,.hsfc-DropdownField,.hsfc-TextareaField)>.hsfc-FieldLabel>span>span:first-child::first-letter{text-transform:uppercase}
 .cat-label{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:28px 0 0}
 .offer-single{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;background:#fff;border-radius:28px;padding:14px}
 .scrollx{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
