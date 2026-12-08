@@ -1,10 +1,16 @@
-const LAT0 = 38.693;
-const LAT1 = 38.7375;
+/*
+ * Projection of the basemap in public/images/map-lisbon.svg (viewBox 1000×800).
+ * Covers Santos / Conde d'Óbidos in the south-west to Parque das Nações in the north-east.
+ * If you regenerate the SVG for other bounds, change these together with it.
+ */
+const LAT0 = 38.695;
+const LAT1 = 38.772;
+const LON_CENTRE = -9.1303;
 const H = 800;
 const W = 1000;
 const SCALE = H / (LAT1 - LAT0);
-const SX = SCALE * Math.cos((38.716 * Math.PI) / 180);
-const LON0 = -9.1544 - W / 2 / SX;
+const SX = SCALE * Math.cos((((LAT0 + LAT1) / 2) * Math.PI) / 180);
+const LON0 = LON_CENTRE - W / 2 / SX;
 
 export type MapLocation = {
   uid?: string | null;

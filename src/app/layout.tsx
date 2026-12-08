@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { draftMode } from "next/headers";
+import { PreviewToolbar } from "@/components/preview-toolbar";
 import "./globals.css";
 
 // Only double quotes: Next escapes single quotes inside inline scripts, which
@@ -8,6 +10,8 @@ const COOKIEBOT = [
   "var p=location.pathname;",
   "var pt=p===\"/pt\"||p.indexOf(\"/pt/\")===0;",
   "document.documentElement.lang=pt?\"pt-PT\":\"en-GB\";",
+  // no consent banner inside the Prismic Page Builder's slice simulator iframe, nor in preview sessions
+  "if(p.indexOf(\"/slice-simulator\")===0||window.__LOFTY_PREVIEW__)return;",
   "var culture=pt?\"PT\":\"EN\";",
   "document.write(\"<script id=\\\"Cookiebot\\\" src=\\\"https://consent.cookiebot.com/uc.js\\\" data-cbid=\\\"2e2300ea-576b-4ef2-9657-365da9af5222\\\" data-blockingmode=\\\"auto\\\" data-culture=\\\"\"+culture+\"\\\" type=\\\"text/javascript\\\"></scr\"+\"ipt>\");",
   "})();",
@@ -21,7 +25,7 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const org = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -38,13 +42,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       addressCountry: "PT",
     },
   };
+  // Preview sessions are editors only: skip Cookiebot so the banner doesn't cover the draft and
+  // auto-blocking can't interfere with the Prismic toolbar. Analytics stays off without consent.
+  const previewing = (await draftMode()).isEnabled;
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: COOKIEBOT }} />
+        <script dangerouslySetInnerHTML={{ __html: (previewing ? "window.__LOFTY_PREVIEW__=true;" : "") + COOKIEBOT }} />
       </head>
       <body>
         {children}
+        <PreviewToolbar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </body>
     </html>

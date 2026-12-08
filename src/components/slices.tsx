@@ -37,8 +37,15 @@ const FALLBACK: SiteContext = {
   forms: { snackbox: "", vending: "", contact: "" },
 };
 
-function site(context?: SiteContext): SiteContext {
-  return context ?? FALLBACK;
+/* The slice simulator (Page Builder live previews) passes an empty context object, so fill every gap. */
+function site(context?: Partial<SiteContext>): SiteContext {
+  const ctx = context ?? {};
+  return {
+    ...FALLBACK,
+    ...ctx,
+    locale: ctx.locale === "pt-pt" ? "pt-pt" : "en-gb",
+    forms: { ...FALLBACK.forms, ...(ctx.forms ?? {}) },
+  };
 }
 
 function str(value: unknown): string {

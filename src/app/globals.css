@@ -231,6 +231,48 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
 .field input,.field textarea,.field select{font:500 16px var(--sans);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff;width:100%}
 .field textarea{min-height:120px;resize:vertical}
 .consent{font:400 13px/1.5 var(--sans);color:var(--soft);margin:8px 0 16px}
+/* HubSpot forms (developer embed renders in-page; style via HubSpot's --hsf-* variables) */
+.hs-card{padding:32px 32px 22px}
+.hs-card .hsfc-Renderer,.hs-card [data-hsfc-id="Renderer"]{
+  --hsf-global__font-family:var(--sans);--hsf-global__font-size:15px;--hsf-global__color:var(--ink);--hsf-global-error__color:#B4462B;
+  --hsf-background__background-color:transparent;--hsf-background__padding:0;--hsf-background__border-style:none;
+  --hsf-row__horizontal-spacing:16px;--hsf-row__vertical-spacing:18px;--hsf-module__vertical-spacing:8px;
+  --hsf-richtext__font-family:var(--sans);--hsf-richtext__font-size:13px;--hsf-richtext__color:var(--soft);
+  --hsf-heading__font-family:var(--mono);--hsf-heading__color:var(--purple);
+  --hsf-field-label__font-family:var(--sans);--hsf-field-label__font-size:14px;--hsf-field-label__color:var(--ink);
+  --hsf-field-label-requiredindicator__color:var(--soft);
+  --hsf-field-description__font-family:var(--sans);--hsf-field-description__color:var(--soft);
+  --hsf-field-footer__font-family:var(--sans);--hsf-field-footer__color:var(--soft);
+  --hsf-field-input__font-family:var(--sans);--hsf-field-input__color:var(--ink);--hsf-field-input__background-color:var(--paper);
+  --hsf-field-input__placeholder-color:var(--soft);--hsf-field-input__border-color:rgba(115,85,135,.22);--hsf-field-input__border-width:1px;
+  --hsf-field-input__border-style:solid;--hsf-field-input__border-radius:14px;--hsf-field-input__padding:12px 16px;
+  --hsf-field-textarea__font-family:var(--sans);--hsf-field-textarea__color:var(--ink);--hsf-field-textarea__background-color:var(--paper);
+  --hsf-field-textarea__placeholder-color:var(--soft);--hsf-field-textarea__border-color:rgba(115,85,135,.22);--hsf-field-textarea__border-width:1px;
+  --hsf-field-textarea__border-style:solid;--hsf-field-textarea__border-radius:14px;--hsf-field-textarea__padding:12px 16px;
+  --hsf-field-checkbox__background-color:#fff;--hsf-field-checkbox__color:var(--purple);--hsf-field-checkbox__border-color:rgba(115,85,135,.45);
+  --hsf-field-checkbox__border-width:1px;--hsf-field-checkbox__border-style:solid;--hsf-field-checkbox__padding:0;
+  --hsf-button__font-family:var(--sans);--hsf-button__font-size:15px;--hsf-button__color:#fff;--hsf-button__background-color:var(--purple);
+  --hsf-button__border-radius:999px;--hsf-button__padding:14px 30px;--hsf-button__box-shadow:none;
+  --hsf-erroralert__font-family:var(--sans);--hsf-infoalert__font-family:var(--sans);
+}
+.hs-card .hsfc-FieldLabel{font-weight:500}
+.hs-card .hsfc-FieldLabel__RequiredIndicator{font-weight:400;margin-left:2px}
+.hs-card .hsfc-TextInput:focus,.hs-card .hsfc-TextareaInput:focus,.hs-card .hsfc-PhoneInput:focus-within,.hs-card .hsfc-DropdownInput:focus-within{outline:2px solid rgba(115,85,135,.35);outline-offset:1px;border-color:var(--purple)}
+.hs-card .hsfc-Form .hsfc-CheckboxInput{accent-color:var(--purple);width:18px;height:18px;min-width:18px;padding:0;border-radius:5px;margin-top:1px}
+.hs-card .hsfc-DataPrivacyField .hsfc-RichText,.hs-card .hsfc-DataPrivacyField .hsfc-RichText p{font-size:13px;line-height:1.5;color:var(--soft)}
+.hs-card .hsfc-CheckboxField label{font-size:14px;color:var(--ink)}
+.hs-card .hsfc-RichText a{color:var(--purple);text-decoration:underline;text-underline-offset:2px}
+.hs-card .hsfc-Button{font-weight:600;letter-spacing:0;transition:background .15s}
+.hs-card .hsfc-Button:hover{background:var(--ink)}
+.hs-card .hsfc-NavigationRow{margin-top:6px}
+.hs-card .consent{margin:14px 0 0}
+/* Content tidy-ups that work without editing the forms in HubSpot (harmless if HubSpot is updated later) */
+.hs-card .hsfc-Step__Content>.hsfc-Row:first-child:not(:has(input,textarea,select,button)){display:none} /* generic "We'd love to hear from you" intro */
+.hs-card .hsfc-Step__Content{display:flex;flex-direction:column}
+.hs-card .hsfc-Step__Content>.hsfc-Row:has(input[name^="LEGAL_CONSENT"]){order:2} /* consent block after all fields (vending: address + city move up) */
+.hs-card .hsfc-Step__Content>.hsfc-NavigationRow{order:3;margin-top:8px}
+.hs-card :is(.hsfc-TextField,.hsfc-EmailField,.hsfc-PhoneField,.hsfc-DropdownField,.hsfc-TextareaField)>.hsfc-FieldLabel>span>span:first-child{display:inline-block;text-transform:lowercase} /* sentence-case labels */
+.hs-card :is(.hsfc-TextField,.hsfc-EmailField,.hsfc-PhoneField,.hsfc-DropdownField,.hsfc-TextareaField)>.hsfc-FieldLabel>span>span:first-child::first-letter{text-transform:uppercase}
 .cat-label{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin:28px 0 0}
 .offer-single{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center;background:#fff;border-radius:28px;padding:14px}
 .scrollx{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
