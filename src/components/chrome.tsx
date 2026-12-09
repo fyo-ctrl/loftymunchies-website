@@ -52,7 +52,7 @@ export function Header({
       <ul>
         {links.map((item) => (
           <li key={item.href}>
-            <Link className={item.current || (!links.some((link) => link.current) && item.href === links[0]?.href) ? "is-current" : undefined} href={item.href} onClick={() => setOpen(false)}>
+            <Link className={item.current ? "is-current" : undefined} aria-current={item.current ? "page" : undefined} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
             </Link>
           </li>
