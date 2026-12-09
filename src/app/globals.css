@@ -215,6 +215,7 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
 .team div{padding:20px 22px 24px}
 .team h3{font:700 24px var(--mono);color:var(--purple)}
 .team p{color:var(--muted);margin-top:4px}
+.team p.bio{font:400 15px/1.6 var(--sans);color:var(--muted);margin-top:12px;max-width:52ch;text-wrap:pretty}
 .legal{max-width:820px}
 .legal h2{font:700 28px/1.2 var(--mono);color:var(--purple);margin:36px 0 12px}
 .legal h3{font:700 20px var(--sans);color:var(--purple);margin:26px 0 8px}

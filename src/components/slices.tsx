@@ -554,6 +554,7 @@ export function TeamGrid({ slice }: Props) {
               <div>
                 <h3>{str(member.name)}</h3>
                 <p>{str(member.role)}</p>
+                {str(member.bio) ? <p className="bio">{str(member.bio)}</p> : null}
               </div>
             </article>
           );
