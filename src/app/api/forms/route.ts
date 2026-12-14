@@ -86,20 +86,8 @@ export async function POST(request: NextRequest) {
     } catch {}
   }
   pageUri ||= `${new URL(request.url).origin}${form.locale === "pt-pt" ? "/pt" : "/"}`;
-  // HubSpot files a server-side submission as spam ("Unregistered Site Domain", no contact created) when its
-  // pageUri host isn't in the account's tracked site domains. loftymunchies.com isn't registered yet, while
-  // loudandlofty.com is (verified: contact created within seconds). Until loftymunchies.com is added under
-  // Settings > Tracking & Analytics > Tracking Code > Advanced Tracking > Additional site domains, send the
-  // path on the registered host. The real URL is kept in the D1 backup. Set TRACKED_HOST to "" to send the real host.
-  const realPageUri = pageUri;
-  const TRACKED_HOST = process.env.HUBSPOT_TRACKED_HOST ?? "loudandlofty.com";
-  if (TRACKED_HOST) {
-    try {
-      const u = new URL(pageUri);
-      u.host = TRACKED_HOST;
-      pageUri = u.href.slice(0, 500);
-    } catch {}
-  }
+  // loftymunchies.com is registered in HubSpot's tracked site domains (14 Dec), so the real page URL is sent.
+  // An unregistered host makes HubSpot file the submission as "Unregistered Site Domain" spam.
   const ipRaw = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
   const ipAddress = /^[0-9a-f.:]{3,45}$/i.test(ipRaw) ? ipRaw : undefined;
   const userAgent = (request.headers.get("user-agent") || "").slice(0, 400);
@@ -129,7 +117,7 @@ export async function POST(request: NextRequest) {
       const email = fields.find((f) => f.name === "email")?.value || "";
       const saved = await db
         .prepare("INSERT INTO leads (created_at, form_id, kind, locale, email, payload, page_uri) VALUES (?, ?, ?, ?, ?, ?, ?)")
-        .bind(new Date().toISOString(), formId, form.kind, form.locale, email, JSON.stringify({ fields, communications: body.communications === true }), realPageUri || null)
+        .bind(new Date().toISOString(), formId, form.kind, form.locale, email, JSON.stringify({ fields, communications: body.communications === true }), pageUri || null)
         .run();
       leadId = saved.meta?.last_row_id;
     }
