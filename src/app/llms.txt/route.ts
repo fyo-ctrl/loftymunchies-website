@@ -53,7 +53,8 @@ Every page is also available as Markdown: add .md to the path (for example ${sit
 ## Contact
 
 - Email: hello@loftymunchies.com
-- Quote forms: ${site}/snack-boxes#quote and ${site}/vending#quote
+- Quote forms: ${site}/snack-boxes#quote (snack boxes) and ${site}/vending#quote (vending, tailored quote)
+- General enquiries form: ${site}/faq#contact (Portuguese: ${site}/pt/faq#contact)
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
 }

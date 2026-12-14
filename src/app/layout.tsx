@@ -3,6 +3,9 @@ import { draftMode } from "next/headers";
 import { PreviewToolbar } from "@/components/preview-toolbar";
 import "./globals.css";
 
+// Cookiebot runs in manual blocking mode: auto mode rewrote the DOM before React hydrated, React
+// then re-rendered the whole document (error #418) and wiped the consent banner on most loads.
+// Every tracker here is already consent-gated in code (GA4 after statistics, HubSpot after marketing).
 // Only double quotes: Next escapes single quotes inside inline scripts, which
 // turned the old culture concatenation into a literal attribute value.
 const COOKIEBOT = [
@@ -13,7 +16,13 @@ const COOKIEBOT = [
   // no consent banner inside the Prismic Page Builder's slice simulator iframe, nor in preview sessions
   "if(p.indexOf(\"/slice-simulator\")===0||window.__LOFTY_PREVIEW__)return;",
   "var culture=pt?\"PT\":\"EN\";",
-  "document.write(\"<script id=\\\"Cookiebot\\\" src=\\\"https://consent.cookiebot.com/uc.js\\\" data-cbid=\\\"2e2300ea-576b-4ef2-9657-365da9af5222\\\" data-blockingmode=\\\"auto\\\" data-culture=\\\"\"+culture+\"\\\" type=\\\"text/javascript\\\"></scr\"+\"ipt>\");",
+  // Google Consent Mode v2: everything denied until Cookiebot reports consent. Cookiebot then
+  // sends the consent update itself; GA4 (forms.tsx) is only loaded after statistics consent.
+  "window.dataLayer=window.dataLayer||[];",
+  "window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};",
+  "window.gtag(\"consent\",\"default\",{ad_storage:\"denied\",ad_user_data:\"denied\",ad_personalization:\"denied\",analytics_storage:\"denied\",functionality_storage:\"denied\",personalization_storage:\"denied\",security_storage:\"granted\",wait_for_update:500});",
+  "window.gtag(\"set\",\"ads_data_redaction\",true);",
+  "document.write(\"<script id=\\\"Cookiebot\\\" src=\\\"https://consent.cookiebot.com/uc.js\\\" data-cbid=\\\"2e2300ea-576b-4ef2-9657-365da9af5222\\\" data-blockingmode=\\\"manual\\\" data-culture=\\\"\"+culture+\"\\\" type=\\\"text/javascript\\\"></scr\"+\"ipt>\");",
   "})();",
 ].join("");
 
@@ -51,7 +60,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: (previewing ? "window.__LOFTY_PREVIEW__=true;" : "") + COOKIEBOT }} />
+        <script data-cookieconsent="ignore" dangerouslySetInnerHTML={{ __html: (previewing ? "window.__LOFTY_PREVIEW__=true;" : "") + COOKIEBOT }} />
       </head>
       <body>
         {children}

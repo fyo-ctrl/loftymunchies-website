@@ -172,16 +172,28 @@ export function Analytics() {
     const load = () => {
       if (loaded || !window.Cookiebot?.consent?.statistics) return;
       loaded = true;
+      window.dataLayer = window.dataLayer || [];
+      // gtag.js only reads Arguments objects from the dataLayer, so this must push `arguments`, not an array.
+      if (!window.gtag) {
+        window.gtag = function gtag() {
+          // eslint-disable-next-line prefer-rest-params
+          window.dataLayer?.push(arguments);
+        };
+      }
+      const marketing = Boolean(window.Cookiebot?.consent?.marketing);
+      window.gtag("consent", "update", {
+        analytics_storage: "granted",
+        ad_storage: marketing ? "granted" : "denied",
+        ad_user_data: marketing ? "granted" : "denied",
+        ad_personalization: marketing ? "granted" : "denied",
+      });
+      window.gtag("js", new Date());
+      window.gtag("config", id);
       const script = document.createElement("script");
       script.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
       script.async = true;
+      script.setAttribute("data-cookieconsent", "statistics");
       document.head.appendChild(script);
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
-      };
-      window.gtag("js", new Date());
-      window.gtag("config", id);
     };
     load();
     window.addEventListener("CookiebotOnAccept", load);
