@@ -29,6 +29,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const org = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": `${process.env.NEXT_PUBLIC_SITE_URL || "https://loftymunchies.com"}/#organization`,
     name: "Lofty",
     legalName: "MANDALA CROCANTE - UNIPESSOAL LDA",
     taxID: "518900029",
@@ -45,6 +46,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // Preview sessions are editors only: skip Cookiebot so the banner doesn't cover the draft and
   // auto-blocking can't interfere with the Prismic toolbar. Analytics stays off without consent.
   const previewing = (await draftMode()).isEnabled;
+  // Cloudflare Web Analytics: cookieless, so Cookiebot is told to leave it alone.
+  const beaconToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
@@ -54,6 +57,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {children}
         <PreviewToolbar />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
+        {beaconToken && !previewing ? (
+          <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: beaconToken })} data-cookieconsent="ignore" />
+        ) : null}
       </body>
     </html>
   );

@@ -9,6 +9,8 @@ import type { SiteContext } from "@/components/slices";
 import { loadPage, loadSingleton, loadBrand } from "@/lib/content";
 import { brandPath, htmlLang, otherLocale, PATHS, resolvePath, type Locale, type PageId } from "@/lib/routes";
 import { notFound } from "next/navigation";
+import { jsonLdString, schemaFor } from "@/lib/schema";
+import { PRICING_PATH } from "@/content/pricing";
 
 function text(value: unknown, fallback = "") {
   return typeof value === "string" && value ? value : fallback;
@@ -39,7 +41,9 @@ export function siteContext(locale: Locale, settings: PrismicDocument): SiteCont
   };
 }
 
-function alternateFor(pathname: string): string {
+export function alternateFor(pathname: string): string {
+  if (pathname === PRICING_PATH["en-gb"]) return PRICING_PATH["pt-pt"];
+  if (pathname === PRICING_PATH["pt-pt"]) return PRICING_PATH["en-gb"];
   const resolved = resolvePath(pathname);
   if (!resolved) return pathname.startsWith("/pt") ? pathname.replace(/^\/pt/, "") || "/" : `/pt${pathname === "/" ? "" : pathname}`;
   const other = otherLocale(resolved.locale);
@@ -157,7 +161,13 @@ export async function PageScreen({ locale, pathname }: { locale: Locale; pathnam
     );
   }
   const doc = await loadPage(resolved.id, locale);
-  return <SiteFrame locale={locale} pathname={pathname}>{await renderDocument(doc, locale)}</SiteFrame>;
+  const schema = schemaFor(resolved.id, locale, doc, pathname);
+  return (
+    <SiteFrame locale={locale} pathname={pathname}>
+      {await renderDocument(doc, locale)}
+      {schema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(schema) }} /> : null}
+    </SiteFrame>
+  );
 }
 
 export async function metadataFromPath(locale: Locale, pathname: string): Promise<Metadata> {

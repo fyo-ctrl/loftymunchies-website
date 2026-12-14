@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { seedBrands } from "@/content/seed";
+import { PRICING_PATH } from "@/content/pricing";
 import { PATHS, brandPath, type PageId } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -17,5 +18,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { "en-GB": `${site}${brandPath("en-gb", uid)}`, "pt-PT": `${site}${brandPath("pt-pt", uid)}` } },
     };
   });
-  return [...pages, ...brands];
+  const pricing = {
+    url: `${site}${PRICING_PATH["en-gb"]}`,
+    alternates: { languages: { "en-GB": `${site}${PRICING_PATH["en-gb"]}`, "pt-PT": `${site}${PRICING_PATH["pt-pt"]}` } },
+  };
+  return [...pages, pricing, ...brands];
 }
