@@ -1,0 +1,110 @@
+import { NextRequest, NextResponse } from "next/server";
+import { COMMUNICATIONS_SUBSCRIPTION_ID, COPY, FIELDS, type FieldName, type FormKind } from "@/content/forms";
+import type { Locale } from "@/lib/routes";
+
+export const dynamic = "force-dynamic";
+
+// Server-side relay to HubSpot's Forms Submission API. The browser only talks to our own origin, so
+// nothing from HubSpot (no script, no cookie) touches a visitor before they choose to submit.
+const PORTAL = process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || "147844553";
+const REGION = (process.env.NEXT_PUBLIC_HUBSPOT_REGION || "eu1").replace(/[^a-z0-9]/gi, "") || "eu1";
+
+// The six Lofty forms: EN (env) and PT (Prismic settings). Anything else is refused.
+const FORMS: Record<string, { kind: FormKind; locale: Locale }> = {
+  [process.env.NEXT_PUBLIC_HUBSPOT_FORM_SNACKBOX || "f7c3630e-cc3e-4716-b978-58a22a4f10f4"]: { kind: "snackbox", locale: "en-gb" },
+  [process.env.NEXT_PUBLIC_HUBSPOT_FORM_VENDING || "bff5c1f3-84a4-4e0e-8c94-bad11ad80e66"]: { kind: "vending", locale: "en-gb" },
+  [process.env.NEXT_PUBLIC_HUBSPOT_FORM_CONTACT || "b6e98ebc-a557-4a50-9936-5b5eb3dd9084"]: { kind: "contact", locale: "en-gb" },
+  "33ce9b37-b0b1-4557-9549-0757a8eaa362": { kind: "snackbox", locale: "pt-pt" },
+  "13bb351f-d331-4da9-86e2-98eb44e069d4": { kind: "vending", locale: "pt-pt" },
+  "ef8d895f-abbb-43a6-9513-41d147d29aa8": { kind: "contact", locale: "pt-pt" },
+};
+
+const MAX: Record<FieldName, number> = {
+  firstname: 100, lastname: 100, email: 254, phone: 40, company: 150, numemployees: 9, message: 5000, address: 200, city: 100,
+};
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function bad(error: string, status = 400) {
+  return NextResponse.json({ ok: false, error }, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+export async function POST(request: NextRequest) {
+  const origin = request.headers.get("origin");
+  if (origin) {
+    try {
+      if (new URL(origin).host !== new URL(request.url).host) return bad("origin", 403);
+    } catch {
+      return bad("origin", 403);
+    }
+  }
+  if (Number(request.headers.get("content-length") || 0) > 20_000) return bad("too large", 413);
+
+  let body: {
+    formId?: unknown; fields?: Record<string, unknown>; processing?: unknown; communications?: unknown;
+    hutk?: unknown; pageUri?: unknown; pageName?: unknown; website?: unknown;
+  };
+  try {
+    body = await request.json();
+  } catch {
+    return bad("invalid json");
+  }
+
+  // Honeypot: real visitors never see or fill this field. Pretend it worked.
+  if (typeof body.website === "string" && body.website.trim()) {
+    return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+  }
+
+  const formId = typeof body.formId === "string" ? body.formId : "";
+  const form = FORMS[formId];
+  if (!form) return bad("unknown form");
+  const copy = COPY[form.locale];
+
+  const fields: { objectTypeId: string; name: string; value: string }[] = [];
+  for (const def of FIELDS[form.kind]) {
+    const raw = body.fields?.[def.name];
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (!value) {
+      if (def.required) return bad(`missing ${def.name}`);
+      continue;
+    }
+    if (value.length > MAX[def.name]) return bad(`too long ${def.name}`);
+    if (def.name === "email" && !EMAIL.test(value)) return bad("invalid email");
+    if (def.name === "numemployees" && !/^\d{1,9}$/.test(value)) return bad("invalid numemployees");
+    fields.push({ objectTypeId: "0-1", name: def.name, value });
+  }
+  if (body.processing !== true) return bad("consent required");
+
+  // hutk ties the submission to the visitor's HubSpot tracking cookie. The client only sends it after marketing consent.
+  const hutk = typeof body.hutk === "string" && /^[a-f0-9]{32}$/i.test(body.hutk) ? body.hutk : undefined;
+  const pageUri = typeof body.pageUri === "string" ? body.pageUri.slice(0, 500) : undefined;
+  const pageName = typeof body.pageName === "string" ? body.pageName.slice(0, 200) : undefined;
+
+  const payload = {
+    submittedAt: Date.now(),
+    fields,
+    context: { ...(hutk ? { hutk } : {}), ...(pageUri ? { pageUri } : {}), ...(pageName ? { pageName } : {}) },
+    legalConsentOptions: {
+      consent: {
+        consentToProcess: true,
+        text: copy.process,
+        communications: [{ value: body.communications === true, subscriptionTypeId: COMMUNICATIONS_SUBSCRIPTION_ID, text: copy.comms }],
+      },
+    },
+  };
+
+  try {
+    const res = await fetch(`https://api-${REGION}.hsforms.com/submissions/v3/integration/submit/${PORTAL}/${formId}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) {
+      console.error("HubSpot form submission failed", res.status, (await res.text()).slice(0, 600));
+      return bad("upstream", 502);
+    }
+  } catch (error) {
+    console.error("HubSpot form submission error", String(error));
+    return bad("upstream", 502);
+  }
+  return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+}

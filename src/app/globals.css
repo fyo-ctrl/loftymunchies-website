@@ -470,3 +470,30 @@ main > .hero.simple:last-child{padding-bottom:clamp(64px,calc(6vw + 20px),120px)
 .pricing-close{padding:24px var(--pad) clamp(64px,8vw,112px)}
 .pricing-close h2{font:700 30px/1.1 var(--mono);color:var(--purple);margin-bottom:12px}
 .pricing-close p{font:400 17px/1.6 var(--sans);max-width:56ch;margin-bottom:16px}
+
+/* Native lead form: always visible, posts to /api/forms (server-side relay to HubSpot) */
+.lead-form{padding:32px 32px 24px}
+.lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.lead-grid .field{margin-bottom:16px;min-width:0}
+.lead-grid .field.wide{grid-column:1/-1}
+.lead-form .field label{font:500 14px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.lead-form .field label b,.lead-form .check b{font-weight:400;color:var(--soft);margin-left:2px}
+.lead-form .field input,.lead-form .field textarea{background:var(--paper);border-color:rgba(115,85,135,.22);font-size:16px}
+.lead-form .field input:focus-visible,.lead-form .field textarea:focus-visible{outline:2px solid rgba(115,85,135,.45);outline-offset:1px;border-color:var(--purple)}
+.lead-form .field input[aria-invalid="true"],.lead-form .field textarea[aria-invalid="true"]{border-color:#B4462B}
+.lead-form .err{font:400 13px var(--sans);color:#B4462B;font-style:normal;display:block}
+.lead-form .check{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 var(--sans);color:var(--ink);margin:0 0 14px;cursor:pointer}
+.lead-form .check input{accent-color:var(--purple);width:20px;height:20px;min-width:20px;margin:1px 0 0;flex:none}
+.lead-form .check input:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+.lead-legal{font:400 13px/1.5 var(--sans);color:var(--soft);margin:14px 0 8px}
+.lead-legal a,.lead-backup a{color:var(--purple);text-decoration:underline;text-underline-offset:2px}
+.lead-submit{margin-top:10px;width:auto;cursor:pointer;border:0}
+.lead-submit:disabled{opacity:.6;cursor:progress}
+.lead-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.lead-title{font:600 18px var(--sans);color:var(--purple);margin:0 0 6px}
+.lead-done{padding:40px 32px}
+.lead-error{background:#FBEDE8;border-radius:14px;padding:14px 16px;margin:10px 0 6px;font:400 14px/1.5 var(--sans);color:var(--ink)}
+.lead-error .lead-title{color:#B4462B;font-size:15px}
+.lead-backup{font:400 13px/1.5 var(--sans);color:var(--soft);margin:14px 0 0}
+@media (hover:hover){.lead-submit:hover:not(:disabled){background:var(--ink)}}
+@media (max-width:600px){.lead-form{padding:24px 20px 20px}.lead-grid{grid-template-columns:1fr}.lead-submit{width:100%}}

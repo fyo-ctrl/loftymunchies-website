@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
-type FormKind = "snackbox" | "vending" | "contact";
+import Link from "next/link";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { COPY, FIELDS, type FieldName, type FormKind } from "@/content/forms";
+import type { Locale } from "@/lib/routes";
 
 declare global {
   interface Window {
@@ -12,154 +13,194 @@ declare global {
   }
 }
 
-const hubspotScripts = new Set<string>();
-const thankYouByForm = new Map<string, string>();
-let hubspotListener = false;
+const INPUT_ATTRS: Partial<Record<FieldName, { type: string; autoComplete: string; inputMode?: "numeric" | "tel" | "email" }>> = {
+  firstname: { type: "text", autoComplete: "given-name" },
+  lastname: { type: "text", autoComplete: "family-name" },
+  email: { type: "email", autoComplete: "email", inputMode: "email" },
+  phone: { type: "tel", autoComplete: "tel", inputMode: "tel" },
+  company: { type: "text", autoComplete: "organization" },
+  numemployees: { type: "text", autoComplete: "off", inputMode: "numeric" },
+  address: { type: "text", autoComplete: "street-address" },
+  city: { type: "text", autoComplete: "address-level2" },
+};
 
-// Developer (raw HTML) embed: the form renders in our page instead of HubSpot's
-// cross-origin iframe, so the --hsf-* variables in globals.css can style it.
-function hubspotSrc(region: string, portalId: string) {
-  const safe = region.replace(/[^a-z0-9]/gi, "") || "eu1";
-  return `https://js-${safe}.hsforms.net/forms/embed/developer/${portalId}.js`;
+// HubSpot's tracking cookie, passed along only when the visitor has allowed marketing cookies.
+function trackingToken(): string | undefined {
+  if (!window.Cookiebot?.consent?.marketing) return undefined;
+  const match = document.cookie.match(/(?:^|;\s*)hubspotutk=([a-f0-9]{32})/i);
+  return match ? match[1] : undefined;
 }
 
-// How long to wait for the form to render before showing the email/WhatsApp card.
-const RENDER_TIMEOUT_MS = 12000;
-
-function formIdFromMessage(data: unknown): string | undefined {
-  if (!data || typeof data !== "object") return undefined;
-  const record = data as { id?: unknown; formId?: unknown; data?: { formId?: unknown; id?: unknown } };
-  const candidate = record.formId ?? record.id ?? record.data?.formId ?? record.data?.id;
-  return typeof candidate === "string" ? candidate : undefined;
-}
-
-function isHubSpotSubmit(data: unknown) {
-  if (typeof data === "string") return data.includes("onFormSubmitted");
-  if (!data || typeof data !== "object") return false;
-  const record = data as { type?: unknown; eventName?: unknown };
-  return record.eventName === "onFormSubmitted" && (record.type === "hsFormCallback" || record.type == null || typeof record.type === "string");
-}
-
-function redirectAfterSubmit(formId: string | undefined) {
-  const target = (formId && thankYouByForm.get(formId)) || (thankYouByForm.size === 1 ? [...thankYouByForm.values()][0] : undefined);
-  if (target) window.location.assign(target);
-}
-
-function onHubSpotMessage(event: MessageEvent) {
-  if (!isHubSpotSubmit(event.data)) return;
-  redirectAfterSubmit(formIdFromMessage(event.data));
-}
-
-// Forms from the updated editor announce a successful submission with a window event.
-function onHubSpotSuccess(event: Event) {
-  const detail = (event as CustomEvent<{ formId?: unknown }>).detail;
-  redirectAfterSubmit(typeof detail?.formId === "string" ? detail.formId : undefined);
-}
-
-function watchThankYou(formId: string, thankYou: string) {
-  thankYouByForm.set(formId, thankYou);
-  if (!hubspotListener) {
-    window.addEventListener("message", onHubSpotMessage);
-    window.addEventListener("hs-form-event:on-submission:success", onHubSpotSuccess);
-    hubspotListener = true;
-  }
-  return () => {
-    if (thankYouByForm.get(formId) === thankYou) thankYouByForm.delete(formId);
-    if (thankYouByForm.size === 0 && hubspotListener) {
-      window.removeEventListener("message", onHubSpotMessage);
-      window.removeEventListener("hs-form-event:on-submission:success", onHubSpotSuccess);
-      hubspotListener = false;
-    }
-  };
-}
-
-function ensureHubSpotScript(src: string) {
-  if (hubspotScripts.has(src) || document.querySelector(`script[data-lofty-hubspot="${src}"]`)) {
-    hubspotScripts.add(src);
-    return;
-  }
-  const script = document.createElement("script");
-  script.src = src;
-  script.defer = true;
-  script.dataset.loftyHubspot = src;
-  document.head.appendChild(script);
-  hubspotScripts.add(src);
-}
-
-function marketingAllowed() {
-  return Boolean(window.Cookiebot?.consent?.marketing);
-}
-
-export function HubSpotEmbed({
+/**
+ * Quote and contact form. Always rendered, whatever the cookie choice: it posts to our own /api/forms,
+ * which relays to HubSpot's Forms Submission API from the server. No HubSpot script or cookie is loaded.
+ */
+export function LeadForm({
   kind,
-  portalId,
   formId,
-  region,
+  locale,
   thankYou,
   consent,
-  fallback,
   email,
   whatsapp,
 }: {
   kind: FormKind;
-  portalId: string;
   formId: string;
-  region: string;
+  locale: Locale;
   thankYou: string;
   consent: string;
-  fallback: string;
   email: string;
   whatsapp: string;
 }) {
-  const [ready, setReady] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const holder = useRef<HTMLDivElement>(null);
-  const canEmbed = Boolean(portalId && formId);
-  const safeRegion = region || "eu1";
+  const copy = COPY[locale];
+  const uid = useId();
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const formRef = useRef<HTMLFormElement>(null);
+  const subject = kind === "vending" ? "Lofty vending enquiry" : kind === "snackbox" ? "Lofty snack box quote" : "Hello Lofty";
 
   useEffect(() => {
-    const sync = () => setReady(marketingAllowed());
-    sync();
-    window.addEventListener("CookiebotOnAccept", sync);
-    window.addEventListener("CookiebotOnConsentReady", sync);
-    return () => {
-      window.removeEventListener("CookiebotOnAccept", sync);
-      window.removeEventListener("CookiebotOnConsentReady", sync);
-    };
-  }, []);
+    if (status !== "success") return;
+    const timer = window.setTimeout(() => window.location.assign(thankYou), 2200);
+    return () => window.clearTimeout(timer);
+  }, [status, thankYou]);
 
-  useEffect(() => {
-    if (!ready || !canEmbed) return;
-    ensureHubSpotScript(hubspotSrc(safeRegion, portalId));
-    const stopWatching = watchThankYou(formId, thankYou);
-    // If HubSpot never renders the form (blocked script, outage), fall back to email/WhatsApp.
-    const timer = window.setTimeout(() => {
-      if (!holder.current?.querySelector("form, .hsfc-Renderer")) setFailed(true);
-    }, RENDER_TIMEOUT_MS);
-    return () => {
-      window.clearTimeout(timer);
-      stopWatching();
-    };
-  }, [ready, canEmbed, portalId, formId, safeRegion, thankYou]);
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const data = new FormData(event.currentTarget);
+    const next: Record<string, string> = {};
+    const fields: Record<string, string> = {};
+    for (const def of FIELDS[kind]) {
+      const value = String(data.get(def.name) || "").trim();
+      fields[def.name] = value;
+      if (def.required && !value) next[def.name] = copy.required;
+      else if (def.name === "email" && value && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) next.email = copy.invalidEmail;
+      else if (def.name === "numemployees" && value && !/^\d{1,9}$/.test(value)) next.numemployees = copy.required;
+    }
+    const processing = data.get("processing") === "on";
+    if (!processing) next.processing = copy.processRequired;
+    setErrors(next);
+    if (Object.keys(next).length) {
+      const first = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      first?.focus();
+      return;
+    }
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/forms", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formId,
+          fields,
+          processing,
+          communications: data.get("communications") === "on",
+          hutk: trackingToken(),
+          pageUri: window.location.href.split("#")[0],
+          pageName: document.title,
+          website: String(data.get("website") || ""),
+        }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      setStatus("success");
+      window.gtag?.("event", "generate_lead", { form_kind: kind });
+    } catch {
+      setStatus("error");
+    }
+  }
 
-  if (ready && canEmbed && !failed) {
+  if (status === "success") {
     return (
-      <div className="form-card hs-card">
-        <div ref={holder} className="hs-form-html" data-region={safeRegion} data-form-id={formId} data-portal-id={portalId} />
-        {consent ? <p className="consent">{consent}</p> : null}
+      <div className="form-card lead-form lead-done" role="status">
+        <p className="lead-title">{copy.successTitle}</p>
+        <p className="sub">{copy.success}</p>
       </div>
     );
   }
 
-  const subject = kind === "vending" ? "Lofty vending enquiry" : kind === "snackbox" ? "Lofty snack box quote" : "Hello Lofty";
   return (
-    <div className="form-card">
-      <p className="sub" style={{ marginBottom: 18 }}>{fallback}</p>
-      <div className="ctas" style={{ marginTop: 0 }}>
-        <a className="btn p" href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>{email}</a>
-        <a className="btn l" href={whatsapp}>WhatsApp</a>
-      </div>
+    <div className="form-card lead-form">
+      <form ref={formRef} onSubmit={onSubmit} noValidate>
+        <div className="lead-grid">
+          {FIELDS[kind].map((def) => {
+            const attrs = INPUT_ATTRS[def.name];
+            const id = `${uid}-${def.name}`;
+            const error = errors[def.name];
+            const wide = kind === "contact" || def.name === "message" || def.name === "email" || def.name === "address";
+            return (
+              <div key={def.name} className={`field${wide ? " wide" : ""}`}>
+                <label htmlFor={id}>
+                  {copy.labels[def.name]}
+                  {def.required ? <b aria-hidden="true">*</b> : null}
+                </label>
+                {def.name === "message" ? (
+                  <textarea id={id} name={def.name} rows={4} required={def.required} aria-required={def.required} aria-invalid={error ? true : undefined} aria-describedby={error ? `${id}-e` : undefined} />
+                ) : (
+                  <input
+                    id={id}
+                    name={def.name}
+                    type={attrs?.type || "text"}
+                    autoComplete={attrs?.autoComplete}
+                    inputMode={attrs?.inputMode}
+                    required={def.required}
+                    aria-required={def.required}
+                    aria-invalid={error ? true : undefined}
+                    aria-describedby={error ? `${id}-e` : undefined}
+                  />
+                )}
+                {error ? <em id={`${id}-e`} className="err">{error}</em> : null}
+              </div>
+            );
+          })}
+        </div>
+        {/* Honeypot: hidden from people, tempting to bots */}
+        <div className="hp" aria-hidden="true">
+          <label>
+            Website
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+        <p className="lead-legal">{copy.commsIntro}</p>
+        <label className="check">
+          <input type="checkbox" name="communications" />
+          <span>{copy.comms}</span>
+        </label>
+        <p className="lead-legal">{copy.processIntro}</p>
+        <label className="check">
+          <input type="checkbox" name="processing" required aria-required="true" aria-invalid={errors.processing ? true : undefined} aria-describedby={errors.processing ? `${uid}-pe` : undefined} />
+          <span>
+            {copy.process}
+            <b aria-hidden="true">*</b>
+          </span>
+        </label>
+        {errors.processing ? <em id={`${uid}-pe`} className="err">{errors.processing}</em> : null}
+        <p className="lead-legal">
+          {copy.privacyBefore}
+          <Link href={copy.privacyHref}>{copy.privacyLink}</Link>
+          {copy.privacyAfter}
+        </p>
+        {status === "error" ? (
+          <div className="lead-error" role="alert">
+            <p className="lead-title">{copy.errorTitle}</p>
+            <p>{copy.error}</p>
+            <div className="ctas" style={{ marginTop: 12 }}>
+              <a className="btn l s" href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>{email}</a>
+              <a className="btn l s" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
+            </div>
+          </div>
+        ) : null}
+        <button className="btn p lead-submit" type="submit" disabled={status === "sending"}>
+          {status === "sending" ? copy.sending : copy.submit}
+        </button>
+      </form>
       {consent ? <p className="consent">{consent}</p> : null}
+      <p className="lead-backup">
+        {copy.backupIntro}{" "}
+        <a href={`mailto:${email}?subject=${encodeURIComponent(subject)}`}>{email}</a>
+        {" · "}
+        <a href={whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
+      </p>
     </div>
   );
 }
