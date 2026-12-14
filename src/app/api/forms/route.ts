@@ -77,13 +77,24 @@ export async function POST(request: NextRequest) {
 
   // hutk ties the submission to the visitor's HubSpot tracking cookie. The client only sends it after marketing consent.
   const hutk = typeof body.hutk === "string" && /^[a-f0-9]{32}$/i.test(body.hutk) ? body.hutk : undefined;
-  const pageUri = typeof body.pageUri === "string" ? body.pageUri.slice(0, 500) : undefined;
+  // HubSpot scores submissions without the visitor's IP and real page as likely spam, so pass both.
+  let pageUri: string | undefined;
+  if (typeof body.pageUri === "string") {
+    try {
+      const u = new URL(body.pageUri);
+      if (u.host === new URL(request.url).host) pageUri = u.href.slice(0, 500);
+    } catch {}
+  }
+  pageUri ||= `${new URL(request.url).origin}${form.locale === "pt-pt" ? "/pt" : "/"}`;
+  const ipRaw = request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "";
+  const ipAddress = /^[0-9a-f.:]{3,45}$/i.test(ipRaw) ? ipRaw : undefined;
+  const userAgent = (request.headers.get("user-agent") || "").slice(0, 400);
   const pageName = typeof body.pageName === "string" ? body.pageName.slice(0, 200) : undefined;
 
   const payload = {
     submittedAt: Date.now(),
     fields,
-    context: { ...(hutk ? { hutk } : {}), ...(pageUri ? { pageUri } : {}), ...(pageName ? { pageName } : {}) },
+    context: { ...(hutk ? { hutk } : {}), ...(ipAddress ? { ipAddress } : {}), pageUri, ...(pageName ? { pageName } : {}) },
     legalConsentOptions: {
       consent: {
         consentToProcess: true,
@@ -117,7 +128,8 @@ export async function POST(request: NextRequest) {
   try {
     const res = await fetch(`https://api-${REGION}.hsforms.com/submissions/v3/integration/submit/${PORTAL}/${formId}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      // The v3 API has no user-agent field; forwarding the visitor's header is harmless and avoids a bare server UA.
+      headers: { "Content-Type": "application/json", ...(userAgent ? { "User-Agent": userAgent } : {}) },
       body: JSON.stringify(payload),
     });
     hsStatus = res.status;
