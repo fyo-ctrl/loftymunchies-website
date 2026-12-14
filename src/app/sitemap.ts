@@ -3,7 +3,7 @@ import { seedBrands } from "@/content/seed";
 import { PATHS, brandPath, type PageId } from "@/lib/routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://www.loftymunchies.com";
+  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://loftymunchies.com";
   const pages = (Object.keys(PATHS["en-gb"]) as PageId[])
     .filter((id) => !["not-found", "thank-you", "terms", "privacy", "cookies", "dispute"].includes(id))
     .map((id) => ({

@@ -18,7 +18,7 @@ const COOKIEBOT = [
 ].join("");
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.loftymunchies.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://loftymunchies.com"),
   title: { default: "Lofty", template: "%s" },
   description: "Healthy Portuguese snacks for Lisbon workplaces. Weekly snack boxes and card-only vending machines.",
   applicationName: "Lofty",
@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
     name: "Lofty",
     legalName: "MANDALA CROCANTE - UNIPESSOAL LDA",
     taxID: "518900029",
-    url: "https://www.loftymunchies.com",
+    url: "https://loftymunchies.com",
     email: "hello@loftymunchies.com",
     address: {
       "@type": "PostalAddress",
