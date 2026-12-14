@@ -34,6 +34,7 @@ nav ul a.is-current{color:var(--purple);font-weight:600}
 .navr .lang{color:var(--soft)}
 .navr .lang b,.navr .lang a[aria-current="true"]{color:var(--purple);font-weight:700}
 .burger{display:none}
+nav ul li.m-quote{display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 16px var(--sans);padding:17px 28px;border-radius:999px;letter-spacing:.005em;white-space:nowrap}
 .btn.p{background:var(--purple);color:#fff}
 .btn.l{border:1px solid rgba(115,85,135,.5);color:var(--purple)}
@@ -305,6 +306,9 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   nav.nav-open ul{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#FFFAF4;padding:8px 20px 20px;border-bottom:1px solid var(--line);gap:0;z-index:30}
   nav.nav-open ul li{border-top:1px solid var(--line)}
   nav.nav-open ul a{display:block;padding:14px 0}
+  nav.nav-open ul li.m-quote{display:flex;flex-wrap:wrap;gap:10px;padding:16px 0 4px;align-items:center}
+  nav.nav-open ul li.m-quote span{width:100%;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+  nav.nav-open ul li.m-quote a{padding:11px 18px;border-radius:999px;background:var(--purple);color:#fff;font-weight:600;font-size:14px}
   .navr .btn,.navr .lang{display:none}
   nav.nav-open .navr .lang{display:inline}
   nav .logo{width:30px}

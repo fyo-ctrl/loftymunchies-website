@@ -1,3 +1,4 @@
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { NextRequest, NextResponse } from "next/server";
 import { COMMUNICATIONS_SUBSCRIPTION_ID, COPY, FIELDS, type FieldName, type FormKind } from "@/content/forms";
 import type { Locale } from "@/lib/routes";
@@ -92,19 +93,49 @@ export async function POST(request: NextRequest) {
     },
   };
 
+  // Backup copy of every lead in D1 (free tier, separate from the KV page cache), so nothing is lost
+  // if HubSpot is down or drops a submission. Read with: SELECT * FROM leads ORDER BY id DESC.
+  type D1 = { prepare: (sql: string) => { bind: (...v: unknown[]) => { run: () => Promise<{ meta?: { last_row_id?: number } }> } } };
+  let db: D1 | undefined;
+  let leadId: number | undefined;
+  try {
+    db = (getCloudflareContext().env as unknown as { NEXT_TAG_CACHE_D1?: D1 }).NEXT_TAG_CACHE_D1;
+    if (db) {
+      const email = fields.find((f) => f.name === "email")?.value || "";
+      const saved = await db
+        .prepare("INSERT INTO leads (created_at, form_id, kind, locale, email, payload, page_uri) VALUES (?, ?, ?, ?, ?, ?, ?)")
+        .bind(new Date().toISOString(), formId, form.kind, form.locale, email, JSON.stringify({ fields, communications: body.communications === true }), pageUri || null)
+        .run();
+      leadId = saved.meta?.last_row_id;
+    }
+  } catch (error) {
+    console.error("Lead backup insert failed", String(error));
+  }
+
+  let hsStatus = 0;
+  let hsBody = "";
   try {
     const res = await fetch(`https://api-${REGION}.hsforms.com/submissions/v3/integration/submit/${PORTAL}/${formId}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
-    if (!res.ok) {
-      console.error("HubSpot form submission failed", res.status, (await res.text()).slice(0, 600));
-      return bad("upstream", 502);
-    }
+    hsStatus = res.status;
+    hsBody = (await res.text()).slice(0, 1000);
+    console.log("HubSpot form submission", form.kind, form.locale, hsStatus, hsBody.slice(0, 300));
   } catch (error) {
-    console.error("HubSpot form submission error", String(error));
-    return bad("upstream", 502);
+    hsBody = String(error).slice(0, 500);
+    console.error("HubSpot form submission error", hsBody);
   }
-  return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
+  if (db && leadId) {
+    try {
+      await db.prepare("UPDATE leads SET hubspot_status = ?, hubspot_body = ? WHERE id = ?").bind(hsStatus, hsBody, leadId).run();
+    } catch (error) {
+      console.error("Lead backup update failed", String(error));
+    }
+  }
+  const delivered = hsStatus >= 200 && hsStatus < 300;
+  // If HubSpot refused it but the backup row exists, the lead is safe: still tell the visitor it worked.
+  if (!delivered && !leadId) return bad("upstream", 502);
+  return NextResponse.json({ ok: true, hubspot: hsStatus, saved: Boolean(leadId) }, { headers: { "Cache-Control": "no-store" } });
 }

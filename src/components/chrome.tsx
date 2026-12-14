@@ -66,6 +66,12 @@ export function Header({
             </Link>
           </li>
         ))}
+        {/* Mobile only: the header quote button is hidden at phone widths, so the menu carries the same two targets */}
+        <li className="m-quote">
+          <span>{quoteLabel}</span>
+          <Link href={snackHref} onClick={() => setOpen(false)}>{snackLabel}</Link>
+          <Link href={vendingHref} onClick={() => setOpen(false)}>{vendingLabel}</Link>
+        </li>
       </ul>
       <div className="navr">
         <span className="lang">
