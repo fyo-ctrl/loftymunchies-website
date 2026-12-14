@@ -29,7 +29,16 @@ const nextConfig: NextConfig = {
   async headers() {
     const alt = (path: string) => `<${path}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"`;
     return [
-      { source: "/", headers: [{ key: "Link", value: alt("/index.md") }, { key: "Vary", value: "Accept" }] },
+      // "/" may redirect to "/pt" by Accept-Language unless the lofty_lang cookie is set (src/middleware.ts),
+      // so caches must key on both and must not share one copy between visitors.
+      {
+        source: "/",
+        headers: [
+          { key: "Link", value: alt("/index.md") },
+          { key: "Vary", value: "Accept, Accept-Language, Cookie" },
+          { key: "Cache-Control", value: "private, no-cache" },
+        ],
+      },
       {
         source: "/:path((?!_next|api|md|slice-simulator|llms\\.txt|sitemap)[^.]+)",
         headers: [{ key: "Link", value: alt("/:path.md") }, { key: "Vary", value: "Accept" }],

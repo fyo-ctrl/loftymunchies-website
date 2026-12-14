@@ -2,7 +2,7 @@
 
 import type { RichTextField } from "@prismicio/client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Rich } from "@/components/rich";
 import type { Locale } from "@/lib/routes";
 
@@ -16,6 +16,11 @@ export function Logo({ className }: { className?: string }) {
       <path d="M 84.476562 114.714844 L 80.097656 106.378906 C 79.914062 106.035156 79.558594 105.820312 79.171875 105.820312 L 58.113281 105.820312 C 57.535156 105.820312 57.066406 106.289062 57.066406 106.867188 L 57.066406 115.203125 C 57.066406 115.78125 57.535156 116.25 58.113281 116.25 L 61.621094 116.25 C 62.199219 116.25 62.667969 116.714844 62.667969 117.292969 L 62.667969 131.925781 C 62.667969 132.503906 63.132812 132.972656 63.710938 132.972656 L 76.371094 132.972656 C 76.949219 132.972656 77.417969 132.503906 77.417969 131.925781 L 77.417969 117.292969 C 77.417969 116.714844 77.886719 116.25 78.464844 116.25 L 83.550781 116.25 C 84.339844 116.25 84.84375 115.414062 84.476562 114.714844 " />
     </svg>
   );
+}
+
+// Saved language choice: the home page never redirects by browser language once this is set (src/middleware.ts).
+function rememberLanguage(lang: "en" | "pt") {
+  document.cookie = `lofty_lang=${lang}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
 }
 
 type NavLink = { label: string; href: string; current: boolean };
@@ -44,6 +49,10 @@ export function Header({
   const [open, setOpen] = useState(false);
   const [quote, setQuote] = useState(false);
   const enCurrent = locale === "en-gb";
+  // The root layout sets <html lang> on the first load only; keep it right after client-side EN/PT switches.
+  useEffect(() => {
+    document.documentElement.lang = enCurrent ? "en-GB" : "pt-PT";
+  }, [enCurrent]);
   return (
     <nav className={open ? "nav-open" : undefined}>
       <Link className="logo" href={homeHref} aria-label="Lofty">
@@ -60,9 +69,9 @@ export function Header({
       </ul>
       <div className="navr">
         <span className="lang">
-          {enCurrent ? <b>EN</b> : <Link href={alternateHref}>EN</Link>}
+          {enCurrent ? <b>EN</b> : <Link href={alternateHref} onClick={() => rememberLanguage("en")}>EN</Link>}
           {" / "}
-          {enCurrent ? <Link href={alternateHref}>PT</Link> : <b>PT</b>}
+          {enCurrent ? <Link href={alternateHref} onClick={() => rememberLanguage("pt")}>PT</Link> : <b>PT</b>}
         </span>
         <div className="quote">
           <button className="btn p s" type="button" aria-expanded={quote} onClick={() => setQuote((value) => !value)}>
