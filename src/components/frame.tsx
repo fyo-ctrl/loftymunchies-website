@@ -5,10 +5,12 @@ import { Analytics } from "@/components/forms";
 import { Footer, Header, WhatsApp } from "@/components/chrome";
 import { hrefFrom } from "@/components/rich";
 import { components } from "../../slices";
-import type { SiteContext } from "@/components/slices";
+import { TestimonialGroup, type SiteContext } from "@/components/slices";
 import { loadPage, loadSingleton, loadBrand } from "@/lib/content";
 import { brandPath, htmlLang, otherLocale, PATHS, resolvePath, type Locale, type PageId } from "@/lib/routes";
 import { notFound } from "next/navigation";
+import { jsonLdString, schemaFor } from "@/lib/schema";
+import { PRICING_PATH } from "@/content/pricing";
 
 function text(value: unknown, fallback = "") {
   return typeof value === "string" && value ? value : fallback;
@@ -39,7 +41,9 @@ export function siteContext(locale: Locale, settings: PrismicDocument): SiteCont
   };
 }
 
-function alternateFor(pathname: string): string {
+export function alternateFor(pathname: string): string {
+  if (pathname === PRICING_PATH["en-gb"]) return PRICING_PATH["pt-pt"];
+  if (pathname === PRICING_PATH["pt-pt"]) return PRICING_PATH["en-gb"];
   const resolved = resolvePath(pathname);
   if (!resolved) return pathname.startsWith("/pt") ? pathname.replace(/^\/pt/, "") || "/" : `/pt${pathname === "/" ? "" : pathname}`;
   const other = otherLocale(resolved.locale);
@@ -94,10 +98,30 @@ export async function SiteFrame({ locale, pathname, children }: { locale: Locale
   );
 }
 
+// Two or more "single" Testimonial slices in a row render as one side-by-side group (stacked on mobile).
+type RawSlice = { id?: string; slice_type?: string; variation?: string; primary?: Record<string, unknown>; items?: unknown[] };
+function pairTestimonials(slices: unknown[]): unknown[] {
+  const isSingle = (s: unknown) => (s as RawSlice)?.slice_type === "testimonial" && (s as RawSlice)?.variation !== "carousel";
+  const out: unknown[] = [];
+  for (const slice of slices) {
+    const prev = out[out.length - 1] as RawSlice | undefined;
+    if (isSingle(slice) && prev?.slice_type === "testimonial_group") {
+      prev.items!.push(slice);
+      continue;
+    }
+    if (isSingle(slice) && prev && isSingle(prev)) {
+      out[out.length - 1] = { id: `${prev.id || "t"}-group`, slice_type: "testimonial_group", slice_label: null, variation: "default", version: "1", primary: {}, items: [prev, slice] };
+      continue;
+    }
+    out.push(slice);
+  }
+  return out;
+}
+
 export async function renderDocument(doc: PrismicDocument, locale: Locale) {
   const settings = await loadSingleton("settings", locale);
-  const slices = (doc.data as { slices?: unknown[] }).slices ?? [];
-  return <SliceZone slices={slices as never} components={components} context={siteContext(locale, settings)} />;
+  const slices = pairTestimonials((doc.data as { slices?: unknown[] }).slices ?? []);
+  return <SliceZone slices={slices as never} components={{ ...components, testimonial_group: TestimonialGroup }} context={siteContext(locale, settings)} />;
 }
 
 export function metadataFor(doc: PrismicDocument, locale: Locale, pathname: string): Metadata {
@@ -105,7 +129,7 @@ export function metadataFor(doc: PrismicDocument, locale: Locale, pathname: stri
   const resolved = resolvePath(pathname);
   const en = resolved?.kind === "brand" ? brandPath("en-gb", resolved.uid) : resolved?.kind === "page" ? PATHS["en-gb"][resolved.id] : pathname;
   const pt = resolved?.kind === "brand" ? brandPath("pt-pt", resolved.uid) : resolved?.kind === "page" ? PATHS["pt-pt"][resolved.id] : `/pt${pathname === "/" ? "" : pathname}`;
-  const image = data.og_image && typeof data.og_image === "object" && "url" in data.og_image && typeof data.og_image.url === "string" ? data.og_image.url : "/images/snackpile.webp";
+  const image = shareImage(data.og_image && typeof data.og_image === "object" && "url" in data.og_image && typeof data.og_image.url === "string" ? data.og_image.url : "");
   const title = text(data.meta_title, "Lofty");
   const description = text(data.meta_description);
   return {
@@ -122,9 +146,28 @@ export function metadataFor(doc: PrismicDocument, locale: Locale, pathname: stri
       url: pathname,
       locale: locale === "pt-pt" ? "pt_PT" : "en_GB",
       alternateLocale: locale === "pt-pt" ? ["en_GB"] : ["pt_PT"],
-      images: [{ url: image }],
+      images: [{ url: image, width: 1200, height: 630, type: "image/jpeg" }],
     },
   };
+}
+
+// Share previews (WhatsApp, LinkedIn, iMessage) need a JPG/PNG: Prismic's auto=format serves WebP/AVIF
+// to clients that accept it, which some link scrapers can't show. Force a 1200x630 JPG.
+export function shareImage(url: string): string {
+  if (!url) return "/images/lofty-share-1200x630.jpg";
+  try {
+    const u = new URL(url);
+    if (u.hostname !== "images.prismic.io") return url;
+    u.search = "";
+    u.searchParams.set("auto", "compress");
+    u.searchParams.set("fm", "jpg");
+    u.searchParams.set("w", "1200");
+    u.searchParams.set("h", "630");
+    u.searchParams.set("fit", "crop");
+    return u.toString();
+  } catch {
+    return "/images/lofty-share-1200x630.jpg";
+  }
 }
 
 export async function PageScreen({ locale, pathname }: { locale: Locale; pathname: string }) {
@@ -157,7 +200,13 @@ export async function PageScreen({ locale, pathname }: { locale: Locale; pathnam
     );
   }
   const doc = await loadPage(resolved.id, locale);
-  return <SiteFrame locale={locale} pathname={pathname}>{await renderDocument(doc, locale)}</SiteFrame>;
+  const schema = schemaFor(resolved.id, locale, doc, pathname);
+  return (
+    <SiteFrame locale={locale} pathname={pathname}>
+      {await renderDocument(doc, locale)}
+      {schema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(schema) }} /> : null}
+    </SiteFrame>
+  );
 }
 
 export async function metadataFromPath(locale: Locale, pathname: string): Promise<Metadata> {

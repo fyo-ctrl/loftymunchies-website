@@ -668,8 +668,8 @@ function build(locale: Locale): Doc[] {
         eyebrow: t(locale, "The two of us", "Nós os dois"),
         title: heading(t(locale, "Fyodor & Alex.", "Fyodor e Alex.")),
         members: [
-          { photo: image("/images/founders.webp", "Fyodor and Alex", 1800, 1200), name: "Fyodor", role: t(locale, "Co-founder", "Cofundador") },
-          { photo: image("/images/founders-wide.webp", "Alex and Fyodor", 1600, 1067), name: "Alex", role: t(locale, "Co-founder", "Cofundadora") },
+          { photo: image("/images/founders.webp", "Fyodor and Alex", 1800, 1200), name: "Fyodor", role: t(locale, "Co-founder", "Cofundador"), bio: t(locale, "Chief Crunch Maestro, problem-solver and resident vending machine whisperer. Usually the face our clients see.", "Chief Crunch Maestro, solucionador de problemas e encantador de máquinas de vending. Normalmente, é a cara que os nossos clientes veem.") },
+          { photo: image("/images/founders-wide.webp", "Alex and Fyodor", 1600, 1067), name: "Alex", role: t(locale, "Co-founder", "Cofundadora"), bio: t(locale, "Chief Snacking Officer, international comms expert, and first in line for anything new. If there's a snack worth talking about, she's already told everyone.", "Chief Snacking Officer, especialista em comunicação internacional e sempre a primeira a experimentar tudo o que é novo. Se há um snack que vale a pena, ela já contou a toda a gente.") },
         ],
       }),
       sl("about-cta", "cta_banner", "twoButtons", {

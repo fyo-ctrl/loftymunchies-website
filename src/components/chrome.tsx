@@ -2,7 +2,7 @@
 
 import type { RichTextField } from "@prismicio/client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Rich } from "@/components/rich";
 import type { Locale } from "@/lib/routes";
 
@@ -16,6 +16,11 @@ export function Logo({ className }: { className?: string }) {
       <path d="M 84.476562 114.714844 L 80.097656 106.378906 C 79.914062 106.035156 79.558594 105.820312 79.171875 105.820312 L 58.113281 105.820312 C 57.535156 105.820312 57.066406 106.289062 57.066406 106.867188 L 57.066406 115.203125 C 57.066406 115.78125 57.535156 116.25 58.113281 116.25 L 61.621094 116.25 C 62.199219 116.25 62.667969 116.714844 62.667969 117.292969 L 62.667969 131.925781 C 62.667969 132.503906 63.132812 132.972656 63.710938 132.972656 L 76.371094 132.972656 C 76.949219 132.972656 77.417969 132.503906 77.417969 131.925781 L 77.417969 117.292969 C 77.417969 116.714844 77.886719 116.25 78.464844 116.25 L 83.550781 116.25 C 84.339844 116.25 84.84375 115.414062 84.476562 114.714844 " />
     </svg>
   );
+}
+
+// Saved language choice: the home page never redirects by browser language once this is set (src/middleware.ts).
+function rememberLanguage(lang: "en" | "pt") {
+  document.cookie = `lofty_lang=${lang}; Max-Age=31536000; Path=/; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
 }
 
 type NavLink = { label: string; href: string; current: boolean };
@@ -44,6 +49,10 @@ export function Header({
   const [open, setOpen] = useState(false);
   const [quote, setQuote] = useState(false);
   const enCurrent = locale === "en-gb";
+  // The root layout sets <html lang> on the first load only; keep it right after client-side EN/PT switches.
+  useEffect(() => {
+    document.documentElement.lang = enCurrent ? "en-GB" : "pt-PT";
+  }, [enCurrent]);
   return (
     <nav className={open ? "nav-open" : undefined}>
       <Link className="logo" href={homeHref} aria-label="Lofty">
@@ -52,17 +61,23 @@ export function Header({
       <ul>
         {links.map((item) => (
           <li key={item.href}>
-            <Link className={item.current || (!links.some((link) => link.current) && item.href === links[0]?.href) ? "is-current" : undefined} href={item.href} onClick={() => setOpen(false)}>
+            <Link className={item.current ? "is-current" : undefined} aria-current={item.current ? "page" : undefined} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
             </Link>
           </li>
         ))}
+        {/* Mobile only: the header quote button is hidden at phone widths, so the menu carries the same two targets */}
+        <li className="m-quote">
+          <span>{quoteLabel}</span>
+          <Link href={snackHref} onClick={() => setOpen(false)}>{snackLabel}</Link>
+          <Link href={vendingHref} onClick={() => setOpen(false)}>{vendingLabel}</Link>
+        </li>
       </ul>
       <div className="navr">
         <span className="lang">
-          {enCurrent ? <b>EN</b> : <Link href={alternateHref}>EN</Link>}
+          {enCurrent ? <b>EN</b> : <Link href={alternateHref} onClick={() => rememberLanguage("en")}>EN</Link>}
           {" / "}
-          {enCurrent ? <Link href={alternateHref}>PT</Link> : <b>PT</b>}
+          {enCurrent ? <Link href={alternateHref} onClick={() => rememberLanguage("pt")}>PT</Link> : <b>PT</b>}
         </span>
         <div className="quote">
           <button className="btn p s" type="button" aria-expanded={quote} onClick={() => setQuote((value) => !value)}>
@@ -142,8 +157,35 @@ export function Footer({
 }
 
 export function WhatsApp({ href, label }: { href: string; label: string }) {
+  // On phones the floating button sat on top of the map and the quote form fields. Hide it while
+  // the map, a form or the footer is on screen; it comes back as soon as they scroll away.
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const mq = window.matchMedia("(max-width:900px)");
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      setHidden(mq.matches && visible.size > 0);
+    });
+    const watch = () => document.querySelectorAll("section.map, .lead-form, section#quote, section#contact, footer.site").forEach((el) => io.observe(el));
+    watch();
+    // forms and the map can mount after hydration
+    const mo = new MutationObserver(() => watch());
+    mo.observe(document.body, { childList: true, subtree: true });
+    const onMq = () => setHidden(mq.matches && visible.size > 0);
+    mq.addEventListener("change", onMq);
+    return () => {
+      io.disconnect();
+      mo.disconnect();
+      mq.removeEventListener("change", onMq);
+    };
+  }, []);
   return (
-    <a className="wa" href={href} target="_blank" rel="noreferrer" aria-label={label}>
+    <a className={`wa${hidden ? " wa-hidden" : ""}`} href={href} target="_blank" rel="noreferrer" aria-label={label} aria-hidden={hidden || undefined} tabIndex={hidden ? -1 : undefined}>
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-2 0-3.9-.6-5.6-1.6l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.2 9.7 10 5 16 5s10.8 4.8 10.8 10.7S21.9 26.1 16 26.1zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.4-.3-.5-.6-.7z" />
       </svg>

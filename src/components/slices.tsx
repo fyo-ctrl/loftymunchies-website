@@ -2,7 +2,7 @@ import type { LinkField, RichTextField } from "@prismicio/client";
 import Link from "next/link";
 import { BrandGrid, type BrandCard } from "@/components/brand-grid";
 import { Logo } from "@/components/chrome";
-import { HubSpotEmbed } from "@/components/forms";
+import { LeadForm } from "@/components/forms";
 import { LisbonMap, type MapLocation } from "@/components/map-view";
 import { hrefFrom, Rich, textOf } from "@/components/rich";
 import type { CSSProperties } from "react";
@@ -453,6 +453,16 @@ export function Testimonial({ slice }: Props) {
   );
 }
 
+// Not a Prismic slice: frame.tsx groups consecutive single Testimonial slices into this wrapper.
+export function TestimonialGroup({ slice, context }: Props) {
+  const items = (slice.items || []) as SliceLike[];
+  return (
+    <div className="testi-group">
+      {items.map((item) => <Testimonial key={item.id} slice={item} context={context} />)}
+    </div>
+  );
+}
+
 type Pic = ReturnType<typeof picture>;
 
 function Quote({ quote, name, company, avatar, logo, example, label }: { quote: string; name: string; company: string; avatar?: Pic; logo?: Pic; example: boolean; label: string }) {
@@ -554,6 +564,7 @@ export function TeamGrid({ slice }: Props) {
               <div>
                 <h3>{str(member.name)}</h3>
                 <p>{str(member.role)}</p>
+                {str(member.bio) ? <p className="bio">{str(member.bio)}</p> : null}
               </div>
             </article>
           );
@@ -644,18 +655,14 @@ export function CTABanner({ slice, context }: Props) {
 function FormBlock({ slice, context }: Props) {
   const info = site(context);
   const kind = (str(slice.primary.form_selector) || "contact") as "snackbox" | "vending" | "contact";
-  const portalId = str(slice.primary.portal_id) || info.portalId || process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID || "";
   const formId = str(slice.primary.form_id) || info.forms[kind] || "";
-  const region = str(slice.primary.region) || info.region || "eu1";
   return (
-    <HubSpotEmbed
+    <LeadForm
       kind={kind}
-      portalId={portalId}
       formId={formId}
-      region={region}
+      locale={info.locale}
       thankYou={PATHS[info.locale]["thank-you"]}
       consent={str(slice.primary.consent_note)}
-      fallback={str(slice.primary.fallback_text)}
       email={info.email}
       whatsapp={info.whatsapp}
     />

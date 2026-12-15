@@ -55,6 +55,13 @@
                   "placeholder": ""
                 },
                 "type": "Text"
+              },
+              "bio": {
+                "config": {
+                  "label": "Bio",
+                  "placeholder": "One or two short sentences, shown under the role"
+                },
+                "type": "Text"
               }
             },
             "label": "Members"
