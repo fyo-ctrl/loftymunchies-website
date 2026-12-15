@@ -29,12 +29,22 @@ const RATE_MAX = 5;
 const RATE_WINDOW = 600;
 type D1Lite = { prepare: (sql: string) => { bind: (...v: unknown[]) => { first: <T>() => Promise<T | null>; run: () => Promise<unknown> } } };
 
+function ipv6Prefix(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const [head, tail = ""] = ip.toLowerCase().split("::");
+  const h = head ? head.split(":") : [];
+  const t = tail ? tail.split(":") : [];
+  const full = ip.includes("::") ? [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t] : h;
+  return `${full.slice(0, 4).map((x) => x || "0").join(":")}::/64`;
+}
+
 async function rateLimited(ip: string): Promise<boolean> {
   if (!ip) return false;
   try {
     const db = (getCloudflareContext().env as unknown as { NEXT_TAG_CACHE_D1?: D1Lite }).NEXT_TAG_CACHE_D1;
     if (!db) return false;
-    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`lofty-forms:${ip}`));
+    // IPv6 visitors get a whole /64 from their ISP, so count per /64 rather than per address.
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`lofty-forms:${ipv6Prefix(ip)}`));
     const key = [...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
     const now = Math.floor(Date.now() / 1000);
     const row = await db.prepare("SELECT count(*) AS n FROM form_rate WHERE ip_hash = ? AND at > ?").bind(key, now - RATE_WINDOW).first<{ n: number }>();
