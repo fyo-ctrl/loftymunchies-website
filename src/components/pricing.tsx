@@ -4,7 +4,7 @@ import { SiteFrame } from "@/components/frame";
 import { PRICING, PRICING_PATH } from "@/content/pricing";
 import type { Locale } from "@/lib/routes";
 
-const SHARE = "https://images.prismic.io/292cbe87/IkuGGAeOqcpXV01Z_lofty-share-1200x630.jpg?auto=format,compress";
+const SHARE = "https://images.prismic.io/292cbe87/IkuGGAeOqcpXV01Z_lofty-share-1200x630.jpg?auto=compress&fm=jpg&w=1200&h=630&fit=crop";
 
 export function pricingMetadata(locale: Locale): Metadata {
   const c = PRICING[locale];
@@ -21,7 +21,7 @@ export function pricingMetadata(locale: Locale): Metadata {
       url: PRICING_PATH[locale],
       locale: locale === "pt-pt" ? "pt_PT" : "en_GB",
       alternateLocale: locale === "pt-pt" ? ["en_GB"] : ["pt_PT"],
-      images: [{ url: SHARE }],
+      images: [{ url: SHARE, width: 1200, height: 630, type: "image/jpeg" }],
     },
   };
 }

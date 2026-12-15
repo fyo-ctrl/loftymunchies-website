@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { allPagePaths } from "@/lib/routes";
 
 // Browser-language redirect for the English home page only.
 // "/" with no saved choice and Portuguese as the top Accept-Language goes to "/pt" (302, query kept).
@@ -21,12 +22,41 @@ function topLanguage(header: string | null): string | null {
   return best ? best.tag : null;
 }
 
+// Every real page path. Anything else (vulnerability scanners probing /wp-login.php, /.env,
+// /terraform.tfvars.json ...) is answered with the cached 404 page instead of rendering the catch-all
+// route, because each such render wrote a new entry to the KV page cache (15 Dec: ~580 writes in one
+// scan hour, against a free limit of 1,000 writes a day).
+const KNOWN = new Set<string>([
+  ...allPagePaths(),
+  "/pricing", "/pt/precos", "/robots.txt", "/sitemap.xml", "/sitemap.md", "/llms.txt", "/slice-simulator",
+  "/icon.svg", "/favicon.ico", "/favicon.svg",
+]);
+const DYNAMIC = /^\/(brands|pt\/marcas)\/[a-z0-9-]{1,80}$|^\/md(\/[a-z0-9\/-]{0,200})?$/;
+const CANONICAL_HOST = "loftymunchies.com";
+
 export function middleware(request: NextRequest) {
   const res = NextResponse.next();
   const h = request.headers;
+  const { pathname } = request.nextUrl;
+
+  // The old workers.dev address: send people and crawlers to the real domain, path and query kept.
+  // (/api and /_next are outside the matcher, so webhooks and assets on that host keep working.)
+  const host = (h.get("host") || "").toLowerCase();
+  if (host.endsWith(".workers.dev") && (request.method === "GET" || request.method === "HEAD")) {
+    return NextResponse.redirect(`https://${CANONICAL_HOST}${pathname}${request.nextUrl.search}`, 301);
+  }
+
+  const path = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  if (!KNOWN.has(path) && !DYNAMIC.test(path) && !path.startsWith("/_next/")) {
+    const url = request.nextUrl.clone();
+    url.pathname = path === "/pt" || path.startsWith("/pt/") ? "/pt/404" : "/404";
+    url.search = "";
+    return NextResponse.rewrite(url, { status: 404, headers: { "Cache-Control": "public, max-age=0, s-maxage=3600" } });
+  }
+
   const redirectable =
     request.method === "GET" &&
-    request.nextUrl.pathname === "/" &&
+    pathname === "/" &&
     !request.cookies.has(LANG_COOKIE) &&
     !BOT.test(h.get("user-agent") || "") &&
     !(h.get("accept") || "").includes("text/markdown") &&
@@ -52,4 +82,5 @@ export function middleware(request: NextRequest) {
   return res;
 }
 
-export const config = { matcher: ["/"] };
+// Everything except Next's own assets, image optimiser and API routes (forms, revalidate webhook, preview).
+export const config = { matcher: ["/((?!_next/static|_next/image|_next/data|api/).*)"] };

@@ -19,6 +19,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .example{display:inline-block;font:600 10px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:99px;background:rgba(115,85,135,.12);color:var(--purple);vertical-align:middle}
 .wa{position:fixed;right:28px;bottom:28px;width:64px;height:64px;border-radius:50%;background:var(--purple);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50}
 .wa svg{width:34px;height:34px}
+.wa{transition:opacity .2s ease,transform .2s ease}
+.wa.wa-hidden{opacity:0;transform:scale(.6);pointer-events:none}
 .marquee{display:flex;white-space:nowrap;overflow:hidden}
 .marquee .track{display:flex;gap:inherit;flex-shrink:0;animation:lofty-marquee 46s linear infinite}
 @media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
@@ -111,6 +113,11 @@ section{padding:120px var(--pad)}
 .testi .who img.avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:var(--cream)}
 .testi .who img.co-logo{height:22px;width:auto;margin-left:6px;padding-left:14px;border-left:1px solid rgba(115,85,135,.2);box-sizing:content-box}
 .testi .who b{color:var(--ink);font-weight:600}
+/* two single testimonials side by side (grouped in frame.tsx) */
+.testi-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 72px;padding:120px var(--pad);align-items:start}
+.testi-group .testi{grid-template-columns:auto 1fr;gap:20px;padding:0;align-items:start}
+.testi-group .testi .qm{font-size:120px}
+.testi-group .testi blockquote{font-size:24px;line-height:1.35;margin:6px 0 22px}
 .map{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center;padding-top:0}
 .mapbox{position:relative;border-radius:28px;overflow:hidden;background:#F7EEE6}
 .mapbox .basemap{display:block;width:100%;height:auto}
@@ -298,6 +305,7 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .gallery-grid:has(> :nth-child(4):last-child) figure:first-child{grid-row:auto}
   .gallery-grid:has(> :nth-child(4):last-child) figure,.gallery-grid:has(> :nth-child(4):last-child) img{height:auto}
   .gallery-grid:has(> :nth-child(4):last-child) img,.gallery-grid:has(> :nth-child(4):last-child) figure:first-child img{height:280px;min-height:0}
+  .testi-group{grid-template-columns:1fr;gap:56px}
 }
 @media (max-width:600px){
   :root{--pad:20px}
@@ -372,6 +380,10 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .testi{grid-template-columns:1fr;gap:0;padding:72px 20px}
   .testi .qm{font-size:110px;height:60px}
   .testi blockquote{font-size:25px}
+  .testi-group{grid-template-columns:1fr;gap:56px;padding:72px 20px}
+  .testi-group .testi{grid-template-columns:1fr;gap:0}
+  .testi-group .testi .qm{font-size:110px;height:60px}
+  .testi-group .testi blockquote{font-size:21px}
   .map{grid-template-columns:1fr;gap:28px;padding-top:0}
   .mlab{font-size:9.5px;padding:3px 7px}
   .dot{width:8px;height:8px;box-shadow:0 0 0 3px rgba(255,113,57,.22)}
@@ -501,3 +513,45 @@ main > .hero.simple:last-child{padding-bottom:clamp(64px,calc(6vw + 20px),120px)
 .lead-backup{font:400 13px/1.5 var(--sans);color:var(--soft);margin:14px 0 0}
 @media (hover:hover){.lead-submit:hover:not(:disabled){background:var(--ink)}}
 @media (max-width:600px){.lead-form{padding:24px 20px 20px}.lead-grid{grid-template-columns:1fr}.lead-submit{width:100%}}
+
+/* Cookiebot (Free plan, manual mode): restyle the consent popup as a slim bottom bar. */
+#CybotCookiebotDialog{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;transform:none!important;width:100%!important;max-width:none!important;min-width:0!important;max-height:min(75vh,640px)!important;margin:0!important;border-radius:16px 16px 0 0!important;box-shadow:0 -8px 30px rgba(59,42,71,.16)!important;font-family:"Metropolis","Montserrat",system-ui,sans-serif!important;color:#3B2A47!important;letter-spacing:0!important}
+#CybotCookiebotDialog .CybotCookiebotDialogContentWrapper{max-width:1440px!important;width:100%!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-areas:"nav nav" "body foot"!important;align-items:center!important;column-gap:24px!important;padding:0 32px!important}
+#CybotCookiebotDialog #CybotCookiebotDialogHeader{display:none!important}
+#CybotCookiebotDialog #CybotCookiebotDialogNav{grid-area:nav!important;border:0!important;border-bottom:1px solid rgba(115,85,135,.14)!important}
+#CybotCookiebotDialog #CybotCookiebotDialogNav .CybotCookiebotDialogNavItems{justify-content:flex-start!important;gap:20px!important}
+#CybotCookiebotDialog #CybotCookiebotDialogNav .CybotCookiebotDialogNavItem{flex:0 0 auto!important;width:auto!important}
+#CybotCookiebotDialog #CybotCookiebotDialogNav .CybotCookiebotDialogNavItems{width:auto!important;display:flex!important}
+#CybotCookiebotDialog #CybotCookiebotDialogNav .CybotCookiebotDialogNavItemLink{padding:9px 0 7px!important;width:auto!important;font-size:11px!important;font-weight:600!important;letter-spacing:.08em!important;text-transform:uppercase!important;border-bottom-width:2px!important}
+#CybotCookiebotDialog .CybotCookiebotFader{display:none!important}
+#CybotCookiebotDialog #CybotCookiebotDialogTabContent{grid-area:body!important;min-width:0!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBody .CybotCookiebotScrollContainer{border:0!important;padding:0!important;min-height:0!important;max-height:none!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyContent{padding:12px 0 6px!important;max-height:none!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyContentTitle{font-size:14px!important;margin:0 0 2px!important;font-weight:700!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyContentText{font-size:13px!important;line-height:1.45!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+#CybotCookiebotDialog .CybotCookiebotDialogBodyBottomWrapper{margin:0 0 10px!important;padding:0!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelWrapper,#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtons{border:0!important;padding:0!important;margin:0!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonsTable,#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonWrapper{border:0!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonsSelectPane{border:0!important;padding:0!important;display:flex!important;flex-wrap:wrap!important}
+#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonWrapper{padding:4px 16px 4px 0!important;flex-direction:row!important;justify-content:flex-start!important;gap:8px!important;border:0!important}
+#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonWrapper label{font-size:12px!important;margin:0!important}
+#CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonSliderWrapper{transform:scale(.75)!important;transform-origin:left center!important}
+#CybotCookiebotDialog #CybotCookiebotDialogFooter{grid-area:foot!important;border:0!important;padding:0!important;align-self:center!important}
+#CybotCookiebotDialog #CybotCookiebotDialogFooter .CybotCookiebotScrollArea{padding:0!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyButtons,#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper{padding:0!important;margin:0!important;display:flex!important;flex-direction:row!important;gap:8px!important;max-width:none!important;width:auto!important}
+#CybotCookiebotDialog .CybotCookiebotDialogBodyButton{width:auto!important;min-width:0!important;padding:10px 18px!important;font-size:13px!important;font-weight:600!important;border-radius:999px!important;margin:0!important;white-space:nowrap!important;border:1.5px solid #735587!important;background:#fff!important;color:#735587!important}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll{background:#735587!important;color:#fff!important}
+#CybotCookiebotDialog input:checked+.CybotCookiebotDialogBodyLevelButtonSlider{background-color:#735587!important}
+#CybotCookiebotDialog .CybotCookiebotDialogNavItemLink.CybotCookiebotDialogActive{color:#735587!important;border-bottom-color:#735587!important}
+/* Details / About tabs: let the bar grow and scroll */
+#CybotCookiebotDialog #CybotCookiebotDialogTabContent .CybotCookiebotScrollContainer:not(.CybotCookiebotDialogHide) .CybotCookiebotScrollArea{max-height:45vh!important}
+@media (max-width:900px){
+  #CybotCookiebotDialog .CybotCookiebotDialogContentWrapper{grid-template-columns:1fr!important;grid-template-areas:"nav" "body" "foot"!important;padding:0 16px!important}
+  #CybotCookiebotDialog #CybotCookiebotDialogFooter{padding:0 0 12px!important}
+  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtons,#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper{width:100%!important}
+  #CybotCookiebotDialog .CybotCookiebotDialogBodyButton{flex:1 1 0!important;padding:10px 6px!important;font-size:12.5px!important}
+  #CybotCookiebotDialog .CybotCookiebotDialogBodyBottomWrapper{margin:0 0 8px!important}
+  #CybotCookiebotDialog .CybotCookiebotDialogBodyLevelButtonWrapper{flex:0 0 50%!important;width:50%!important;max-width:50%!important;padding:2px 8px 2px 0!important;justify-content:space-between!important}
+  #CybotCookiebotDialog #CybotCookiebotDialogBodyContent{padding:10px 0 4px!important}
+  #CybotCookiebotDialog #CybotCookiebotDialogBodyContentText{font-size:12.5px!important}
+}

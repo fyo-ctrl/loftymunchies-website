@@ -25,6 +25,30 @@ const MAX: Record<FieldName, number> = {
 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const RATE_MAX = 5;
+const RATE_WINDOW = 600;
+type D1Lite = { prepare: (sql: string) => { bind: (...v: unknown[]) => { first: <T>() => Promise<T | null>; run: () => Promise<unknown> } } };
+
+async function rateLimited(ip: string): Promise<boolean> {
+  if (!ip) return false;
+  try {
+    const db = (getCloudflareContext().env as unknown as { NEXT_TAG_CACHE_D1?: D1Lite }).NEXT_TAG_CACHE_D1;
+    if (!db) return false;
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`lofty-forms:${ip}`));
+    const key = [...new Uint8Array(digest)].slice(0, 16).map((b) => b.toString(16).padStart(2, "0")).join("");
+    const now = Math.floor(Date.now() / 1000);
+    const row = await db.prepare("SELECT count(*) AS n FROM form_rate WHERE ip_hash = ? AND at > ?").bind(key, now - RATE_WINDOW).first<{ n: number }>();
+    if ((row?.n ?? 0) >= RATE_MAX) return true;
+    await db.prepare("INSERT INTO form_rate (ip_hash, at) VALUES (?, ?)").bind(key, now).run();
+    if (Math.random() < 0.1) await db.prepare("DELETE FROM form_rate WHERE at < ?").bind(now - 86_400).run();
+    return false;
+  } catch (error) {
+    // never block a real lead because the limiter failed
+    console.error("Form rate limit check failed", String(error));
+    return false;
+  }
+}
+
 function bad(error: string, status = 400) {
   return NextResponse.json({ ok: false, error }, { status, headers: { "Cache-Control": "no-store" } });
 }
@@ -39,6 +63,11 @@ export async function POST(request: NextRequest) {
     }
   }
   if (Number(request.headers.get("content-length") || 0) > 20_000) return bad("too large", 413);
+
+  // Per-IP rate limit: at most RATE_MAX submissions per RATE_WINDOW seconds, counted in D1 (free tier).
+  // Only a salted SHA-256 of the IP is stored, and rows older than a day are pruned.
+  const limited = await rateLimited(request.headers.get("cf-connecting-ip") || request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "");
+  if (limited) return bad("rate limited", 429);
 
   let body: {
     formId?: unknown; fields?: Record<string, unknown>; processing?: unknown; communications?: unknown;

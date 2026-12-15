@@ -453,6 +453,16 @@ export function Testimonial({ slice }: Props) {
   );
 }
 
+// Not a Prismic slice: frame.tsx groups consecutive single Testimonial slices into this wrapper.
+export function TestimonialGroup({ slice, context }: Props) {
+  const items = (slice.items || []) as SliceLike[];
+  return (
+    <div className="testi-group">
+      {items.map((item) => <Testimonial key={item.id} slice={item} context={context} />)}
+    </div>
+  );
+}
+
 type Pic = ReturnType<typeof picture>;
 
 function Quote({ quote, name, company, avatar, logo, example, label }: { quote: string; name: string; company: string; avatar?: Pic; logo?: Pic; example: boolean; label: string }) {
