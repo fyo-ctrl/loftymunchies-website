@@ -24,6 +24,26 @@ const INPUT_ATTRS: Partial<Record<FieldName, { type: string; autoComplete: strin
   city: { type: "text", autoComplete: "address-level2" },
 };
 
+// GA4 events. Fired only when the visitor accepted statistics cookies (GA4 is loaded after that, and Consent
+// Mode defaults stay denied otherwise), so nothing is queued or sent without consent.
+function track(name: string, params: Record<string, string>) {
+  if (typeof window === "undefined" || !window.Cookiebot?.consent?.statistics || !window.gtag) return;
+  window.gtag("event", name, params);
+}
+
+const FORM_TYPE: Record<FormKind, string> = { snackbox: "snack_box", vending: "vending_quote", contact: "contact" };
+
+function linkLocation(el: Element): string {
+  if (el.closest("a.wa")) return "floating_button";
+  if (el.closest("header")) return "header";
+  if (el.closest("footer")) return "footer";
+  if (el.closest(".lead-error")) return "form_error";
+  if (el.closest(".lead-form")) return "form";
+  if (el.closest(".contact")) return "contact_card";
+  if (el.closest("main")) return "page_content";
+  return "other";
+}
+
 // HubSpot's tracking cookie, passed along only when the visitor has allowed marketing cookies.
 function trackingToken(): string | undefined {
   if (!window.Cookiebot?.consent?.marketing) return undefined;
@@ -104,7 +124,7 @@ export function LeadForm({
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
-      window.gtag?.("event", "generate_lead", { form_kind: kind });
+      track("generate_lead", { form_type: FORM_TYPE[kind], site_language: locale === "pt-pt" ? "pt" : "en" });
     } catch {
       setStatus("error");
     }
@@ -207,6 +227,19 @@ export function LeadForm({
 
 export function Analytics() {
   const id = process.env.NEXT_PUBLIC_GA_ID;
+  // Contact-link clicks, site-wide (header, footer, floating button, forms and CMS-authored links).
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (!link) return;
+      const href = (link.getAttribute("href") || "").trim().toLowerCase();
+      const name = /^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(href) ? "whatsapp_click" : href.startsWith("tel:") ? "phone_click" : href.startsWith("mailto:") ? "email_click" : "";
+      if (!name) return;
+      track(name, { link_location: linkLocation(link), site_language: window.location.pathname === "/pt" || window.location.pathname.startsWith("/pt/") ? "pt" : "en" });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   useEffect(() => {
     if (!id) return;
     let loaded = false;
