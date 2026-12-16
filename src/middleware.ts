@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { allPagePaths } from "@/lib/routes";
+import { BRAND_SLUGS } from "@/lib/brand-slugs";
+import { allPagePaths, brandPath } from "@/lib/routes";
 
 // Browser-language redirect for the English home page only.
 // "/" with no saved choice and Portuguese as the top Accept-Language goes to "/pt" (302, query kept).
@@ -28,10 +29,11 @@ function topLanguage(header: string | null): string | null {
 // scan hour, against a free limit of 1,000 writes a day).
 const KNOWN = new Set<string>([
   ...allPagePaths(),
+  ...BRAND_SLUGS.flatMap((uid) => [brandPath("en-gb", uid), brandPath("pt-pt", uid)]),
   "/pricing", "/pt/precos", "/robots.txt", "/sitemap.xml", "/sitemap.md", "/llms.txt", "/slice-simulator",
   "/icon.svg", "/favicon.ico", "/favicon.svg",
 ]);
-const DYNAMIC = /^\/(brands|pt\/marcas)\/[a-z0-9-]{1,80}$|^\/md(\/[a-z0-9\/-]{0,200})?$/;
+const DYNAMIC = /^\/md(\/[a-z0-9\/-]{0,200})?$/;
 const CANONICAL_HOST = "loftymunchies.com";
 
 export function middleware(request: NextRequest) {
