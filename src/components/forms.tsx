@@ -124,7 +124,7 @@ export function LeadForm({
       });
       if (!res.ok) throw new Error(String(res.status));
       setStatus("success");
-      track("generate_lead", { form_type: FORM_TYPE[kind], language: locale === "pt-pt" ? "pt" : "en" });
+      track("generate_lead", { form_type: FORM_TYPE[kind], site_language: locale === "pt-pt" ? "pt" : "en" });
     } catch {
       setStatus("error");
     }
@@ -235,7 +235,7 @@ export function Analytics() {
       const href = (link.getAttribute("href") || "").trim().toLowerCase();
       const name = /^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//.test(href) ? "whatsapp_click" : href.startsWith("tel:") ? "phone_click" : href.startsWith("mailto:") ? "email_click" : "";
       if (!name) return;
-      track(name, { link_location: linkLocation(link), language: window.location.pathname === "/pt" || window.location.pathname.startsWith("/pt/") ? "pt" : "en" });
+      track(name, { link_location: linkLocation(link), site_language: window.location.pathname === "/pt" || window.location.pathname.startsWith("/pt/") ? "pt" : "en" });
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
