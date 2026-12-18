@@ -115,15 +115,16 @@ type LocSpec = {
 const LOCS: LocSpec[] = [
   { uid: "idea-sao-sebastiao", name: "IDEA Spaces", area: "São Sebastião", lat: 38.73317, lng: -9.15273, label: "IDEA Spaces São Sebastião", labelX: 46, labelY: 38, align: "left", x2: 460, y2: 304, order: 1 },
   { uid: "idea-palacio", name: "IDEA Spaces", area: "Palácio", lat: 38.72853, lng: -9.14723, label: "IDEA Spaces Palácio", labelX: 53, labelY: 62, align: "right", x2: 530, y2: 496, order: 2 },
-  { uid: "idea-parque-das-nacoes", name: "IDEA Spaces", area: "Parque das Nações", lat: 38.76397, lng: -9.09871, label: "IDEA Spaces Parque das Nações", labelX: 72, labelY: 10.5, align: "left", x2: 720, y2: 84, order: 3 },
   { uid: "dehouse-picoas", name: "DeHouse", area: "Picoas", lat: 38.73071, lng: -9.14821, label: "DeHouse Picoas", labelX: 53, labelY: 46, align: "right", x2: 530, y2: 368, order: 4 },
   { uid: "venturex-liberdade", name: "Venture X", area: "Avenida da Liberdade", lat: 38.72248, lng: -9.1469, label: "Venture X Liberdade", labelX: 53, labelY: 70, align: "right", x2: 530, y2: 560, order: 5 },
   { uid: "impact-hub-penha-de-franca", name: "Impact Hub", area: "Penha de França", lat: 38.73076, lng: -9.12991, label: "Impact Hub Penha de França", labelX: 53, labelY: 54, align: "right", x2: 530, y2: 432, order: 6 },
   { uid: "lacs-santos", name: "LACS", area: "Santos", lat: 38.70436, lng: -9.16109, label: "LACS Santos", labelX: 32, labelY: 81, align: "right", x2: 320, y2: 648, order: 7 },
   { uid: "lacs-conde", name: "LACS", area: "Conde d'Óbidos", lat: 38.70311, lng: -9.16196, label: "LACS Conde d'Óbidos", labelX: 32, labelY: 91, align: "right", x2: 320, y2: 728, order: 8 },
+  // LACS Cascais (Estrada da Malveira da Serra 920) is west of the basemap; it renders as a west-edge indicator.
+  { uid: "lacs-cascais", name: "LACS", area: "Cascais", lat: 38.7245, lng: -9.44102, label: "LACS Cascais", labelX: 0, labelY: 0, align: "right", x2: 0, y2: 0, order: 9 },
 ];
 
-const LAUNCHING_JAN_2027 = new Set(["idea-parque-das-nacoes", "impact-hub-penha-de-franca"]);
+const LAUNCHING_JAN_2027 = new Set(["lacs-cascais", "impact-hub-penha-de-franca"]);
 
 function clientLogos() {
   const none = { link_type: "Any" as const };
