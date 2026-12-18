@@ -123,6 +123,8 @@ const LOCS: LocSpec[] = [
   { uid: "lacs-conde", name: "LACS", area: "Conde d'Óbidos", lat: 38.70311, lng: -9.16196, label: "LACS Conde d'Óbidos", labelX: 32, labelY: 91, align: "right", x2: 320, y2: 728, order: 8 },
 ];
 
+const LAUNCHING_JAN_2027 = new Set(["idea-parque-das-nacoes", "impact-hub-penha-de-franca"]);
+
 function clientLogos() {
   const none = { link_type: "Any" as const };
   return [
@@ -161,7 +163,7 @@ function build(locale: Locale): Doc[] {
       name: l.name,
       area: l.area,
       space_type: "coworking",
-      status: "live",
+      status: LAUNCHING_JAN_2027.has(l.uid) ? t(locale, "Launching January 2027", "A abrir em janeiro de 2027") : "live",
       geopoint: { latitude: l.lat, longitude: l.lng },
       map_label: l.label,
       label_x: l.labelX,

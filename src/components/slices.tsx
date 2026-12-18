@@ -3,7 +3,7 @@ import Link from "next/link";
 import { BrandGrid, type BrandCard } from "@/components/brand-grid";
 import { Logo } from "@/components/chrome";
 import { LeadForm } from "@/components/forms";
-import { LisbonMap, type MapLocation } from "@/components/map-view";
+import { isUpcoming, LisbonMap, type MapLocation } from "@/components/map-view";
 import { hrefFrom, Rich, textOf } from "@/components/rich";
 import type { CSSProperties } from "react";
 import { logoBox, ROW_LOGO } from "@/lib/logo";
@@ -500,8 +500,10 @@ export function MachineMap({ slice }: Props) {
       leader_y2: num(item.leader_y2),
       geopoint: item.geopoint && typeof item.geopoint === "object" ? item.geopoint as MapLocation["geopoint"] : null,
       order: num(item.order),
+      status: str(item.status),
     }))
     .sort((a, b) => (a.order || 0) - (b.order || 0));
+  const upcomingLabels = [...new Set(locations.filter(isUpcoming).map((location) => (location.status || "").trim()))];
   return (
     <section className="map" id="map">
       <div>
@@ -511,11 +513,24 @@ export function MachineMap({ slice }: Props) {
         {slice.variation !== "mapOnly" ? (
           <ul className="loc">
             {locations.map((location) => (
-              <li key={location.uid || location.map_label}>{location.name}<span>{location.area}</span></li>
+              <li key={location.uid || location.map_label}>
+                <span className="loc-name">
+                  {location.name}
+                  {isUpcoming(location) ? <em className="soon-badge">{location.status}</em> : null}
+                </span>
+                <span className="loc-area">{location.area}</span>
+              </li>
             ))}
           </ul>
         ) : null}
-        {str(slice.primary.map_credit) ? <p className="mapnote">{str(slice.primary.map_credit)}</p> : null}
+        {upcomingLabels.length || str(slice.primary.map_credit) ? (
+          <p className="mapnote">
+            {upcomingLabels.map((label) => (
+              <span className="maplegend" key={label}><i className="dot soon" aria-hidden="true" />{label}</span>
+            ))}
+            {str(slice.primary.map_credit)}
+          </p>
+        ) : null}
       </div>
       <LisbonMap locations={locations} />
     </section>
