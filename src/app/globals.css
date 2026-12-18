@@ -130,6 +130,15 @@ section{padding:120px var(--pad)}
 .dot.soon{background:#FFFAF4;box-shadow:0 0 0 2.5px var(--orange),0 0 0 6px rgba(255,113,57,.16)}
 .mapnote .maplegend{display:inline-flex;align-items:center;gap:8px;margin-right:14px;color:var(--purple);font-weight:600}
 .mapnote .maplegend .dot{position:static;display:inline-block;flex:none;width:9px;height:9px;transform:none;box-shadow:0 0 0 2px var(--orange)}
+/* locations outside the basemap: edge indicator (direction arrow + pin + label pill) */
+.edge{position:absolute;display:inline-flex;align-items:center;gap:7px;z-index:2;white-space:nowrap}
+.edge.w{left:12px;transform:translateY(-50%)}
+.edge.e{right:12px;transform:translateY(-50%)}
+.edge.n{top:12px;transform:translateX(-50%);flex-direction:column}
+.edge.s{bottom:12px;transform:translateX(-50%);flex-direction:column}
+.edge .dot{position:static;flex:none;transform:none}
+.edge .mlab{position:static;transform:none}
+.edge-arrow{font:700 17px/1 var(--sans);color:var(--orange);text-shadow:0 0 3px #FFFAF4,0 0 6px #FFFAF4}
 .founders{display:grid;grid-template-columns:1fr 1fr;gap:96px;align-items:center;background:#fff}
 .founders.image-left{direction:ltr}
 /* near-square box so the duo photo is never cropped hard on one side */
@@ -392,6 +401,10 @@ footer.site button.linkish{font:inherit;font-size:inherit;font-weight:inherit;le
   .map{grid-template-columns:1fr;gap:28px;padding-top:0}
   .mlab{font-size:9.5px;padding:3px 7px}
   .dot{width:8px;height:8px;box-shadow:0 0 0 3px rgba(255,113,57,.22)}
+  .edge{gap:4px}
+  .edge.w{left:7px}
+  .edge.e{right:7px}
+  .edge-arrow{font-size:12px}
   .founders{grid-template-columns:1fr;gap:28px}
   .founders img.portrait{height:auto;aspect-ratio:1/1;border-radius:20px}
   .founders .copy p{font-size:16px}
