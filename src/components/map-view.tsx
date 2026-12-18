@@ -24,7 +24,15 @@ export type MapLocation = {
   leader_y2?: number | null;
   geopoint?: { latitude: number; longitude: number } | null;
   order?: number | null;
+  /** Location status from Prismic: "live" (or empty) for open locations, otherwise the launch label to show, e.g. "Launching January 2027". */
+  status?: string | null;
 };
+
+/** True when a location is not open yet (its status is set to something other than "live"). */
+export function isUpcoming(location: { status?: string | null }) {
+  const status = (location.status || "").trim().toLowerCase();
+  return Boolean(status) && status !== "live";
+}
 
 function project(lat: number, lng: number) {
   return { x: (lng - LON0) * SX, y: (LAT1 - lat) * SCALE };
@@ -52,7 +60,7 @@ export function LisbonMap({ locations }: { locations: MapLocation[] }) {
         )}
       </svg>
       {pins.map(({ location, point }) => (
-        <i key={`dot-${location.uid}`} className="dot" style={{ left: `${(point.x / 10).toFixed(2)}%`, top: `${(point.y / 8).toFixed(2)}%` }} />
+        <i key={`dot-${location.uid}`} className={isUpcoming(location) ? "dot soon" : "dot"} style={{ left: `${(point.x / 10).toFixed(2)}%`, top: `${(point.y / 8).toFixed(2)}%` }} />
       ))}
       {pins.map(({ location }) =>
         location.label_x && location.label_y ? (
